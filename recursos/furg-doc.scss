@@ -1,0 +1,242 @@
+/*-- scss:defaults --*/
+// Tema para documentos HTML (listas, guia de referência) — Identidade Visual FURG
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400;1,700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+$furg-amarelo: #F8AF00;
+$furg-laranja: #DE790F;
+$furg-vermelho: #BF0A25;
+$furg-azul: #4F6187;
+
+$primary: $furg-azul;
+$secondary: #6b6458;
+$warning: $furg-amarelo;
+$danger: $furg-vermelho;
+$info: $furg-azul;
+$font-family-sans-serif: "Lato", "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", "Fira Mono", "DejaVu Sans Mono", monospace;
+$headings-font-weight: 900;
+$headings-color: #1d2433;
+$body-color: #23272f;
+$link-color: $furg-azul;
+$code-color: $furg-vermelho;
+$font-size-root: 17px;
+
+/*-- scss:rules --*/
+:root {
+  --furg-amarelo: #F8AF00;
+  --furg-laranja: #DE790F;
+  --furg-vermelho: #BF0A25;
+  --furg-azul: #4F6187;
+  --furg-creme: #fff7e3;
+}
+
+body { font-family: "Lato", "Helvetica Neue", Arial, sans-serif; }
+
+/* faixa laranja no topo da página, como nas páginas do manual */
+.quarto-title-banner {
+  border-bottom: 8px solid var(--furg-laranja);
+  background-image: linear-gradient(90deg, rgba(0,0,0,0) 70%, rgba(248,175,0,0.18) 100%);
+}
+.quarto-title-banner .title { font-weight: 900; }
+.quarto-title-banner .subtitle { font-weight: 700; opacity: 0.95; }
+
+h2 {
+  border-bottom: 3px solid var(--furg-amarelo);
+  padding-bottom: 0.2em;
+  margin-top: 2rem;
+}
+h3 { color: var(--furg-azul); margin-top: 1.8rem; }
+h3 .tag, h4 .tag { margin-left: 0.4em; }
+
+.navbar-title { font-weight: 900; letter-spacing: 0.02em; }
+.navbar-logo { max-height: 30px; }
+
+div.sourceCode { border-left: 4px solid var(--furg-laranja); }
+
+/* rótulos de tipo de exercício */
+.tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.15em 0.65em;
+  border-radius: 999px;
+  vertical-align: middle;
+  background: #e9e4da;
+  color: #4a443a;
+}
+.tag.prever { background: #e3e8f3; color: #34415e; }
+.tag.rastrear { background: #e3f0f7; color: #1f4d66; }
+.tag.corrigir { background: #fbe2e5; color: #8a0718; }
+.tag.completar { background: #fff1cc; color: #6b4b00; }
+.tag.modificar { background: #fde6d0; color: #7a3d00; }
+.tag.escrever { background: #e2f1dc; color: #2c5e17; }
+.tag.desafio { background: #1d2433; color: #f8af00; }
+
+.nivel { color: var(--furg-laranja); letter-spacing: 0.1em; font-size: 0.9em; }
+
+.orientacoes {
+  background: var(--furg-creme);
+  border-left: 6px solid var(--furg-amarelo);
+  border-radius: 8px;
+  padding: 0.8rem 1.1rem;
+  margin: 1rem 0 1.5rem;
+}
+.orientacoes p:last-child, .orientacoes ul:last-child { margin-bottom: 0; }
+
+.enunciado-caixa {
+  border: 1px solid #e3ddd1;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  background: #fffdf8;
+}
+
+table { font-size: 0.95rem; }
+thead th { background: var(--furg-azul); color: #fff; }
+
+/* ------------------------------------------------------------------ */
+/* Guia de referência (cheat sheet)                                   */
+/* ------------------------------------------------------------------ */
+.guia-busca {
+  width: 100%;
+  font: inherit;
+  font-size: 1.05rem;
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--furg-azul);
+  border-radius: 10px;
+  margin: 0.5rem 0 0.4rem;
+}
+.guia-busca:focus { outline: 3px solid rgba(248,175,0,0.6); }
+.guia-legenda { font-size: 0.9rem; color: #6b6458; margin-bottom: 1rem; }
+.guia-categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+}
+.guia-cat {
+  border: 1px solid #e3ddd1;
+  border-top: 6px solid var(--cor-cat, var(--furg-laranja));
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem 0.9rem;
+  background: #fff;
+}
+.guia-cat h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.6rem;
+  border: 0;
+  padding: 0;
+}
+.guia-itens { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.guia-item {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid #d9d4ca;
+  background: #faf8f3;
+  color: #1d2433;
+  border-radius: 6px;
+  padding: 0.15rem 0.5rem;
+  cursor: pointer;
+}
+.guia-item:hover, .guia-item:focus-visible {
+  border-color: var(--furg-azul);
+  background: #eef1f7;
+  outline: none;
+}
+.guia-item[hidden] { display: none; }
+.guia-cat.vazia { display: none; }
+.guia-dialogo {
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  width: min(760px, 94vw);
+  max-height: 88vh;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+.guia-dialogo::backdrop { background: rgba(29,36,51,0.55); }
+.guia-dialogo-topo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+  background: var(--furg-azul);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.guia-dialogo-topo h3 {
+  margin: 0;
+  color: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.1rem;
+  flex: 1;
+}
+.guia-dialogo-topo .guia-cat-rotulo {
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(255,255,255,0.18);
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+}
+.guia-fechar {
+  border: 0;
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+  border-radius: 6px;
+  padding: 0.15rem 0.55rem;
+  cursor: pointer;
+}
+.guia-dialogo-corpo { padding: 0.9rem 1.1rem 1.1rem; }
+.guia-encontro {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #6b4b00;
+  background: #fff1cc;
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  margin-bottom: 0.4rem;
+}
+.verbete { display: none; }
+.guia-dialogo .verbete { display: block; }
+.guia-dialogo .verbete > :last-child { margin-bottom: 0; }
+
+thead th code { background: transparent; color: #fff; }
+
+/* ---------- cronograma ---------- */
+#tabela-cronograma table { font-size: 0.9rem; }
+#tabela-cronograma td:nth-child(1), #tabela-cronograma td:nth-child(2) { white-space: nowrap; }
+#tabela-cronograma tr:has(strong) td { background: #fff7e3; }
+.cal-legenda { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0.5rem 0 1rem; font-size: 0.9rem; }
+.cal-legenda i { display: inline-block; width: 1em; height: 1em; border-radius: 4px; margin-right: 0.4em; vertical-align: -0.12em; }
+.cal-vazio { color: #6b6458; font-style: italic; }
+.cal-meses { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+.cal-mes { border: 1px solid #e3e3e3; border-radius: 10px; padding: 0.7rem 0.8rem; background: #fff; }
+.cal-mes h3 { font-size: 1.05rem; margin: 0 0 0.5rem; color: #4F6187; font-weight: 900; border: 0; }
+.cal-grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal-dia-semana { font-size: 0.7rem; text-transform: uppercase; text-align: center; color: #6b6458; font-weight: 700; }
+.cal-dia { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 0.85rem; color: #1d2433; text-decoration: none; }
+.cal-evento { font-weight: 900; }
+a.cal-evento:hover { filter: brightness(1.15); outline: 2px solid #1d2433; }
+.cal-hoje { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #2e8b3e; z-index: 1; font-weight: 900; }
+.cal-dia.cal-hoje:not(.cal-evento) { background: #e3f3e6; color: #1d5a28; }
+.cal-legenda .cal-legenda-hoje { background: #e3f3e6; box-shadow: 0 0 0 2px #2e8b3e; }
+.cal-mes-atual { border-color: #2e8b3e; box-shadow: 0 0 0 1px #2e8b3e; }
+.cal-marcas { position: absolute; bottom: 2px; display: flex; gap: 2px; }
+.cal-marcas i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid #fff; }
+.cal-lista { list-style: none; padding: 0; margin: 0.6rem 0 0; font-size: 0.82rem; }
+.cal-lista li { display: flex; gap: 0.5em; align-items: baseline; margin-bottom: 0.25em; }
+.cal-lista-dia { flex: none; min-width: 4.2em; text-align: center; border-radius: 4px; padding: 0 0.3em; font-weight: 700; font-size: 0.75rem; }
+
+/* sem ligaduras: >=, <=, != e == aparecem como dois caracteres, como no teclado e no Thonny */
+code, pre, kbd, samp, textarea, input, .cm-editor, .cm-content, .pyr, .pyr *,
+.reveal code, .reveal pre, .reveal .sintaxe {
+  font-variant-ligatures: none !important;
+  font-feature-settings: "liga" 0, "calt" 0, "clig" 0, "dlig" 0 !important;
+}

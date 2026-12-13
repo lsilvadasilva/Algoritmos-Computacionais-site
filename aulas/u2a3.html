@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <title>Algoritmos Computacionais – Testar todos os caminhos</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #24292e;  }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #24292e; } /* Normal */
+    code span.al { color: #ff5555; font-weight: bold; } /* Alert */
+    code span.an { color: #6a737d; } /* Annotation */
+    code span.at { color: #d73a49; } /* Attribute */
+    code span.bn { color: #005cc5; } /* BaseN */
+    code span.bu { color: #d73a49; } /* BuiltIn */
+    code span.cf { color: #d73a49; } /* ControlFlow */
+    code span.ch { color: #032f62; } /* Char */
+    code span.cn { color: #005cc5; } /* Constant */
+    code span.co { color: #6a737d; } /* Comment */
+    code span.cv { color: #6a737d; } /* CommentVar */
+    code span.do { color: #6a737d; } /* Documentation */
+    code span.dt { color: #d73a49; } /* DataType */
+    code span.dv { color: #005cc5; } /* DecVal */
+    code span.er { color: #ff5555; text-decoration: underline; } /* Error */
+    code span.ex { color: #d73a49; font-weight: bold; } /* Extension */
+    code span.fl { color: #005cc5; } /* Float */
+    code span.fu { color: #6f42c1; } /* Function */
+    code span.im { color: #032f62; } /* Import */
+    code span.in { color: #6a737d; } /* Information */
+    code span.kw { color: #d73a49; } /* Keyword */
+    code span.op { color: #24292e; } /* Operator */
+    code span.ot { color: #6f42c1; } /* Other */
+    code span.pp { color: #d73a49; } /* Preprocessor */
+    code span.re { color: #6a737d; } /* RegionMarker */
+    code span.sc { color: #005cc5; } /* SpecialChar */
+    code span.ss { color: #032f62; } /* SpecialString */
+    code span.st { color: #032f62; } /* String */
+    code span.va { color: #e36209; } /* Variable */
+    code span.vs { color: #032f62; } /* VerbatimString */
+    code span.wa { color: #ff5555; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-4f8167bd8edd63864e285cadb133e994.css">
+  <link rel="stylesheet" href="../recursos/pyrunner.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section class="capa quarto-title-block center" data-background-color="#ffffff">
+  <div class="capa-grade">
+    <div class="capa-esq">
+      <div class="marca-furg">
+        <img src="../recursos/furg-simbolo.svg" alt="Símbolo da FURG">
+        <div class="marca-furg-texto"><b>FURG</b><span>UNIVERSIDADE FEDERAL<br>DO RIO GRANDE</span></div>
+      </div>
+      <div class="capa-disciplina">Algoritmos Computacionais</div>
+      <div class="capa-selos">
+        <span class="selo selo-unidade">Unidade 2 — Estruturas de decisão</span>
+        <span class="selo selo-encontro">Aula 3</span>
+      </div>
+      <h1 class="title">Testar todos os caminhos</h1>
+      <p class="subtitle">Casos de teste, casos-limite e simplificação de condições</p>
+      <div class="capa-prof">Prof. Luciano Silva</div>
+    </div>
+    <div class="capa-dir">
+      <h2>Objetivos</h2>
+      <ul>
+        <li>planejar <strong>casos de teste</strong> antes de programar;</li>
+        <li>identificar e testar <strong>casos-limite</strong>;</li>
+        <li>garantir que <strong>todos os caminhos</strong> do programa sejam executados nos testes;</li>
+        <li><strong>simplificar</strong> condições sem mudar o comportamento do programa.</li>
+        
+      </ul>
+      <img class="capa-marca-dagua" src="../recursos/furg-simbolo.svg" alt="">
+    </div>
+  </div>
+</section>
+<section>
+<section class="title-slide slide level1 momento m-abertura center">
+<h1>Abertura</h1>
+<p>Um programa que “funciona”</p>
+<p><span class="momento-tempo">10 min</span></p>
+</section>
+<section class="slide level2 scrollable">
+<h2>Pode tirar a habilitação?</h2>
+<p>A regra: pode tirar a carteira de motorista quem tem <strong>18 anos ou mais</strong>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a>idade <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Idade: "</span>))</span>
+<span id="cb1-2"><a aria-label="2"></a><span class="cf">if</span> idade <span class="op">&gt;</span> <span class="dv">18</span>:</span>
+<span id="cb1-3"><a aria-label="3"></a>    <span class="bu">print</span>(<span class="st">"Pode tirar a habilitação"</span>)</span>
+<span id="cb1-4"><a aria-label="4"></a><span class="cf">else</span>:</span>
+<span id="cb1-5"><a aria-label="5"></a>    <span class="bu">print</span>(<span class="st">"Ainda não pode"</span>)</span></code></pre></div>
+<div class="fragment">
+<div class="problema">
+<p>Testamos com 25 anos (pode) e com 12 anos (não pode): os dois corretos. O programa está certo? Encontrem a idade que <strong>revela o erro</strong>.</p>
+</div>
+</div>
+<div class="fragment">
+<div class="destaque">
+<p>Com <strong>18</strong>, o programa diz “Ainda não pode”. O erro mora no <strong>limite</strong> entre os caminhos: <code>&gt;</code> em vez de <code>&gt;=</code>.</p>
+</div>
+</div>
+</section></section>
+<section>
+<section class="title-slide slide level1 momento m-demonstrativa center">
+<h1>Programação demonstrativa</h1>
+<p>Testes antes do código</p>
+<p><span class="momento-tempo">25 min</span></p>
+</section>
+<section class="slide level2">
+<h2>O enunciado</h2>
+<div class="problema pequeno">
+<p>O sistema de avaliação da FURG:</p>
+<ul>
+<li>O estudante recebe <strong>duas notas bimestrais</strong>, de 0 a 10.</li>
+<li>Se a <strong>média</strong> das duas for <strong>maior ou igual a 7</strong>, ele está <strong>aprovado</strong>, e essa média é a nota final. Caso contrário, faz o <strong>exame</strong>.</li>
+<li>Depois do exame, a nota final é a média <strong>ponderada</strong>: cada nota bimestral pesa <strong>30%</strong> e o exame, <strong>40%</strong>. É aprovado quem tiver nota final <strong>maior ou igual a 5</strong>.</li>
+<li>Além da nota, é preciso ter <strong>frequência mínima de 75%</strong>.</li>
+</ul>
+</div>
+<div class="fragment">
+<div class="pergunta">
+<p>Antes de escrever <strong>qualquer</strong> código: que entradas vamos usar para testar?</p>
+</div>
+</div>
+</section>
+<section class="slide level2 scrollable">
+<h2>A tabela de testes</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 28%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">#</th>
+<th style="text-align: center;">Nota 1</th>
+<th style="text-align: center;">Nota 2</th>
+<th style="text-align: center;">Freq.</th>
+<th style="text-align: center;">Exame</th>
+<th style="text-align: left;">Esperado</th>
+<th style="text-align: left;">Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="fragment" data-fragment-index="1">1</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="1">8.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="1">9.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="1">90</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="1">—</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="1">Aprovado (8.50)</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="1">caso típico: aprovado pela média</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="fragment" data-fragment-index="2">2</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="2">6.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="2">5.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="2">80</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="2">7.0</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="2">Aprovado no exame (6.10)</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="2">caso típico: aprovado no exame</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="fragment" data-fragment-index="3">3</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="3">3.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="3">4.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="3">95</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="3">4.0</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="3">Reprovado (3.70)</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="3">caso típico: reprovado no exame</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="fragment" data-fragment-index="4">4</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="4">9.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="4">10.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="4">50</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="4">—</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="4">Reprovado por frequência</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="4">frequência baixa</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="fragment" data-fragment-index="5">5</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="5">7.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="5">7.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="5">75</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="5">—</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="5">Aprovado (7.00)</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="5"><strong>limite</strong> da média e da frequência</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="fragment" data-fragment-index="6">6</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="6">7.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="6">6.9</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="6">100</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="6">5.0</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="6">Aprovado no exame (6.17)</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="6">média logo <strong>abaixo</strong> do limite</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="fragment" data-fragment-index="7">7</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="7">5.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="7">5.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="7">80</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="7">5.0</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="7">Aprovado no exame (5.00)</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="7"><strong>limite</strong> da nota final</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="fragment" data-fragment-index="8">8</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="8">5.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="8">5.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="8">80</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="8">4.9</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="8">Reprovado (4.96)</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="8">nota final logo <strong>abaixo</strong> do limite</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="fragment" data-fragment-index="9">9</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="9">8.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="9">8.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="9">74.9</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="9">—</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="9">Reprovado por frequência</span></td>
+<td style="text-align: left;"><span class="fragment" data-fragment-index="9">frequência logo <strong>abaixo</strong> do limite</span></td>
+</tr>
+</tbody>
+</table>
+<div class="pequeno">
+<p>Pelo menos <strong>um caso por caminho</strong> e <strong>um caso em cada limite</strong> — e logo abaixo de cada limite.</p>
+</div>
+</section>
+<section class="slide level2 scrollable">
+<h2>Agora sim, o programa</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a>nota1 <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Nota do 1º bimestre: "</span>))</span>
+<span id="cb2-2"><a aria-label="2"></a>nota2 <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Nota do 2º bimestre: "</span>))</span>
+<span id="cb2-3"><a aria-label="3"></a>frequencia <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Frequência (%): "</span>))</span>
+<span id="cb2-4"><a aria-label="4"></a>media <span class="op">=</span> (nota1 <span class="op">+</span> nota2) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb2-5"><a aria-label="5"></a></span>
+<span id="cb2-6"><a aria-label="6"></a><span class="cf">if</span> frequencia <span class="op">&lt;</span> <span class="dv">75</span>:</span>
+<span id="cb2-7"><a aria-label="7"></a>    <span class="bu">print</span>(<span class="st">"Reprovado por frequência"</span>)</span>
+<span id="cb2-8"><a aria-label="8"></a><span class="cf">elif</span> media <span class="op">&gt;=</span> <span class="dv">7</span>:</span>
+<span id="cb2-9"><a aria-label="9"></a>    <span class="bu">print</span>(<span class="ss">f"Aprovado (nota final </span><span class="sc">{</span>media<span class="sc">:.2f}</span><span class="ss">)"</span>)</span>
+<span id="cb2-10"><a aria-label="10"></a><span class="cf">else</span>:</span>
+<span id="cb2-11"><a aria-label="11"></a>    exame <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Nota do exame: "</span>))</span>
+<span id="cb2-12"><a aria-label="12"></a>    final <span class="op">=</span> <span class="fl">0.3</span> <span class="op">*</span> nota1 <span class="op">+</span> <span class="fl">0.3</span> <span class="op">*</span> nota2 <span class="op">+</span> <span class="fl">0.4</span> <span class="op">*</span> exame</span>
+<span id="cb2-13"><a aria-label="13"></a>    <span class="cf">if</span> final <span class="op">&gt;=</span> <span class="dv">5</span>:</span>
+<span id="cb2-14"><a aria-label="14"></a>        <span class="bu">print</span>(<span class="ss">f"Aprovado no exame (nota final </span><span class="sc">{</span>final<span class="sc">:.2f}</span><span class="ss">)"</span>)</span>
+<span id="cb2-15"><a aria-label="15"></a>    <span class="cf">else</span>:</span>
+<span id="cb2-16"><a aria-label="16"></a>        <span class="bu">print</span>(<span class="ss">f"Reprovado (nota final </span><span class="sc">{</span>final<span class="sc">:.2f}</span><span class="ss">)"</span>)</span></code></pre></div>
+<div class="pequeno">
+<p>Executem os <strong>nove</strong> testes da tabela. Algum falhou? Um programa só está pronto quando passa por <strong>todos</strong>.</p>
+</div>
+<aside class="notes">
+<p>Implemente primeiro uma versão com um erro “natural” (por exemplo, media &gt; 7) e deixe a tabela revelar o problema no teste 5. Mostre que o teste foi planejado antes, sem olhar o código: isso evita testar só o que sabemos que funciona. Repare que o exame só é pedido quando o estudante precisa dele.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 scrollable">
+<h2>Simplificando condições</h2>
+<p>Esta versão funciona, mas tem decisões <strong>redundantes</strong>:</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="cf">if</span> media <span class="op">&gt;=</span> <span class="dv">7</span>:</span>
+<span id="cb3-2"><a aria-label="2"></a>    <span class="cf">if</span> frequencia <span class="op">&gt;=</span> <span class="dv">75</span>:</span>
+<span id="cb3-3"><a aria-label="3"></a>        <span class="bu">print</span>(<span class="st">"Aprovado"</span>)</span>
+<span id="cb3-4"><a aria-label="4"></a>    <span class="cf">else</span>:</span>
+<span id="cb3-5"><a aria-label="5"></a>        <span class="bu">print</span>(<span class="st">"Reprovado por frequência"</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a><span class="cf">else</span>:</span>
+<span id="cb3-7"><a aria-label="7"></a>    <span class="cf">if</span> frequencia <span class="op">&gt;=</span> <span class="dv">75</span>:</span>
+<span id="cb3-8"><a aria-label="8"></a>        exame <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Exame: "</span>))</span>
+<span id="cb3-9"><a aria-label="9"></a>        final <span class="op">=</span> <span class="fl">0.3</span> <span class="op">*</span> nota1 <span class="op">+</span> <span class="fl">0.3</span> <span class="op">*</span> nota2 <span class="op">+</span> <span class="fl">0.4</span> <span class="op">*</span> exame</span>
+<span id="cb3-10"><a aria-label="10"></a>        <span class="cf">if</span> final <span class="op">&gt;=</span> <span class="dv">5</span>:</span>
+<span id="cb3-11"><a aria-label="11"></a>            <span class="bu">print</span>(<span class="st">"Aprovado no exame"</span>)</span>
+<span id="cb3-12"><a aria-label="12"></a>        <span class="cf">else</span>:</span>
+<span id="cb3-13"><a aria-label="13"></a>            <span class="bu">print</span>(<span class="st">"Reprovado"</span>)</span>
+<span id="cb3-14"><a aria-label="14"></a>    <span class="cf">else</span>:</span>
+<span id="cb3-15"><a aria-label="15"></a>        <span class="bu">print</span>(<span class="st">"Reprovado por frequência"</span>)</span></code></pre></div>
+</div><div class="column" style="width:50%;">
+<div class="fragment">
+<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="cf">if</span> frequencia <span class="op">&lt;</span> <span class="dv">75</span>:</span>
+<span id="cb4-2"><a aria-label="2"></a>    <span class="bu">print</span>(<span class="st">"Reprovado por frequência"</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a><span class="cf">elif</span> media <span class="op">&gt;=</span> <span class="dv">7</span>:</span>
+<span id="cb4-4"><a aria-label="4"></a>    <span class="bu">print</span>(<span class="st">"Aprovado"</span>)</span>
+<span id="cb4-5"><a aria-label="5"></a><span class="cf">else</span>:</span>
+<span id="cb4-6"><a aria-label="6"></a>    exame <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Exame: "</span>))</span>
+<span id="cb4-7"><a aria-label="7"></a>    final <span class="op">=</span> <span class="fl">0.3</span> <span class="op">*</span> nota1 <span class="op">+</span> <span class="fl">0.3</span> <span class="op">*</span> nota2 <span class="op">+</span> <span class="fl">0.4</span> <span class="op">*</span> exame</span>
+<span id="cb4-8"><a aria-label="8"></a>    <span class="cf">if</span> final <span class="op">&gt;=</span> <span class="dv">5</span>:</span>
+<span id="cb4-9"><a aria-label="9"></a>        <span class="bu">print</span>(<span class="st">"Aprovado no exame"</span>)</span>
+<span id="cb4-10"><a aria-label="10"></a>    <span class="cf">else</span>:</span>
+<span id="cb4-11"><a aria-label="11"></a>        <span class="bu">print</span>(<span class="st">"Reprovado"</span>)</span></code></pre></div>
+<div class="pequeno">
+<p>Mesmo comportamento, sem repetir a verificação da frequência. Como <strong>provar</strong> que é o mesmo comportamento? <strong>Rodando a mesma tabela de testes</strong> nas duas versões.</p>
+</div>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>Simplificações úteis</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Em vez de…</th>
+<th style="text-align: left;">Escreva…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>if x &gt;= 0 and x &lt;= 10:</code></td>
+<td style="text-align: left;"><code>if 0 &lt;= x &lt;= 10:</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>if ok == True:</code></td>
+<td style="text-align: left;"><code>if ok:</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>if not (x &lt; 5):</code></td>
+<td style="text-align: left;"><code>if x &gt;= 5:</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>if a: … else: if b: …</code></td>
+<td style="text-align: left;"><code>if a: … elif b: …</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">a mesma linha nos dois ramos</td>
+<td style="text-align: left;">a linha <strong>fora</strong> do <code>if</code></td>
+</tr>
+</tbody>
+</table>
+</section></section>
+<section>
+<section class="title-slide slide level1 momento m-pratica center">
+<h1>Prática em duplas</h1>
+<p>Testar, quebrar e simplificar</p>
+<p><span class="momento-tempo">50 min</span></p>
+</section>
+<section class="slide level2">
+<h2>Roteiro da prática</h2>
+<div class="cronometro" data-minutos="50" data-troca="15">
+<p>Troca de papéis a cada 15 min</p>
+</div>
+<div class="exercicios">
+<ol type="1">
+<li><strong>Testes trocados:</strong> escrever a tabela de testes de um enunciado e trocá-la com outra dupla, que implementa o programa.</li>
+<li><strong>Quebre o programa:</strong> para três programas, encontrar uma entrada que produza resultado errado.</li>
+<li><strong>Simplificar</strong> duas estruturas aninhadas, comprovando com a tabela de testes.</li>
+</ol>
+</div>
+</section>
+<section class="slide level2">
+<h2>(a) Testes trocados</h2>
+<div class="problema">
+<p>Uma loja virtual dá <strong>frete grátis</strong> em compras de <strong>R$ 200,00 ou mais</strong>. Clientes <strong>cadastrados</strong> no programa de fidelidade têm frete grátis a partir de <strong>R$ 100,00</strong>. Abaixo disso, o frete custa R$ 15,00. O programa lê o valor da compra e se o cliente é cadastrado (<code>s</code>/<code>n</code>) e mostra o valor final a pagar.</p>
+</div>
+<ol type="1">
+<li>Escrevam a <strong>tabela de testes</strong> (entrada, saída esperada, motivo) — com casos típicos e <strong>limites</strong>.</li>
+<li>Troquem a <strong>tabela</strong> (não o programa!) com outra dupla.</li>
+<li>Implementem o programa e executem com a tabela <strong>recebida</strong>.</li>
+</ol>
+</section>
+<section class="slide level2 scrollable">
+<h2>(b) Quebre o programa (1/2)</h2>
+<p>Para cada programa, encontrem uma entrada que produza resultado <strong>errado</strong> e corrijam.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Desconto progressivo:</strong> compras de R$ 100,00 a R$ 499,99 têm 5% de desconto; de R$ 500,00 em diante, 10%.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a>valor <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Valor: "</span>))</span>
+<span id="cb5-2"><a aria-label="2"></a><span class="cf">if</span> valor <span class="op">&gt;</span> <span class="dv">500</span>:</span>
+<span id="cb5-3"><a aria-label="3"></a>    desconto <span class="op">=</span> <span class="fl">0.10</span></span>
+<span id="cb5-4"><a aria-label="4"></a><span class="cf">elif</span> valor <span class="op">&gt;=</span> <span class="dv">100</span>:</span>
+<span id="cb5-5"><a aria-label="5"></a>    desconto <span class="op">=</span> <span class="fl">0.05</span></span>
+<span id="cb5-6"><a aria-label="6"></a><span class="cf">else</span>:</span>
+<span id="cb5-7"><a aria-label="7"></a>    desconto <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb5-8"><a aria-label="8"></a><span class="bu">print</span>(<span class="ss">f"Pagar: </span><span class="sc">{</span>valor <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> desconto)<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div>
+</div><div class="column" style="width:50%;">
+<p><strong>Faixa etária:</strong> criança (0 a 11), adolescente (12 a 17), adulto (18 a 59), idoso (60 ou mais).</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a>idade <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Idade: "</span>))</span>
+<span id="cb6-2"><a aria-label="2"></a><span class="cf">if</span> idade <span class="op">&lt;</span> <span class="dv">12</span>:</span>
+<span id="cb6-3"><a aria-label="3"></a>    <span class="bu">print</span>(<span class="st">"criança"</span>)</span>
+<span id="cb6-4"><a aria-label="4"></a><span class="cf">elif</span> idade <span class="op">&lt;</span> <span class="dv">17</span>:</span>
+<span id="cb6-5"><a aria-label="5"></a>    <span class="bu">print</span>(<span class="st">"adolescente"</span>)</span>
+<span id="cb6-6"><a aria-label="6"></a><span class="cf">elif</span> idade <span class="op">&lt;</span> <span class="dv">60</span>:</span>
+<span id="cb6-7"><a aria-label="7"></a>    <span class="bu">print</span>(<span class="st">"adulto"</span>)</span>
+<span id="cb6-8"><a aria-label="8"></a><span class="cf">else</span>:</span>
+<span id="cb6-9"><a aria-label="9"></a>    <span class="bu">print</span>(<span class="st">"idoso"</span>)</span></code></pre></div>
+</div></div>
+</section>
+<section class="slide level2 scrollable">
+<h2>(b) Quebre o programa (2/2)</h2>
+<p><strong>Maior de três:</strong> o programa deveria mostrar o maior de três números.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a>a <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"a: "</span>))</span>
+<span id="cb7-2"><a aria-label="2"></a>b <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"b: "</span>))</span>
+<span id="cb7-3"><a aria-label="3"></a>c <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"c: "</span>))</span>
+<span id="cb7-4"><a aria-label="4"></a><span class="cf">if</span> a <span class="op">&gt;</span> b <span class="kw">and</span> a <span class="op">&gt;</span> c:</span>
+<span id="cb7-5"><a aria-label="5"></a>    <span class="bu">print</span>(<span class="st">"Maior:"</span>, a)</span>
+<span id="cb7-6"><a aria-label="6"></a><span class="cf">elif</span> b <span class="op">&gt;</span> a <span class="kw">and</span> b <span class="op">&gt;</span> c:</span>
+<span id="cb7-7"><a aria-label="7"></a>    <span class="bu">print</span>(<span class="st">"Maior:"</span>, b)</span>
+<span id="cb7-8"><a aria-label="8"></a><span class="cf">elif</span> c <span class="op">&gt;</span> a <span class="kw">and</span> c <span class="op">&gt;</span> b:</span>
+<span id="cb7-9"><a aria-label="9"></a>    <span class="bu">print</span>(<span class="st">"Maior:"</span>, c)</span></code></pre></div>
+<div class="pequeno cinza">
+<p>Pista: que tipo de entrada <strong>ninguém</strong> costuma testar?</p>
+</div>
+</section>
+<section class="slide level2 scrollable">
+<h2>(c) Simplificar sem mudar o comportamento</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="sourceCode" id="cb8"><pre class="sourceCode numberSource python number-lines"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="cf">if</span> n <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb8-2"><a aria-label="2"></a>    <span class="cf">if</span> n <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb8-3"><a aria-label="3"></a>        <span class="bu">print</span>(<span class="st">"positivo par"</span>)</span>
+<span id="cb8-4"><a aria-label="4"></a>    <span class="cf">else</span>:</span>
+<span id="cb8-5"><a aria-label="5"></a>        <span class="bu">print</span>(<span class="st">"positivo"</span>)</span>
+<span id="cb8-6"><a aria-label="6"></a><span class="cf">else</span>:</span>
+<span id="cb8-7"><a aria-label="7"></a>    <span class="bu">print</span>(<span class="st">"não positivo"</span>)</span>
+<span id="cb8-8"><a aria-label="8"></a><span class="cf">if</span> n <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb8-9"><a aria-label="9"></a>    <span class="cf">if</span> n <span class="op">%</span> <span class="dv">2</span> <span class="op">!=</span> <span class="dv">0</span>:</span>
+<span id="cb8-10"><a aria-label="10"></a>        <span class="bu">print</span>(<span class="st">"verificado"</span>)</span>
+<span id="cb8-11"><a aria-label="11"></a>    <span class="cf">else</span>:</span>
+<span id="cb8-12"><a aria-label="12"></a>        <span class="bu">print</span>(<span class="st">"verificado"</span>)</span></code></pre></div>
+</div><div class="column" style="width:50%;">
+<div class="sourceCode" id="cb9"><pre class="sourceCode numberSource python number-lines"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a><span class="cf">if</span> temperatura <span class="op">&gt;=</span> <span class="dv">18</span>:</span>
+<span id="cb9-2"><a aria-label="2"></a>    <span class="cf">if</span> temperatura <span class="op">&lt;=</span> <span class="dv">26</span>:</span>
+<span id="cb9-3"><a aria-label="3"></a>        conforto <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb9-4"><a aria-label="4"></a>    <span class="cf">else</span>:</span>
+<span id="cb9-5"><a aria-label="5"></a>        conforto <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb9-6"><a aria-label="6"></a><span class="cf">else</span>:</span>
+<span id="cb9-7"><a aria-label="7"></a>    conforto <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb9-8"><a aria-label="8"></a><span class="cf">if</span> conforto <span class="op">==</span> <span class="va">True</span>:</span>
+<span id="cb9-9"><a aria-label="9"></a>    <span class="bu">print</span>(<span class="st">"Confortável"</span>)</span></code></pre></div>
+</div></div>
+<div class="pequeno">
+<p>Escrevam primeiro uma <strong>tabela de testes</strong> que passe por <strong>todos os caminhos</strong> da versão original; depois simplifiquem e confirmem que a tabela continua passando.</p>
+</div>
+</section></section>
+<section>
+<section class="title-slide slide level1 momento m-fechamento center">
+<h1>Fechamento</h1>
+<p>Encerramento da Unidade 2</p>
+<p><span class="momento-tempo">15 min</span></p>
+</section>
+<section class="slide level2">
+<h2>Um programa só está pronto quando…</h2>
+<ul>
+<li class="fragment">…passa por <strong>testes planejados antes</strong> de programar (para não testar só o que já sabemos que funciona);</li>
+<li class="fragment">…tem <strong>pelo menos um teste por caminho</strong>;</li>
+<li class="fragment">…tem testes nos <strong>limites</strong> entre os caminhos (<code>&gt;</code> ou <code>&gt;=</code>?);</li>
+<li class="fragment">…continua passando depois de cada <strong>simplificação</strong>.</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>Unidade 2 em uma página</h2>
+<div class="pequeno">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Conceito</th>
+<th style="text-align: left;">Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Comparações e <code>bool</code></td>
+<td style="text-align: left;"><code>media &gt;= 6</code> → <code>True</code> / <code>False</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lógicos</td>
+<td style="text-align: left;"><code>and</code>, <code>or</code>, <code>not</code>; faixa <code>0 &lt;= x &lt;= 10</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Decisão simples</td>
+<td style="text-align: left;"><code>if</code>, <code>if</code>–<code>else</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Decisão múltipla</td>
+<td style="text-align: left;"><code>if</code>–<code>elif</code>–<code>else</code> (a primeira verdadeira vence)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Aninhamento</td>
+<td style="text-align: left;">pergunta que depende da anterior</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Floats</td>
+<td style="text-align: left;"><code>abs(a - b) &lt; 1e-9</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Testes</td>
+<td style="text-align: left;">um por caminho + casos-limite</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="slide level2">
+<h2>Para a próxima aula</h2>
+<div class="para-casa">
+<ul>
+<li>Resolver a <strong><a href="../listas/u2l3.html">Lista 3 da Unidade 2</a></strong> — testes, casos-limite e simplificação.</li>
+<li>Trazer as <strong>dúvidas das listas das Unidades 1 e 2</strong> para a aula de dúvidas e resolução de problemas.</li>
+</ul>
+</div>
+<div class="fragment">
+<div class="pequeno cinza">
+<p>Próximo encontro: aula de dúvidas e resolução de problemas · em seguida: <strong>Avaliação 1</strong> (Unidades 1 e 2).</p>
+</div>
+
+
+</div>
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>FURG · Algoritmos Computacionais · Prof.&nbsp;Luciano Silva</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":false,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'fast',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1200,
+
+        height: 760,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 7.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <script src="../recursos/pyrunner.js"></script>
+    <script src="../recursos/aula.js"></script>
+    
+
+</body></html>

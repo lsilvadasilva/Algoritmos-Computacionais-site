@@ -1,0 +1,26 @@
+<section id="title-slide" class="capa" data-background-color="#ffffff">
+  <div class="capa-grade">
+    <div class="capa-esq">
+      <div class="marca-furg">
+        <img src="$capa-logo$" alt="Símbolo da FURG">
+        <div class="marca-furg-texto"><b>FURG</b><span>UNIVERSIDADE FEDERAL<br>DO RIO GRANDE</span></div>
+      </div>
+      <div class="capa-disciplina">Algoritmos Computacionais</div>
+      <div class="capa-selos">
+        $if(unidade)$<span class="selo selo-unidade">$unidade$</span>$endif$
+        $if(aula)$<span class="selo selo-encontro">$aula$</span>$endif$
+      </div>
+      <h1 class="title">$title$</h1>
+      $if(subtitle)$<p class="subtitle">$subtitle$</p>$endif$
+      <div class="capa-prof">Prof. Luciano Silva</div>
+    </div>
+    <div class="capa-dir">
+      <h2>Objetivos</h2>
+      <ul>
+        $for(objetivos)$<li>$objetivos$</li>
+        $endfor$
+      </ul>
+      <img class="capa-marca-dagua" src="$capa-logo$" alt="">
+    </div>
+  </div>
+</section>

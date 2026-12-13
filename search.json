@@ -1,0 +1,961 @@
+[
+  {
+    "objectID": "listas/u7l4.html",
+    "href": "listas/u7l4.html",
+    "title": "Lista 4 da Unidade 7 — Arquivos CSV: gravação e ciclo completo",
+    "section": "",
+    "text": "Como usar esta lista. Esta lista fecha o conteúdo da disciplina e mistura tudo o que foi visto. Os CSV gravados aparecem logo abaixo da saída de cada programa; no Thonny, abra-os também em uma planilha (LibreOffice Calc ou Excel) para conferir se as colunas, os acentos e os decimais aparecem corretamente. Organize cada programa no ciclo ler → validar → processar → gravar, com uma função para cada etapa.\nElementos de Python desta lista: tudo das listas anteriores, mais csv.writer, writerow, writerows, csv.DictWriter, fieldnames, writeheader, encoding=\"utf-8-sig\"."
+  },
+  {
+    "objectID": "listas/u7l4.html#arquivos-desta-lista",
+    "href": "listas/u7l4.html#arquivos-desta-lista",
+    "title": "Lista 4 da Unidade 7 — Arquivos CSV: gravação e ciclo completo",
+    "section": "Arquivos desta lista",
+    "text": "Arquivos desta lista\n\nmatricula;nome;turma;nota1;nota2;frequencia\n2026001;Ana Souza;A;8,5;7,0;95\n2026002;Bruno Lima;A;5,0;6,5;80\n2026003;Carla Dias;B;9,0;9,5;100\n2026004;Davi Rocha;B;3,5;4,0;60\n2026005;Elisa Melo;A;7,0;6,0;70\n2026006;Fábio Nunes;B;6,5;7,5;90\n2026007;Gabi Prado;A;4,5;5,5;85\n2026008;Hugo Alves;B;7,5;8,0;76\n\n\ndata;tipo;prioridade\n01/04/2026;senha;baixa\n01/04/2026;impressora;média\n02/04/2026;rede;alta\n02/04/2026;senha;baixa\n03/04/2026;senha;média\n03/04/2026;rede;alta\n04/04/2026;impressora;baixa\n04/04/2026;e-mail;média\n05/04/2026;senha;baixa\n05/04/2026;rede;média"
+  },
+  {
+    "objectID": "listas/u7l4.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u7l4.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 4 da Unidade 7 — Arquivos CSV: gravação e ciclo completo",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. O que foi gravado? Prever a saída\nEscreva o conteúdo exato de saida.csv. Depois execute e confira.\nimport csv\nwith open(\"saida.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as arq:\n    w = csv.writer(arq, delimiter=\";\")\n    w.writerow([\"nome\", \"obs\"])\n    w.writerow([\"Ana\", \"ok\"])\n    w.writerows([[\"Bia\", \"faltou; justificou\"], [\"Caio\", 7.5]])\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nnome;obs\nAna;ok\nBia;\"faltou; justificou\"\nCaio;7.5\nO módulo põe aspas no campo que contém o delimitador e grava números com ponto (formate antes, se a planilha usar vírgula).\n\n\n\n\n\n2. Numerando as linhas Prever a saída\nimport csv\ncores = [\"azul\", \"verde\", \"roxo\"]\nwith open(\"cores.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as arq:\n    w = csv.writer(arq, delimiter=\";\")\n    w.writerow([\"n\", \"cor\"])\n    n = 0\n    for cor in cores:\n        n += 1\n        w.writerow([n, cor])\nwith open(\"cores.csv\", encoding=\"utf-8\") as arq:\n    print(arq.read())\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nn;cor\n1;azul\n2;verde\n3;roxo\nO contador n começa em 0 e é incrementado antes de cada writerow, por isso a numeração começa em 1."
+  },
+  {
+    "objectID": "listas/u7l4.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u7l4.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 4 da Unidade 7 — Arquivos CSV: gravação e ciclo completo",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n3. Corrija Corrigir\nimport csv\ndados = [{\"nome\": \"Ana\", \"media\": \"7,75\"}, {\"nome\": \"Bruno\", \"media\": \"5,75\"}]\nwith open(\"medias.csv\", \"w\", newline=\"\", encoding=\"utf-8-sig\") as arq:\n    w = csv.DictWriter(arq, fieldnames=[\"nome\", \"média\"], delimiter=\";\")\n    w.writeheader()\n    w.writerows(dados)\nimport csv\nwith open(\"numeros.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as arq:\n    w = csv.writer(arq, delimiter=\";\")\n    for i in range(1, 4):\n        w.writerow(i, i ** 2)\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nValueError: os dicionários têm a chave \"media\", mas fieldnames diz \"média\" — as chaves precisam ser iguais.\nTypeError: writerow recebe uma lista (uma linha): w.writerow([i, i ** 2])."
+  },
+  {
+    "objectID": "listas/u7l4.html#parte-c-escrever-programas",
+    "href": "listas/u7l4.html#parte-c-escrever-programas",
+    "title": "Lista 4 da Unidade 7 — Arquivos CSV: gravação e ciclo completo",
+    "section": "Parte C — Escrever programas",
+    "text": "Parte C — Escrever programas\n\n4. Situação final Escrever\nA partir de alunos.csv, grave situacao.csv com as colunas matricula, nome, media (vírgula decimal, duas casas) e situacao (aprovado, em exame ou reprovado por frequência, pelas regras da aula 3 da Unidade 2: a média é a das duas notas), usando csv.DictWriter.\n\n\n5. Separando turmas Escrever\nA partir de alunos.csv, grave um arquivo para cada turma (turma_A.csv, turma_B.csv…), com o mesmo cabeçalho do original. O programa não deve “saber” de antemão quais turmas existem.\n\n\n6. Ordem alfabética Escrever\nGrave alunos_ordenados.csv com os alunos em ordem alfabética de nome.\n\n\n\n\n\n\nDicaDica\n\n\n\n\n\nLeia com csv.reader, separe o cabeçalho e ordene uma lista de tuplas (nome, linha) com sorted.\n\n\n\n\n\n7. Os chamados mais frequentes Escrever\nUm setor de suporte registra os chamados em chamados.csv. Conte os chamados por tipo e grave chamados_por_tipo.csv com as colunas tipo, quantidade e percentual, ordenado do tipo mais frequente para o menos frequente. (Essa tabela é a base de um gráfico de Pareto.)\n\n\n\n\n\n\nDicaConferência\n\n\n\n\n\nsenha 4 (40,0%), rede 3 (30,0%), impressora 2 (20,0%), e-mail 1 (10,0%).\n\n\n\n\n\n8. Cadastro de clientes Escrever\nLeia o CPF, o nome e a idade de clientes até ser digitado o CPF 0, validando a idade com try–except. Grave tudo em clientes.csv. Depois, em outro programa, leia clientes.csv e grave clientes_jovens.csv (até 21 anos) e clientes_adultos.csv (acima de 21)."
+  },
+  {
+    "objectID": "listas/u7l4.html#desafio",
+    "href": "listas/u7l4.html#desafio",
+    "title": "Lista 4 da Unidade 7 — Arquivos CSV: gravação e ciclo completo",
+    "section": "Desafio",
+    "text": "Desafio\n\n9. Consulta e atualização Desafio\nEscreva um programa com menu que trabalhe sobre clientes.csv: consultar um cliente pelo CPF (mostrando nome e idade, ou oferecendo o cadastro se não existir), alterar a idade e remover um cliente. Ao sair, o programa grava o arquivo atualizado. Estruture em funções (carregar, salvar, consultar, alterar, remover, main) e use um dicionário CPF → registro enquanto o programa executa."
+  },
+  {
+    "objectID": "listas/u7l2.html",
+    "href": "listas/u7l2.html",
+    "title": "Lista 2 da Unidade 7 — Arquivos de texto: gravação e erros",
+    "section": "",
+    "text": "Como usar esta lista. Quando um programa desta página grava um arquivo, o conteúdo gravado aparece logo abaixo da saída. Os arquivos gravados continuam na pasta enquanto a página estiver aberta — assim, um programa pode ler o que outro gravou. Cuidado com o modo \"w\": ele apaga o conteúdo anterior.\nElementos de Python desta lista: tudo das listas anteriores, mais open(..., \"w\"), open(..., \"a\"), write, print(..., file=...), try–except com ValueError e FileNotFoundError."
+  },
+  {
+    "objectID": "listas/u7l2.html#arquivos-desta-lista",
+    "href": "listas/u7l2.html#arquivos-desta-lista",
+    "title": "Lista 2 da Unidade 7 — Arquivos de texto: gravação e erros",
+    "section": "Arquivos desta lista",
+    "text": "Arquivos desta lista\n\n\n\n14\n9\n22\n7\n30\n13\n8\n\n\n\n12,5\n13.1\n\ndoze\n12,9\n-\n13,4"
+  },
+  {
+    "objectID": "listas/u7l2.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u7l2.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 2 da Unidade 7 — Arquivos de texto: gravação e erros",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Gravação Prever a saída\nQual será o conteúdo de saida.txt depois de executar o programa?\nwith open(\"saida.txt\", \"w\", encoding=\"utf-8\") as arq:\n    arq.write(\"A\")\n    arq.write(\"B\\n\")\n    for i in range(3):\n        arq.write(str(i))\n    print(\"fim\", file=arq)\nwith open(\"saida.txt\", \"a\", encoding=\"utf-8\") as arq:\n    arq.write(\"C\\n\")\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nAB\n012fim\nC\nwrite não acrescenta quebra de linha; print(..., file=arq) acrescenta. O modo \"a\" escreve no fim.\n\n\n\n\n\n2. Fluxo do try Prever a saída\nO que é mostrado para as entradas 7, sete e 0? (Execute três vezes, digitando cada uma.)\ntry:\n    n = int(input(\"Número: \"))\n    print(\"Inverso:\", 1 / n)\nexcept ValueError:\n    print(\"Não é um número inteiro\")\nprint(\"fim\")\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n7 → Inverso: 0.14285714285714285 e fim. sete → Não é um número inteiro e fim. 0 → ZeroDivisionError não tratado: o programa para (e não mostra fim). Só o tipo de erro indicado no except é tratado."
+  },
+  {
+    "objectID": "listas/u7l2.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u7l2.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 2 da Unidade 7 — Arquivos de texto: gravação e erros",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n3. Corrija Corrigir\n# Gravar os números de 1 a 5, um por linha\nwith open(\"um_a_cinco.txt\", \"w\", encoding=\"utf-8\") as arq:\n    for i in range(1, 6):\n        arq.write(i)\n# Registrar cada execução sem perder as anteriores\nwith open(\"log.txt\", \"w\", encoding=\"utf-8\") as arq:\n    arq.write(\"executou\\n\")\n# Média de medidas.txt, ignorando linhas inválidas\nvalores = []\nwith open(\"medidas.txt\", encoding=\"utf-8\") as arq:\n    try:\n        for linha in arq:\n            valores.append(float(linha.strip().replace(\",\", \".\")))\n    except ValueError:\n        print(\"linha inválida ignorada\")\nprint(sum(valores) / len(valores))\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nTypeError: write só aceita strings — e falta a quebra de linha: arq.write(f\"{i}\\n\").\nO modo \"w\" apaga o registro anterior: use \"a\".\nO try envolve o laço inteiro: no primeiro erro, a leitura termina. O try deve ficar dentro do for, em volta da conversão. (Esperado: média de 12,5, 13,1, 12,9 e 13,4 = 12,975.)"
+  },
+  {
+    "objectID": "listas/u7l2.html#parte-c-escrever-programas",
+    "href": "listas/u7l2.html#parte-c-escrever-programas",
+    "title": "Lista 2 da Unidade 7 — Arquivos de texto: gravação e erros",
+    "section": "Parte C — Escrever programas",
+    "text": "Parte C — Escrever programas\n\n4. Pares e ímpares Escrever\nLeia inteiros.txt e grave dois arquivos: pares.txt, com os números pares, e impares.txt, com os ímpares, um por linha.\n\n\n5. Leitura segura de números Escrever\nEscreva ler_inteiro(mensagem), que repete a pergunta até o usuário digitar um inteiro válido (use try–except ValueError dentro de um while True). Use-a em um programa que lê a idade e o ano de nascimento.\n\n\n6. Medidas válidas Escrever\nProcesse medidas.txt: grave em medidas_validas.txt os valores válidos (com ponto decimal) e mostre na tela quantas linhas foram descartadas e quais (número da linha e conteúdo).\n\n\n7. Divisores em arquivo Escrever\nLeia inteiros positivos digitados pelo usuário (até um negativo) e grave em divisores.txt uma linha para cada número, com o número, dois-pontos e seus divisores separados por espaços: 12: 1 2 3 4 6 12.\n\n\n8. Relatório e histórico Escrever\nA partir de inteiros.txt, grave relatorio_inteiros.txt com: título, quantidade de números, soma, média, maior e menor — cada informação em uma linha, com os rótulos alinhados. Acrescente também, a cada execução, uma linha em historico.txt com um resumo (por exemplo, relatório gerado: 7 números, soma 103). Execute o programa duas ou três vezes e confira que o relatório é substituído, enquanto o histórico cresce."
+  },
+  {
+    "objectID": "listas/u7l2.html#desafio",
+    "href": "listas/u7l2.html#desafio",
+    "title": "Lista 2 da Unidade 7 — Arquivos de texto: gravação e erros",
+    "section": "Desafio",
+    "text": "Desafio\n\n9. Censura em arquivo Desafio\nLeia uma palavra e o nome de um arquivo de texto (trate o FileNotFoundError, pedindo o nome de novo). Grave um novo arquivo, com o mesmo nome acrescido de _censurado (por exemplo, texto_censurado.txt), em que todas as ocorrências da palavra foram trocadas por asteriscos (tantos quantas forem as letras da palavra).\n\nO rato roeu a roupa do rei de Roma.\nO rei, irritado, mandou prender o rato.\nMas o rato fugiu pela janela."
+  },
+  {
+    "objectID": "listas/u6l2.html",
+    "href": "listas/u6l2.html",
+    "title": "Lista 2 da Unidade 6 — Dicionários II",
+    "section": "",
+    "text": "Como usar esta lista. Esta lista fecha a Unidade 6. Os exercícios usam o acervo de uma pequena biblioteca, definido abaixo. Copie a definição de acervo para cada bloco em que for usá-la (ou para o seu arquivo no Thonny).\nElementos de Python desta lista: tudo das listas anteriores, mais registros como dicionários, listas de dicionários, dicionários de listas, not in e is None / is not None."
+  },
+  {
+    "objectID": "listas/u6l2.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u6l2.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 2 da Unidade 6 — Dicionários II",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Acessando registros Prever a saída\nlivros = [{\"titulo\": \"A\", \"ano\": 1990, \"notas\": [7, 9]},\n          {\"titulo\": \"B\", \"ano\": 2005, \"notas\": [8]}]\nprint(livros[1][\"titulo\"], livros[0][\"notas\"][1])\nlivros[1][\"notas\"].append(10)\nprint(livros[1][\"notas\"], len(livros))\nfor l in livros:\n    print(l[\"titulo\"], sum(l[\"notas\"]) / len(l[\"notas\"]))\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nB 9\n[8, 10] 2\nA 8.0\nB 9.0\n\n\n\n\n\n2. Agrupamento Rastrear\nQual é o dicionário grupos ao final?\nnomes = [\"Ana\", \"Bia\", \"Caio\", \"Abel\", \"Bruno\"]\ngrupos = {}\nfor n in nomes:\n    letra = n[0]\n    if letra not in grupos:\n        grupos[letra] = []\n    grupos[letra].append(n)\nprint(grupos)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n{'A': ['Ana', 'Abel'], 'B': ['Bia', 'Bruno'], 'C': ['Caio']}"
+  },
+  {
+    "objectID": "listas/u6l2.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u6l2.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 2 da Unidade 6 — Dicionários II",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n3. Corrija Corrigir\n# Agrupar números por paridade\ngrupos = {}\nfor n in [1, 2, 3, 4]:\n    chave = \"par\" if n % 2 == 0 else \"ímpar\"\n    grupos[chave].append(n)\nprint(grupos)\ndef buscar(acervo, titulo):\n    for livro in acervo:\n        if livro[\"titulo\"] == titulo:\n            return livro\n        return None\n\nacervo = [{\"titulo\": \"X\"}, {\"titulo\": \"Y\"}]\nprint(buscar(acervo, \"Y\"))     # esperado: {'titulo': 'Y'}\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nKeyError: a lista de cada grupo precisa ser criada na primeira vez (if chave not in grupos: grupos[chave] = []).\nO return None está dentro do for: a busca desiste no primeiro livro. Ele deve ficar depois do laço."
+  },
+  {
+    "objectID": "listas/u6l2.html#parte-c-escrever-funções-sobre-o-acervo",
+    "href": "listas/u6l2.html#parte-c-escrever-funções-sobre-o-acervo",
+    "title": "Lista 2 da Unidade 6 — Dicionários II",
+    "section": "Parte C — Escrever funções sobre o acervo",
+    "text": "Parte C — Escrever funções sobre o acervo\n\n4. Disponíveis Escrever\nEscreva disponiveis(acervo), que retorna a lista dos títulos com pelo menos um exemplar disponível (exemplares − emprestados &gt; 0).\n\n\n5. Por autor Escrever\n\ntitulos_por_autor(acervo): retorna um dicionário autor → lista de títulos.\nUse-o para mostrar um relatório organizado por autor e para descobrir o autor com mais títulos no acervo.\n\n\n\n6. Empréstimo e devolução Escrever\nEscreva emprestar(acervo, titulo) e devolver(acervo, titulo), que alteram o registro do livro e retornam True se a operação foi possível ou False caso contrário (livro inexistente, sem exemplares disponíveis, nada a devolver). Use a função buscar e teste com asserts, inclusive conferindo o campo emprestados depois de cada operação.\n\n\n7. Por século Escrever\nEscreva por_seculo(acervo), que retorna um dicionário século → quantidade de títulos (por exemplo, {\"XIX\": 4, \"XX\": 3}).\n\n\n8. Ranking Escrever\nMostre os livros em ordem de taxa de ocupação (emprestados ÷ exemplares), da maior para a menor.\n\n\n\n\n\n\nDicaDica\n\n\n\n\n\nMonte uma lista de tuplas (taxa, titulo) e use sorted(..., reverse=True): as tuplas são comparadas pelo primeiro elemento (Lista 4 da Unidade 5)."
+  },
+  {
+    "objectID": "listas/u6l2.html#desafio",
+    "href": "listas/u6l2.html#desafio",
+    "title": "Lista 2 da Unidade 6 — Dicionários II",
+    "section": "Desafio",
+    "text": "Desafio\n\n9. Agenda de contatos Desafio\nFaça um programa com menu para uma agenda de contatos guardada em um dicionário nome → registro ({\"telefone\": …, \"email\": …, \"aniversario\": (dia, mes)}). Opções: incluir, buscar, alterar o telefone, remover, listar em ordem alfabética e mostrar os aniversariantes de um mês. Organize em funções com docstrings e teste as funções que não fazem input/print com asserts."
+  },
+  {
+    "objectID": "listas/u5l4.html",
+    "href": "listas/u5l4.html",
+    "title": "Lista 4 da Unidade 5 — Tabelas e tuplas",
+    "section": "",
+    "text": "Como usar esta lista. Esta lista fecha a Unidade 5. Nos exercícios com tabelas, desenhe a tabela no papel com os índices [i][j] antes de programar. Use tuplas para registros de tamanho fixo e listas para coleções que crescem.\nElementos de Python desta lista: tudo das listas anteriores, mais listas de listas (m[i][j]), tuplas, desempacotamento em for e a expressão condicional a if cond else b."
+  },
+  {
+    "objectID": "listas/u5l4.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u5l4.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 4 da Unidade 5 — Tabelas e tuplas",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Índices em tabelas Prever a saída\nm = [[1, 2, 3],\n     [4, 5, 6],\n     [7, 8, 9]]\nprint(m[1][2], m[2][0], m[-1][-1])\nprint(m[0])\nprint(len(m), len(m[0]))\nprint(m[0][0] + m[1][1] + m[2][2])\nprint(m[1][1] if m[0][0] &gt; 5 else m[2][2])\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n6 7 9 · [1, 2, 3] · 3 3 · 15 (a diagonal principal) · 9 (como m[0][0] &gt; 5 é falso, a expressão condicional escolhe m[2][2]).\n\n\n\n\n\n2. Tuplas Prever a saída\np = (3, 4)\nx, y = p\nprint(x * y)\npontos = [(1, 2), (0, 5), (3, 1)]\nfor a, b in pontos:\n    print(a + b, end=\" \")\nprint()\nprint(sorted(pontos))\nprint(max(pontos))\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n12 · 3 5 4 · [(0, 5), (1, 2), (3, 1)] · (3, 1). Tuplas são comparadas elemento a elemento, começando pelo primeiro."
+  },
+  {
+    "objectID": "listas/u5l4.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u5l4.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 4 da Unidade 5 — Tabelas e tuplas",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n3. Corrija Corrigir\n# Soma de cada coluna\nm = [[1, 2], [3, 4], [5, 6]]\nfor j in range(len(m)):\n    soma = 0\n    for i in range(len(m[0])):\n        soma += m[i][j]\n    print(soma)\n# Atualizar a nota de um registro\nregistro = (\"Ana\", 7.5)\nregistro[1] = 8.0\nprint(registro)\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nOs limites estão trocados: j percorre as colunas (len(m[0])) e i as linhas (len(m)). Resultado esperado: 9 e 12.\nTuplas são imutáveis: crie outra tupla, registro = (registro[0], 8.0), ou use uma lista se o registro precisar mudar."
+  },
+  {
+    "objectID": "listas/u5l4.html#parte-c-escrever-funções",
+    "href": "listas/u5l4.html#parte-c-escrever-funções",
+    "title": "Lista 4 da Unidade 5 — Tabelas e tuplas",
+    "section": "Parte C — Escrever funções",
+    "text": "Parte C — Escrever funções\n\n4. Somas de linhas e colunas Escrever\nEscreva somas_linhas(m) e somas_colunas(m), que retornam listas. Teste com\nm = [[1, 0, 4, -3],\n     [2, 5, -2, 1],\n     [0, 3, 1, 6],\n     [2, -2, 0, 1]]\nesperando [2, 6, 10, 1] e [5, 6, 3, 5].\n\n\n5. Quadrado mágico Escrever\nUma tabela 3 × 3 é um quadrado mágico se as somas de cada linha, de cada coluna e das duas diagonais forem todas iguais. Escreva eh_magico(m). Teste: [[8, 1, 6], [3, 5, 7], [4, 9, 2]] e [[8, 0, 7], [4, 5, 6], [3, 10, 2]] são mágicos; [[1, 2, 3], [4, 5, 6], [7, 8, 9]] não é (as linhas têm somas diferentes, embora as diagonais sejam iguais!); [[5, 5, 5], [5, 5, 5], [5, 5, 4]] também não.\n\n\n6. Tabela × vetor Escrever\nEscreva multiplica(m, v), que retorna a lista em que cada elemento é o produto interno de uma linha de m com v. Teste: multiplica([[1, 2], [3, 4]], [10, 1]) → [12, 34].\n\n\n7. Pontos e distâncias Escrever\nOs pontos de um percurso estão em uma lista de tuplas (x, y). Escreva comprimento(percurso), que retorna a soma das distâncias entre pontos consecutivos. Teste: [(0, 0), (3, 4), (3, 0)] → 9.0.\n\n\n8. Boletim Escrever\nA turma está em uma lista de tuplas (nome, n1, n2, frequencia). Escreva um programa que mostre um boletim em tabela alinhada, com a média de cada aluno e a situação (aprovado, em exame ou reprovado por frequência — use as funções media e situacao da aula 1 da Unidade 4) e, no fim, a média de cada prova.\nturma = [(\"Ana\", 8.5, 7.0, 95), (\"Bruno\", 5.0, 6.5, 80),\n         (\"Carla\", 9.0, 9.5, 100), (\"Davi\", 3.5, 4.0, 60)]\n# escreva aqui as funções e o boletim\n\n\n\n\n\n\nDicaResultado esperado\n\n\n\n\n\nAna 7.75 Aprovado; Bruno 5.75 Em exame; Carla 9.25 Aprovado; Davi 3.75 Reprovado por frequência. Média da 1ª prova: 6.50; da 2ª prova: 6.75."
+  },
+  {
+    "objectID": "listas/u5l4.html#desafio",
+    "href": "listas/u5l4.html#desafio",
+    "title": "Lista 4 da Unidade 5 — Tabelas e tuplas",
+    "section": "Desafio",
+    "text": "Desafio\n\n9. Jogo da velha Desafio\nO tabuleiro é uma lista de listas 3 × 3 com \"X\", \"O\" ou \" \". Escreva vencedor(t), que retorna \"X\", \"O\" ou None, verificando linhas, colunas e diagonais. Depois, escreva um programa para duas pessoas jogarem, mostrando o tabuleiro a cada jogada e recusando casas ocupadas ou inválidas."
+  },
+  {
+    "objectID": "listas/u5l2.html",
+    "href": "listas/u5l2.html",
+    "title": "Lista 2 da Unidade 5 — Listas I",
+    "section": "",
+    "text": "Como usar esta lista. Para testar mais rápido, muitos exercícios podem começar com uma lista escrita no código (por exemplo, notas = [7.0, 5.5, 9.0]) e só depois passar a ler os dados com input. Prefira funções que recebem listas e retornam resultados, com asserts.\nElementos de Python desta lista: tudo das listas anteriores, mais listas ([]), índices, fatias, alteração de elementos, append, for sobre listas, len, sum, min, max, in e join."
+  },
+  {
+    "objectID": "listas/u5l2.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u5l2.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 2 da Unidade 5 — Listas I",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Operações com listas Prever a saída\nv = [4, 8, 15, 16, 23, 42]\nprint(v[2], v[-2], len(v))\nprint(v[1:4])\nv[0] = v[0] + v[-1]\nprint(v[0], sum(v[:2]))\nw = []\nfor x in v:\n    if x % 2 == 0:\n        w.append(x // 2)\nprint(w)\nprint(\"-\".join([\"a\", \"b\", \"c\"]))\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n15 23 6\n[8, 15, 16]\n46 54\n[23, 4, 8, 21]\na-b-c\n\n\n\n\n\n2. Percorrendo por índice Rastrear\nv = [3, 1, 4, 1, 5]\nfor i in range(1, len(v)):\n    v[i] = v[i] + v[i - 1]\nprint(v)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n[3, 4, 8, 9, 14]: cada posição passa a guardar a soma acumulada até ela."
+  },
+  {
+    "objectID": "listas/u5l2.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u5l2.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 2 da Unidade 5 — Listas I",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n3. Corrija Corrigir\n# Mostrar o último elemento\nv = [10, 20, 30]\nprint(v[3])\n# Montar a lista dos quadrados de 1 a 5\nquadrados = []\nfor i in range(1, 6):\n    quadrados = i ** 2\nprint(quadrados)\n# Média de uma lista\ndef media(lista):\n    return sum(lista) / len(lista)\n\nprint(media([]))\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nIndexError: use v[-1] ou v[len(v) - 1].\nA lista foi substituída por um número: use quadrados.append(i ** 2).\nZeroDivisionError com a lista vazia: decida o que a função deve fazer nesse caso (por exemplo, retornar 0 ou None) e teste-o."
+  },
+  {
+    "objectID": "listas/u5l2.html#parte-c-escrever-programas",
+    "href": "listas/u5l2.html#parte-c-escrever-programas",
+    "title": "Lista 2 da Unidade 5 — Listas I",
+    "section": "Parte C — Escrever programas",
+    "text": "Parte C — Escrever programas\n\n4. Ordem inversa Escrever\nLeia 10 números reais, guarde-os em uma lista e mostre-os na ordem inversa — primeiro com fatiamento e depois com um for sobre os índices.\n\n\n5. Acima da média Escrever\nLeia as notas de uma turma (até ser digitada uma nota negativa) e mostre a média e as notas que ficaram acima dela.\n\n\n6. Produto interno Escrever\nEscreva produto_interno(x, y), que recebe duas listas de mesmo tamanho e retorna \\(\\sum x_i \\cdot y_i\\). Teste: [1, 2, 3] e [4, 5, 6] → 32.\n\n\n7. Listas paralelas Escrever\nLeia o nome, a idade e a altura de 5 pessoas, guardando cada informação em uma lista (nomes, idades, alturas). Mostre o nome da pessoa mais velha e o da mais alta.\n\n\n\n\n\n\nDicaDica\n\n\n\n\n\nOs dados de uma mesma pessoa estão no mesmo índice nas três listas: encontre o índice do maior valor e use-o em nomes.\n\n\n\n\n\n8. Repetidos Escrever\nLeia números positivos (até um negativo) e diga se há algum valor repetido. Faça de duas formas: (a) verificando com in antes de cada append; (b) depois de ler tudo, com dois laços aninhados.\n\n\n9. Contadores por década Escrever\nLeia anos de nascimento (até um negativo) e conte quantas pessoas nasceram nas décadas de 1950, 1960, 1970, 1980 e 1990, usando uma lista de contadores cont = [0, 0, 0, 0, 0]. Descubra uma fórmula que leve do ano ao índice do contador, sem usar if para escolher a década (anos fora de 1950–1999 devem ser ignorados).\n\n\n10. Sem repetições consecutivas Escrever\nEscreva sem_consecutivos(v), que retorna uma nova lista sem elementos repetidos consecutivos: [0, 0, 1, 2, 2, 2, 3, 0, 0] → [0, 1, 2, 3, 0]."
+  },
+  {
+    "objectID": "listas/u5l2.html#desafio",
+    "href": "listas/u5l2.html#desafio",
+    "title": "Lista 2 da Unidade 5 — Listas I",
+    "section": "Desafio",
+    "text": "Desafio\n\n11. Três consecutivos Desafio\nEscreva maior_soma_tres(v), que retorna a maior soma de três elementos consecutivos da lista. Para [5, 2, -2, -7, 3, 14, 10, -3, 9, -6, 4, 1, -1, 2, -2], a resposta é 27 (3 + 14 + 10). E se quiséssemos a maior soma de um trecho consecutivo de qualquer tamanho? (Para a mesma lista: 33.)"
+  },
+  {
+    "objectID": "listas/u4l3.html",
+    "href": "listas/u4l3.html",
+    "title": "Lista 3 da Unidade 4 — Organização e testes",
+    "section": "",
+    "text": "Como usar esta lista. Esta lista fecha a Unidade 4. A partir de agora, todo programa deve ter: funções com docstring, testes com assert para as funções que calculam algo e um main() com a leitura e a exibição. Os blocos de arquivo (como geometria.py, abaixo) funcionam como arquivos na mesma pasta do programa: podem ser editados e importados.\nElementos de Python desta lista: tudo das listas anteriores, mais docstrings, help(), assert, main(), import de módulos próprios e from ... import ...."
+  },
+  {
+    "objectID": "listas/u4l3.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u4l3.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 3 da Unidade 4 — Organização e testes",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Testes que passam e que falham Prever a saída\nQuais assert falham? Pense antes de executar. (O programa para no primeiro que falhar; comente-o com # para ver os seguintes.)\ndef ultimo_algarismo(n):\n    \"\"\"Retorna o último algarismo de um inteiro não negativo.\"\"\"\n    return n % 10\n\nassert ultimo_algarismo(1234) == 4\nassert ultimo_algarismo(7) == 7\nassert ultimo_algarismo(0) == 0\nassert ultimo_algarismo(50) == 5\nassert ultimo_algarismo(99) == 9\nprint(\"fim\")\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nSó o quarto falha: 50 % 10 é 0. O erro está no teste, não na função! Um teste também pode estar errado — por isso, calcule os resultados esperados com cuidado.\n\n\n\n\n\n2. Floats em testes Prever a saída\ndef media(a, b, c):\n    \"\"\"Média aritmética de três números.\"\"\"\n    return (a + b + c) / 3\n\nprint(media(0.1, 0.2, 0.3))\nprint(media(0.1, 0.2, 0.3) == 0.2)\nprint(abs(media(0.1, 0.2, 0.3) - 0.2) &lt; 1e-9)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n0.20000000000000004, False, True. Por isso, em testes com float, compare com tolerância."
+  },
+  {
+    "objectID": "listas/u4l3.html#parte-b-escrever-testes",
+    "href": "listas/u4l3.html#parte-b-escrever-testes",
+    "title": "Lista 3 da Unidade 4 — Organização e testes",
+    "section": "Parte B — Escrever testes",
+    "text": "Parte B — Escrever testes\n\n3. Testes para funções prontas Escrever\nEscreva pelo menos quatro assert para cada função abaixo, incluindo casos-limite. Depois troque os seus testes com um colega: algum teste dele encontrou algo que os seus não encontraram?\ndef eh_bissexto(ano):\n    \"\"\"True se o ano é bissexto no calendário gregoriano.\"\"\"\n    return (ano % 4 == 0 and ano % 100 != 0) or ano % 400 == 0\n\ndef conceito(nota):\n    \"\"\"Converte uma nota de 0 a 10 no conceito A, B, C ou D.\"\"\"\n    if nota &gt;= 9:\n        return \"A\"\n    elif nota &gt;= 7.5:\n        return \"B\"\n    elif nota &gt;= 6:\n        return \"C\"\n    return \"D\"\n\nassert eh_bissexto(2024)\nassert not eh_bissexto(2023)\n# continue\n\n\n4. O detetive Corrigir\nExatamente duas destas funções têm erros. Escreva asserts (com resultados calculados à mão) até encontrá-las e corrija.\ndef perimetro_retangulo(b, h):\n    \"\"\"Perímetro de um retângulo de lados b e h.\"\"\"\n    return 2 * b + h\n\ndef maior(a, b):\n    \"\"\"O maior de dois números.\"\"\"\n    if a &gt; b:\n        return a\n    return b\n\ndef segundos(h, m, s):\n    \"\"\"Converte horas, minutos e segundos em segundos.\"\"\"\n    return h * 3600 + m * 60 + s\n\ndef fatorial(n):\n    \"\"\"n! = 1 x 2 x ... x n (0! = 1).\"\"\"\n    resultado = 0\n    for i in range(1, n + 1):\n        resultado *= i\n    return resultado\n\n# seus testes\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nperimetro_retangulo (faltam parênteses: 2 * (b + h)) e fatorial (o acumulador de produto começa em 1)."
+  },
+  {
+    "objectID": "listas/u4l3.html#parte-c-módulos-próprios",
+    "href": "listas/u4l3.html#parte-c-módulos-próprios",
+    "title": "Lista 3 da Unidade 4 — Organização e testes",
+    "section": "Parte C — Módulos próprios",
+    "text": "Parte C — Módulos próprios\n\n5. Um módulo de geometria Escrever\nComplete o módulo geometria.py com as funções indicadas (todas com docstring). No programa, importe o módulo e escreva os testes.\n\n\"\"\"Funções de geometria plana.\"\"\"\nimport math\n\ndef area_circulo(raio):\n    \"\"\"Área de um círculo de raio dado.\"\"\"\n    return math.pi * raio ** 2\n\ndef area_retangulo(base, altura):\n    \"\"\"Área de um retângulo.\"\"\"\n    return base * altura\n\n# acrescente: area_triangulo(base, altura), hipotenusa(a, b),\n# distancia(x1, y1, x2, y2)\n\nimport geometria\n\nassert abs(geometria.area_circulo(1) - 3.141592653589793) &lt; 1e-9\nassert geometria.area_retangulo(3, 4) == 12\n# testes de area_triangulo, hipotenusa e distancia\nprint(\"Todos os testes passaram\")\n\n\n6. Programa principal com menu Escrever\nUsando o módulo geometria.py, escreva um programa com main() que mostre um menu com as figuras disponíveis, leia a opção e os dados necessários, mostre o resultado e repita até o usuário escolher 0 — Sair. Opções inválidas devem gerar uma mensagem.\nfrom geometria import area_circulo, area_retangulo\n\ndef main():\n    \"\"\"Menu de cálculos geométricos.\"\"\"\n    pass\n\nmain()"
+  },
+  {
+    "objectID": "listas/u4l3.html#parte-d-organizar-um-programa",
+    "href": "listas/u4l3.html#parte-d-organizar-um-programa",
+    "title": "Lista 3 da Unidade 4 — Organização e testes",
+    "section": "Parte D — Organizar um programa",
+    "text": "Parte D — Organizar um programa\n\n7. Reorganize Modificar\nO programa abaixo funciona, mas está todo “solto”. Reorganize-o em funções com docstrings (uma para validar a leitura, uma para calcular, uma para classificar), escreva asserts para as funções de cálculo e coloque o resto em main().\npeso = float(input(\"Peso (kg): \"))\nwhile peso &lt;= 0:\n    peso = float(input(\"Peso inválido. Peso (kg): \"))\naltura = float(input(\"Altura (m): \"))\nwhile altura &lt;= 0:\n    altura = float(input(\"Altura inválida. Altura (m): \"))\nimc = peso / altura ** 2\nif imc &lt; 18.5:\n    print(f\"IMC {imc:.1f}: abaixo do peso\")\nelif imc &lt; 25:\n    print(f\"IMC {imc:.1f}: peso normal\")\nelif imc &lt; 30:\n    print(f\"IMC {imc:.1f}: sobrepeso\")\nelse:\n    print(f\"IMC {imc:.1f}: obesidade\")"
+  },
+  {
+    "objectID": "listas/u4l3.html#desafio",
+    "href": "listas/u4l3.html#desafio",
+    "title": "Lista 3 da Unidade 4 — Organização e testes",
+    "section": "Desafio",
+    "text": "Desafio\n\n8. Desenvolvimento guiado por testes Desafio\nEscreva primeiro os testes e depois a função. A função digitos_iguais(n) retorna True se todos os algarismos de um inteiro positivo forem iguais (7, 33, 5555) e False caso contrário (12, 1011, 9998). Escreva pelo menos oito asserts — incluindo números de um algarismo e números como 1011, em que o algarismo diferente está “escondido” no meio —, execute-os (eles vão falhar, pois a função ainda não existe ou está vazia) e só então implemente a função até todos passarem."
+  },
+  {
+    "objectID": "listas/u4l1.html",
+    "href": "listas/u4l1.html",
+    "title": "Lista 1 da Unidade 4 — Introdução a funções",
+    "section": "",
+    "text": "Como usar esta lista. Em todos os exercícios de escrita, as funções devem retornar o resultado (com return); a leitura (input) e a exibição (print) ficam no programa principal — a não ser que o enunciado peça uma função que mostre algo na tela. Teste cada função com as chamadas indicadas.\nElementos de Python desta lista: tudo das Unidades 1 a 3, mais def, parâmetros, argumentos, return, None e pass."
+  },
+  {
+    "objectID": "listas/u4l1.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u4l1.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 1 da Unidade 4 — Introdução a funções",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Chamadas encadeadas Prever a saída\ndef soma(a, b):\n    return a + b\n\ndef quadrado(x):\n    return x * x\n\nprint(soma(2, 3))\nprint(quadrado(soma(1, 2)))\nprint(soma(quadrado(2), quadrado(3)))\nprint(quadrado(quadrado(2)) - soma(1, soma(1, 1)))\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n5, 9, 13 e 13 (16 − 3).\n\n\n\n\n\n2. Imprimir ou retornar? Prever a saída\ndef a(x):\n    print(x + 1)\n\ndef b(x):\n    return x + 1\n\nr = a(1)\ns = b(1)\nprint(r, s)\nb(10)\nprint(b(b(10)))\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n2\nNone 2\n12\nA chamada b(10) sozinha calcula 11, mas o valor é descartado: nada aparece. Só o print mostra algo na tela.\n\n\n\n\n\n3. A ordem dos argumentos Prever a saída\ndef descricao(nome, idade):\n    return f\"{nome} tem {idade} anos\"\n\nprint(descricao(\"Ana\", 19))\nprint(descricao(19, \"Ana\"))\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nAna tem 19 anos e 19 tem Ana anos. Os argumentos são associados aos parâmetros pela posição."
+  },
+  {
+    "objectID": "listas/u4l1.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u4l1.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 1 da Unidade 4 — Introdução a funções",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n4. Funções com defeito Corrigir\n# Deveria mostrar 25\ndef quadrado(x):\n    resultado = x * x\n\nprint(quadrado(5))\n# Deveria mostrar 10.0\ndef media(a, b):\nreturn (a + b) / 2\n\nprint(media(8, 12))\nprint(area(3, 4))\n\ndef area(base, altura):\n    return base * altura\ndef maior(a, b):\n    if a &gt; b:\n        return a\n    return b\n\nprint(maior(3))\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nFalta return resultado: a função devolve None.\nIndentationError: o corpo da função precisa de recuo.\nNameError: a função é chamada antes de ser definida. Defina as funções no início do programa.\nTypeError: a função espera dois argumentos e recebeu um."
+  },
+  {
+    "objectID": "listas/u4l1.html#parte-c-escrever-funções",
+    "href": "listas/u4l1.html#parte-c-escrever-funções",
+    "title": "Lista 1 da Unidade 4 — Introdução a funções",
+    "section": "Parte C — Escrever funções",
+    "text": "Parte C — Escrever funções\n\n5. Soma de três Escrever\nEscreva soma3(a, b, c), que retorna a soma dos três parâmetros. Teste: soma3(1, 2, 3) → 6.\n\n\n6. Sinal Escrever\nEscreva sinal(x), que retorna \"P\" se x for positivo, \"N\" se for negativo e \"Z\" se for zero. Teste com 5, −2 e 0.\n\n\n7. Horário de 12 horas Escrever\nEscreva formato_12h(hora, minuto), que recebe um horário no formato 24 horas e retorna uma string no formato de 12 horas. Testes: (17, 43) → \"5:43 PM\"; (0, 5) → \"12:05 AM\"; (12, 0) → \"12:00 PM\".\n\n\n\n\n\n\nDicaDica\n\n\n\n\n\nPara mostrar o minuto sempre com dois dígitos, use f\"{minuto:02d}\".\n\n\n\n\n\n8. Data por extenso Escrever\nEscreva nome_do_mes(m), que retorna o nome do mês (1 = \"janeiro\"…), e data_por_extenso(dia, mes, ano), que usa a primeira e retorna, por exemplo, \"3 de novembro de 2009\".\n\n\n9. Número perfeito Escrever\nEscreva soma_divisores_proprios(n) e eh_perfeito(n), que retorna True se n é perfeito (igual à soma de seus divisores próprios) e False caso contrário. Use a segunda para mostrar os números perfeitos menores que 1000.\n\n\n10. Desenhos com funções Escrever\nAqui as funções mostram algo na tela (e não retornam nada). Escreva:\n\nescada(n), que mostra 1, 2 2, 3 3 3… até n repetido n vezes;\ncontagem(n), que mostra 1, 1 2, 1 2 3… até 1 2 … n.\n\n\n\n11. Módulo de um vetor Escrever\nEscreva modulo(x, y, z), que retorna o comprimento do vetor \\((x, y, z)\\): \\(\\sqrt{x^2 + y^2 + z^2}\\). Teste: modulo(2, 3, 6) → 7.0."
+  },
+  {
+    "objectID": "listas/u4l1.html#desafio",
+    "href": "listas/u4l1.html#desafio",
+    "title": "Lista 1 da Unidade 4 — Introdução a funções",
+    "section": "Desafio",
+    "text": "Desafio\n\n12. Máximo divisor comum e mínimo múltiplo comum Desafio\nEscreva mdc(a, b) (pelo algoritmo de Euclides) e mmc(a, b), sabendo que \\(\\text{mmc}(a, b) = \\dfrac{a \\cdot b}{\\text{mdc}(a, b)}\\). A função mmc deve chamar mdc. Depois escreva simplificar(num, den), que mostra a fração simplificada (por exemplo, 8/16 → 1/2), e use-a no exercício da soma de frações da Lista 3 da Unidade 1."
+  },
+  {
+    "objectID": "listas/u3l3.html",
+    "href": "listas/u3l3.html",
+    "title": "Lista 3 da Unidade 3 — Padrões de laços",
+    "section": "",
+    "text": "Como usar esta lista. Para cada problema, identifique qual padrão (ou combinação de padrões) da folha-resumo ele usa antes de programar: contador, acumulador, média, máximo/mínimo, contagem condicional, validação, busca com break, ignorar com continue.\nElementos de Python desta lista: tudo das listas anteriores, mais break, continue e while True."
+  },
+  {
+    "objectID": "listas/u3l3.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u3l3.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 3 da Unidade 3 — Padrões de laços",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Contadores condicionais Rastrear\na = 0\nb = 0\nc = 0\nwhile a &lt; 20:\n    a = a + 1\n    if a % 2 == 0:\n        b = b + 1\n    if a % 3 == 0:\n        c = c + 1\nprint(b, c)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n10 6: b conta os pares de 1 a 20 e c conta os múltiplos de 3 (3, 6, 9, 12, 15, 18).\n\n\n\n\n\n2. break e continue Prever a saída\n\n\nfor i in range(1, 10):\n    if i % 4 == 0:\n        break\n    print(i)\nprint(\"fim\")\n\nfor i in range(1, 10):\n    if i % 4 == 0:\n        continue\n    print(i)\nprint(\"fim\")\n\n\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nEsquerda: 1 2 3 fim (o laço termina ao chegar no 4). Direita: 1 2 3 5 6 7 9 fim (só o 4 e o 8 são pulados).\n\n\n\n\n\n3. Qual padrão? Prever a saída\nDiga qual padrão cada trecho implementa e o que ele mostra para os valores 4, 9, 2 e 7 (nesta ordem).\nOs dois programas leem quatro números (as entradas 4, 9, 2 e 7 já estão definidas).\n\n\n# (a)\nx = 0\nfor i in range(4):\n    v = int(input(\"Valor: \"))\n    if v &gt; 5:\n        x += 1\nprint(x)\n\n# (b)\nx = int(input(\"Valor: \"))\nfor i in range(3):\n    v = int(input(\"Valor: \"))\n    if v &lt; x:\n        x = v\nprint(x)\n\n\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n\ncontagem condicional: 2 (9 e 7 são maiores que 5). (b) mínimo, começando pela primeira leitura: 2."
+  },
+  {
+    "objectID": "listas/u3l3.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u3l3.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 3 da Unidade 3 — Padrões de laços",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n4. Máximo com erro Corrigir\nO programa deveria mostrar o maior de 5 números. Encontre entradas para as quais ele erra e corrija.\nmaior = 0\nfor i in range(5):\n    v = float(input(\"Valor: \"))\n    if v &gt; maior:\n        maior = v\nprint(\"Maior:\", maior)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nCom todos os valores negativos, o programa mostra 0, que nem foi digitado. Inicialize maior com a primeira leitura."
+  },
+  {
+    "objectID": "listas/u3l3.html#parte-c-escrever-programas",
+    "href": "listas/u3l3.html#parte-c-escrever-programas",
+    "title": "Lista 3 da Unidade 3 — Padrões de laços",
+    "section": "Parte C — Escrever programas",
+    "text": "Parte C — Escrever programas\n\n5. O maior de dez Escrever\nLeia 10 números e mostre o maior e a posição (1 a 10) em que ele apareceu pela primeira vez.\n\n\n6. Pares e ímpares Escrever\nLeia 10 números inteiros e mostre quantos são pares e quantos são ímpares.\n\n\n7. Faixas etárias Escrever\nLeia o número N de alunos e a idade de cada um, validando que as idades estejam entre 0 e 120. Mostre a porcentagem de jovens (até 25), adultos (26 a 60) e idosos (acima de 60).\n\n\n8. Salto em distância Escrever\nCada atleta tem direito a cinco saltos. O melhor e o pior são descartados, e o resultado é a média dos três restantes. Leia o nome do atleta e os cinco saltos e mostre o resultado com duas casas.\n\n\n\n\n\n\nDicaDica\n\n\n\n\n\nNão é preciso saber quais saltos sobraram: resultado = (soma − maior − menor) ÷ 3. Teste: 6.5, 6.1, 6.2, 5.4, 6.4 → 6.23.\n\n\n\n\n\n9. Lanchonete Escrever\n\n\n\nCódigo\nItem\nPreço\n\n\n\n\n100\nCachorro-quente\nR$ 10,00\n\n\n101\nMisto-quente\nR$ 14,00\n\n\n102\nMisto com ovo\nR$ 15,50\n\n\n103\nHambúrguer\nR$ 12,70\n\n\n104\nCheeseburger\nR$ 11,90\n\n\n105\nRefrigerante\nR$ 5,00\n\n\n\nLeia o código e a quantidade de cada item pedido, até o código 0. Para cada item, mostre o valor (preço × quantidade); ignore com continue códigos inexistentes (com uma mensagem). No final, mostre o total do pedido.\n\n\n10. A mais alta e a mais leve Escrever\nUma academia quer descobrir o cliente mais alto, o mais baixo, o mais pesado e o mais leve. Leia, para cada cliente, o código, a altura e o peso, até que seja digitado o código 0. Mostre os códigos dos clientes em cada situação.\n\n\n11. Primo Escrever\nLeia um inteiro e diga se ele é primo. Use break ao encontrar o primeiro divisor. Pense: é preciso testar todos os divisores até N − 1? Até onde basta testar?"
+  },
+  {
+    "objectID": "listas/u3l3.html#desafio",
+    "href": "listas/u3l3.html#desafio",
+    "title": "Lista 3 da Unidade 3 — Padrões de laços",
+    "section": "Desafio",
+    "text": "Desafio\n\n12. Adivinhe o número Desafio\nO programa guarda um número secreto (por exemplo, secreto = 37). O jogador tem até 7 tentativas; a cada palpite, o programa diz “maior” ou “menor”. Se acertar, mostre em quantas tentativas e encerre com break. Se as tentativas acabarem, revele o número. Qual estratégia garante acertar qualquer número de 1 a 100 em no máximo 7 tentativas?"
+  },
+  {
+    "objectID": "listas/u3l1.html",
+    "href": "listas/u3l1.html",
+    "title": "Lista 1 da Unidade 3 — Repetição com while",
+    "section": "",
+    "text": "Como usar esta lista. Para cada laço, identifique os três elementos: inicialização, condição e atualização. Nos exercícios de rastreio, monte uma tabela com uma linha por volta do laço. Se um programa seu ficar preso em um laço infinito, no navegador ele é interrompido após alguns segundos; no Thonny, use Stop (Ctrl+F2).\nElementos de Python desta lista: tudo das Unidades 1 e 2, mais while, contadores, acumuladores, sentinelas e os operadores +=, -=, *=."
+  },
+  {
+    "objectID": "listas/u3l1.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u3l1.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 1 da Unidade 3 — Repetição com while",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Rastreio de laços Rastrear\nMonte a tabela de rastreio e diga o que cada programa mostra.\n\n\nm = 1\nn = 0\ni = 1\nwhile i &lt;= 5:\n    i = i + 1\n    m = m * 2\n    n = n + m // 2\nprint(n, m)\n\nn = 0\nm = 7\nwhile n &lt; m:\n    n = n + 3\n    m = m + 1\nprint(n + m)\n\na = 1\nb = 1\nwhile a + b &lt; 40:\n    a = a + b\n    b = b + a\nprint(b)\n\n\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n31 32 · 23 · 55.\nNo segundo programa: volta 1 → n = 3, m = 8; volta 2 → 6, 9; volta 3 → 9, 10; volta 4 → 12, 11; a condição 12 &lt; 11 é falsa e o laço termina: 12 + 11 = 23. No terceiro: (a, b) passa por (2, 3), (5, 8), (13, 21), (34, 55); como 34 + 55 não é menor que 40, o laço termina.\n\n\n\n\n\n2. Quantas vezes? Prever a saída\nQuantas vezes a palavra oi aparece em cada caso? Algum deles é um laço infinito?\n# (a)\ni = 0\nwhile i &lt; 10:\n    print(\"oi\")\n    i = i + 2\n\n# (b)\ni = 10\nwhile i &gt; 0:\n    print(\"oi\")\n    i = i - 3\n\n# (c)\ni = 1\nwhile i != 10:\n    print(\"oi\")\n    i = i + 2\n\n# (d)\ni = 5\nwhile i &lt; 5:\n    print(\"oi\")\n    i = i + 1\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n\n5 vezes · (b) 4 vezes (10, 7, 4, 1) · (c) infinito: i assume 1, 3, 5, 7, 9, 11… e nunca é igual a 10 — prefira condições com &lt; ou &lt;= · (d) nenhuma: a condição já começa falsa."
+  },
+  {
+    "objectID": "listas/u3l1.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u3l1.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 1 da Unidade 3 — Repetição com while",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n3. Corrija os laços Corrigir\nCada programa tem um erro. Diga o que acontece ao executá-lo e corrija.\n# Mostrar os números de 1 a 5\nn = 1\nwhile n &lt;= 5:\n    print(n)\nn = n + 1\n# Somar os números de 1 a 100 (esperado: 5050)\nsoma = 0\nn = 1\nwhile n &lt; 100:\n    soma = soma + n\n    n = n + 1\nprint(soma)\n# Somar números até o usuário digitar 0\nsoma = 0\nwhile numero != 0:\n    numero = int(input(\"Número (0 para sair): \"))\n    soma = soma + numero\nprint(\"Soma:\", soma)\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nLaço infinito: a atualização está fora do bloco (sem recuo).\nFaltou o 100: use n &lt;= 100.\nNameError: numero é usado na condição antes de existir. Leia o primeiro número antes do laço e o próximo no fim do bloco."
+  },
+  {
+    "objectID": "listas/u3l1.html#parte-c-escrever-programas",
+    "href": "listas/u3l1.html#parte-c-escrever-programas",
+    "title": "Lista 1 da Unidade 3 — Repetição com while",
+    "section": "Parte C — Escrever programas",
+    "text": "Parte C — Escrever programas\n\n4. Contando Escrever\n\nMostre os números inteiros de 1 a 20, um por linha.\nLeia um inteiro N e mostre todos os inteiros de 1 a N.\nLeia dois inteiros e mostre todos os inteiros do intervalo entre eles (inclusive), em qualquer ordem que forem digitados. No final, mostre a soma dos números mostrados.\n\n\n\n5. Dez números Escrever\nLeia 10 números e mostre a soma e a média aritmética.\n\n\n6. Positivo ou negativo, até o zero Escrever\nLeia números repetidamente e, para cada um, diga se é positivo ou negativo. O programa termina quando o número 0 for digitado. No final, mostre quantos positivos e quantos negativos foram digitados.\n\n\n7. Múltiplos Escrever\nLeia um número N. Depois, leia números enquanto forem múltiplos de N. Quando for digitado um número que não é múltiplo, mostre quantos múltiplos foram digitados.\n\n\n8. Quantos algarismos? Escrever\nLeia um inteiro positivo e mostre quantos algarismos ele tem e a soma dos algarismos, usando // e % dentro de um while. Testes: 7 → 1 algarismo, soma 7; 2026 → 4 algarismos, soma 10; 1000000 → 7 algarismos, soma 1.\n\n\n9. População Escrever\nO país A tem 80 000 habitantes e cresce 3% ao ano; o país B tem 200 000 habitantes e cresce 1,5% ao ano. Mostre em quantos anos a população de A iguala ou ultrapassa a de B, mantidas as taxas. (Resposta: 63 anos.)\n\n\n10. Sequência de Fibonacci Escrever\nA sequência de Fibonacci começa com 0 e 1, e cada termo seguinte é a soma dos dois anteriores: 0, 1, 1, 2, 3, 5, 8, 13, 21…\n\nLeia um número N e mostre os N primeiros termos.\nLeia um número positivo L e mostre todos os termos menores que L."
+  },
+  {
+    "objectID": "listas/u3l1.html#desafio",
+    "href": "listas/u3l1.html#desafio",
+    "title": "Lista 1 da Unidade 3 — Repetição com while",
+    "section": "Desafio",
+    "text": "Desafio\n\n11. Máximo divisor comum (algoritmo de Euclides) Desafio\nO MDC de dois inteiros positivos pode ser calculado assim: enquanto o segundo número não for zero, substitua o par \\((a, b)\\) por \\((b, r)\\), em que \\(r\\) é o resto da divisão inteira de \\(a\\) por \\(b\\) (em Python, a % b); quando \\(b\\) chegar a zero, \\(a\\) é o MDC. Implemente o algoritmo e rastreie-o à mão para \\((48, 18)\\). Depois responda: o algoritmo funciona se o primeiro número for menor que o segundo? Teste e explique."
+  },
+  {
+    "objectID": "listas/u2l2.html",
+    "href": "listas/u2l2.html",
+    "title": "Lista 2 da Unidade 2 — Decisões múltiplas",
+    "section": "",
+    "text": "Como usar esta lista. Antes de escrever cada programa, liste os caminhos possíveis e escolha um caso de teste para cada um, incluindo os limites entre as faixas.\nElementos de Python desta lista: tudo das listas anteriores, mais elif, decisões aninhadas e comparação de floats com tolerância (abs(a - b) &lt; 1e-9)."
+  },
+  {
+    "objectID": "listas/u2l2.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u2l2.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 2 da Unidade 2 — Decisões múltiplas",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Decisões aninhadas Prever a saída\n\n\nx = 5\ny = 0\nif y != 0:\n    print(x / y)\nelse:\n    if x != 0:\n        print(\"inf\")\n    else:\n        print(\"ind\")\n\na = 4\nb = 8\nc = 6\nif a &gt; b and a &gt; c:\n    m = a\nelse:\n    if b &gt; a and b &gt; c:\n        m = b\n    else:\n        m = c\nprint(m)\n\n\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\ninf e 8. O segundo programa encontra o maior de três números. Reescreva-o com elif.\n\n\n\n\n\n2. A ordem das condições Prever a saída\nPara cada valor de t (−5, 0, 15, 30 e 45), o que o programa mostra? Há algum valor para o qual a mensagem está errada?\nt = float(input(\"Temperatura (°C): \"))\nif t &gt; 0:\n    print(\"ameno\")\nelif t &gt; 25:\n    print(\"quente\")\nelif t &gt; 40:\n    print(\"muito quente\")\nelse:\n    print(\"frio\")\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n−5 e 0 → frio; 15, 30 e 45 → ameno. As faixas “quente” e “muito quente” nunca são alcançadas, porque t &gt; 0 captura tudo antes. Corrija invertendo a ordem (t &gt; 40 primeiro)."
+  },
+  {
+    "objectID": "listas/u2l2.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u2l2.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 2 da Unidade 2 — Decisões múltiplas",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n3. Conceitos com erro Corrigir\nO programa deveria dar A (≥ 9), B (≥ 7,5), C (≥ 6) ou D. Monte uma tabela de testes, encontre as entradas para as quais ele erra e corrija.\nnota = float(input(\"Nota: \"))\nif nota &gt; 9:\n    print(\"A\")\nelif nota &gt; 7.5:\n    print(\"B\")\nif nota &gt;= 6:\n    print(\"C\")\nelse:\n    print(\"D\")\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nDois erros: &gt; em vez de &gt;= (9 e 7,5 viram B e C) e um if no lugar do segundo elif — uma nota 9,5 mostra A e C."
+  },
+  {
+    "objectID": "listas/u2l2.html#parte-c-escrever-programas",
+    "href": "listas/u2l2.html#parte-c-escrever-programas",
+    "title": "Lista 2 da Unidade 2 — Decisões múltiplas",
+    "section": "Parte C — Escrever programas",
+    "text": "Parte C — Escrever programas\n\n4. O maior e o menor de três Escrever\nLeia três números e mostre o maior e o menor, sem usar max e min. Teste com todas as ordens possíveis de (1, 2, 3) e com números repetidos.\n\n\n5. O produto mais barato Escrever\nLeia o nome e o preço de três produtos e informe qual deve ser comprado, sabendo que a decisão é sempre pelo mais barato. Em caso de empate, qualquer um dos empatados serve.\n\n\n6. Turno Escrever\nPergunte em que turno a pessoa estuda (M, V ou N) e mostre Bom dia!, Boa tarde!, Boa noite! ou Valor inválido!. Aceite também as letras minúsculas.\n\n\n7. Reajuste por faixas Escrever\nUma empresa reajusta salários assim: até R$ 1.200,00 → 20%; acima disso e até R$ 2.000,00 → 15%; acima disso e até R$ 4.000,00 → 10%; acima de R$ 4.000,00 → 5%. Leia o salário e mostre o percentual, o valor do aumento e o novo salário.\n\n\n\nSalário\n1200.00\n1200.01\n2000.00\n4000.00\n5000.00\n\n\n\n\nPercentual\n20%\n15%\n15%\n10%\n5%\n\n\n\n\n\n8. Índice de massa corporal Escrever\nLeia o peso (kg) e a altura (m), calcule o IMC = peso ÷ altura² e classifique: abaixo de 18,5 → “abaixo do peso”; de 18,5 até menos de 25 → “peso normal”; de 25 até menos de 30 → “sobrepeso”; 30 ou mais → “obesidade”. Mostre o IMC com uma casa decimal.\n\n\n9. Calculadora Escrever\nLeia dois números e um operador (+, -, * ou /) e mostre o resultado. Trate a divisão por zero e operadores inválidos com mensagens adequadas.\n\n\n10. Ordem decrescente Escrever\nLeia três números e mostre-os em ordem decrescente. Teste com as seis permutações de (1, 2, 3)."
+  },
+  {
+    "objectID": "listas/u2l2.html#desafio",
+    "href": "listas/u2l2.html#desafio",
+    "title": "Lista 2 da Unidade 2 — Decisões múltiplas",
+    "section": "Desafio",
+    "text": "Desafio\n\n11. Pontos no plano Desafio\nLeia as coordenadas x e y de um ponto e diga se ele está na origem, sobre o eixo x, sobre o eixo y ou em qual quadrante (1º, 2º, 3º ou 4º). Considere que coordenadas com diferença menor que 1e-9 de zero estão sobre o eixo. Monte uma tabela com sete casos de teste (um por resposta possível)."
+  },
+  {
+    "objectID": "listas/u1l4.html",
+    "href": "listas/u1l4.html",
+    "title": "Lista 4 da Unidade 1 — Funções prontas, erros e depuração",
+    "section": "",
+    "text": "Como usar esta lista. Esta lista fecha a Unidade 1. Nos exercícios de rastreio, use também o depurador do Thonny (Ctrl+F5, F6 e F7) para conferir as suas tabelas.\nElementos de Python desta lista: tudo das listas 1 a 3 da Unidade 1, mais abs, round, min, max e o módulo math (sqrt, pi, sin, cos, tan, atan, degrees, radians, log, exp)."
+  },
+  {
+    "objectID": "listas/u1l4.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u1l4.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 4 da Unidade 1 — Funções prontas, erros e depuração",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Funções embutidas Prever a saída\nabs(3 - 10)\nround(7.456, 1)\nround(7.5) + round(8.5)\nmin(4, -2, 0) * max(4, -2, 0)\nmax(abs(-9), 8)\nround(10 / 3, 2)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n7, 7.5, 16, -8, 9 e 3.33.\nPor que round(7.5) + round(8.5) dá 16, e não 17? O Python arredonda os casos “exatamente no meio” para o par mais próximo: round(7.5) é 8 e round(8.5) também é 8. Isso evita que os arredondamentos puxem sempre para cima.\n\n\n\n\n\n2. O módulo math Prever a saída\nimport math\nprint(math.sqrt(49) + 1)\nprint(round(math.pi, 3))\nprint(math.degrees(math.pi / 2))\nprint(round(math.cos(0)))\nprint(math.sqrt(2) ** 2 == 2)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n8.0, 3.142, 90.0, 1 e False — \\(\\sqrt{2}\\) é guardado de forma aproximada, e o quadrado dá 2.0000000000000004.\n\n\n\n\n\n3. Rastreio Rastrear\nPreencha a tabela de rastreio no papel e confira no depurador do Thonny.\nimport math\nx = 7.8\ny = round(x) % 3\nz = math.sqrt(y + 7) * 2\nw = abs(y - z) // 1\nprint(x, y, z, w)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\ny = 8 % 3 = 2; z = sqrt(9) * 2 = 6.0; w = abs(2 - 6.0) // 1 = 4.0. Saída: 7.8 2 6.0 4.0."
+  },
+  {
+    "objectID": "listas/u1l4.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u1l4.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 4 da Unidade 1 — Funções prontas, erros e depuração",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n4. Qual é o tipo de erro? Corrigir\nClassifique cada erro como de sintaxe, de execução ou de lógica, explique a causa e corrija.\nimport math\nlado = 5\ndiagonal = lado * math.sqrt(2\nprint(diagonal)\nraio = 2\narea = math.pi * raio ** 2\nprint(area)\n# Média de 3 números: esperado 5.0 para 3, 5 e 7\na = 3\nb = 5\nc = 7\nmedia = a + b + c / 3\nprint(media)\nimport math\nx = -4\nprint(math.sqrt(x))\ntotal = 0\npessoas = 0\nprint(\"Cada um paga\", total / pessoas)\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nSintaxe: falta fechar o parêntese.\nExecução (NameError): faltou import math.\nLógica: faltam parênteses — (a + b + c) / 3.\nExecução (ValueError: math domain error): não existe raiz real de número negativo.\nExecução (ZeroDivisionError). Na Unidade 2 veremos como evitar a divisão quando pessoas é zero."
+  },
+  {
+    "objectID": "listas/u1l4.html#parte-c-escrever-programas",
+    "href": "listas/u1l4.html#parte-c-escrever-programas",
+    "title": "Lista 4 da Unidade 1 — Funções prontas, erros e depuração",
+    "section": "Parte C — Escrever programas",
+    "text": "Parte C — Escrever programas\n\n5. Volume e área da esfera Escrever\nLeia o raio de uma esfera e mostre o volume \\(V = \\frac{4}{3}\\pi r^3\\) e a área da superfície \\(A = 4\\pi r^2\\), com duas casas. Teste: raio 1 → 4.19 e 12.57; raio 3 → 113.10 e 113.10.\n\n\n6. Área de um triângulo pelos lados (fórmula de Heron) Escrever\nLeia os três lados de um triângulo e mostre a área: \\(s = \\dfrac{a+b+c}{2}\\) e \\(A = \\sqrt{s(s-a)(s-b)(s-c)}\\). Teste: 3, 4 e 5 → 6.00; 5, 5 e 5 → 10.83.\n\n\n7. Juros compostos Escrever\nUm valor \\(C\\) aplicado a uma taxa de \\(i\\%\\) ao mês durante \\(n\\) meses rende \\(M = C\\,(1 + i/100)^n\\). Leia \\(C\\), \\(i\\) e \\(n\\) e mostre o montante e o rendimento (\\(M - C\\)) arredondados a duas casas com round. Teste: R$ 1000,00 a 1% por 12 meses → 1126.83 e 126.83.\n\n\n8. Trigonometria em graus Escrever\nLeia um ângulo em graus e mostre o seno, o cosseno e a tangente com quatro casas. Lembre que as funções do math trabalham em radianos. Teste: 30° → 0.5000, 0.8660, 0.5774.\n\n\n9. Altura de uma árvore Escrever\nUma pessoa está a uma distância \\(d\\) de uma árvore e enxerga o topo sob um ângulo \\(\\alpha\\) (em graus) em relação ao chão. Leia \\(d\\) e \\(\\alpha\\) e mostre a altura da árvore, \\(h = d \\cdot \\tan\\alpha\\). Teste: 10 m e 45° → 10.00 m.\n\n\n10. Maior e menor Escrever\nLeia três números e mostre o maior, o menor e a amplitude (maior − menor), usando funções embutidas. Teste: 4, −2 e 9 → 9, −2 e 11."
+  },
+  {
+    "objectID": "listas/u1l4.html#desafio",
+    "href": "listas/u1l4.html#desafio",
+    "title": "Lista 4 da Unidade 1 — Funções prontas, erros e depuração",
+    "section": "Desafio",
+    "text": "Desafio\n\n11. Equação do 2º grau (quando há raízes reais) Desafio\nLeia os coeficientes \\(a\\), \\(b\\) e \\(c\\) de \\(ax^2 + bx + c = 0\\) e mostre as duas raízes pela fórmula de Bhaskara. Teste com \\(x^2 - 5x + 6\\) (raízes 3 e 2). O que acontece com \\(x^2 + 1\\)? Que tipo de erro aparece e por quê? (No próximo bloco de aulas vamos tratar esse caso com uma decisão.)"
+  },
+  {
+    "objectID": "listas/u1l2.html",
+    "href": "listas/u1l2.html",
+    "title": "Lista 2 da Unidade 1 — Valores, tipos e variáveis",
+    "section": "",
+    "text": "Como usar esta lista. Faça primeiro os exercícios de leitura (Prever a saída e Rastrear) no papel, e só depois confira executando. Os blocos com ▶ Executar rodam no navegador; refaça também no Thonny.\nElementos de Python desta lista: tipos int, float e str; type(); variáveis e atribuição; operadores + - * / // % **; precedência; + e * com textos; print() com vários itens."
+  },
+  {
+    "objectID": "listas/u1l2.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u1l2.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 2 da Unidade 1 — Valores, tipos e variáveis",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Expressões aritméticas Prever a saída\nSabendo que a = 4, b = 2 e c = -3, calcule sem o computador o valor de cada expressão abaixo. Depois confira no shell, teclando Enter para executar cada linha.\na = 4\nb = 2\nc = -3\n(a + b) * (a - b) / c + b\na + c ** b - (b + c) ** (a + c)\n((a - b) * (a - c)) / (c - a)\n(a + b - c) % b + (a + b - c) // b\na * b * c // 5 - a * b * c + a ** 2 + b - c\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n-2.0, 14, -2.0, 5 e 40. Repare que as expressões com / resultam em float (-2.0). Na última, -24 // 5 vale -5: a divisão inteira arredonda para baixo (para o menor inteiro), também com números negativos.\n\n\n\n\n\n2. Qual é o tipo? Prever a saída\nPara cada expressão abaixo, diga o valor e o tipo (int, float ou str). Depois confira no shell.\n7 / 7\n7 // 7\n2 ** 3\n2 ** -1\n2.0 * 3\n\"3\" * 3\n\"3\" + \"3\"\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n1.0 (float) · 1 (int) · 8 (int) · 0.5 (float) · 6.0 (float) · '333' (str) · '33' (str). Basta um float na conta (ou uma divisão com /) para o resultado ser float.\n\n\n\n\n\n3. Tabela de rastreio Rastrear\nPreencha a tabela com o valor de cada variável depois de cada linha e diga o que o programa mostra.\npreco = 20\nqtd = 3\ntotal = preco * qtd\npreco = preco - 5\ntotal = total + preco\nqtd = total % 7\nprint(preco, qtd, total)\n\n\n\nLinha\npreco\nqtd\ntotal\n\n\n\n\n1\n\n\n\n\n\n2\n\n\n\n\n\n3\n\n\n\n\n\n4\n\n\n\n\n\n5\n\n\n\n\n\n6\n\n\n\n\n\n\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nAo final: preco = 15, total = 75, qtd = 75 % 7 = 5. Saída: 15 5 75. Repare que mudar preco na linha 4 não altera total automaticamente.\n\n\n\n\n\n4. Trocando valores Rastrear\nOs dois programas tentam trocar os valores de a e b. Rastreie os dois. Qual funciona? Por quê?\n\n\na = 3\nb = 8\na = b\nb = a\nprint(a, b)\n\na = 3\nb = 8\naux = a\na = b\nb = aux\nprint(a, b)\n\n\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nSó o segundo funciona (8 3). No primeiro, depois de a = b o valor 3 se perdeu: os dois ficam com 8. A variável auxiliar guarda o valor antigo de a antes de ele ser substituído."
+  },
+  {
+    "objectID": "listas/u1l2.html#parte-b-expressões-em-python",
+    "href": "listas/u1l2.html#parte-b-expressões-em-python",
+    "title": "Lista 2 da Unidade 1 — Valores, tipos e variáveis",
+    "section": "Parte B — Expressões em Python",
+    "text": "Parte B — Expressões em Python\n\n5. Da matemática para o Python Escrever\nEscreva cada expressão em Python. Use ** 0.5 para a raiz quadrada. Teste com x = 3, y = 4, z = 2 e n = 2 e compare com os valores esperados.\n\n\n\n\nExpressão\nValor esperado\n\n\n\n\na\n\\(\\dfrac{x^2+y^2}{2}\\)\n12.5\n\n\nb\n\\(\\left(\\dfrac{x+y}{2}\\right)^2\\)\n12.25\n\n\nc\n\\(\\sqrt{\\dfrac{x^2+y^2}{x+y}}\\)\n1.8898…\n\n\nd\n\\(\\dfrac{1}{n}\\,(z+1)^3\\,\\sqrt{x+\\dfrac{y}{z}}\\)\n30.186…\n\n\n\nx = 3\ny = 4\nz = 2\nn = 2\na = (x ** 2 + y ** 2) / 2\nprint(\"a =\", a)\n# escreva b, c e d\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nb = ((x + y) / 2) ** 2\nc = ((x ** 2 + y ** 2) / (x + y)) ** 0.5\nd = (1 / n) * (z + 1) ** 3 * (x + y / z) ** 0.5"
+  },
+  {
+    "objectID": "listas/u1l2.html#parte-c-erros-como-conteúdo",
+    "href": "listas/u1l2.html#parte-c-erros-como-conteúdo",
+    "title": "Lista 2 da Unidade 1 — Valores, tipos e variáveis",
+    "section": "Parte C — Erros como conteúdo",
+    "text": "Parte C — Erros como conteúdo\n\n6. Caça aos erros Corrigir\nCada programa tem um erro. Execute, anote o tipo do erro e a linha, explique a causa e corrija.\nnota 1 = 7.5\nprint(nota 1)\nlargura = 4\narea = largura * altura\naltura = 3\nprint(area)\nidade = 18\nprint(\"Você tem \" + idade + \" anos\")\ntotal = 100\nPrint(\"Total:\", Total)\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nSyntaxError: nomes não podem ter espaço — use nota1 ou nota_1.\nNameError na linha 2: altura é usada antes de receber um valor. A ordem das linhas importa.\nTypeError: não dá para juntar str com int usando +. Use vírgulas: print(\"Você tem\", idade, \"anos\").\nDois NameError (o Python para no primeiro): Print e Total não existem — maiúsculas e minúsculas fazem diferença."
+  },
+  {
+    "objectID": "listas/u1l2.html#parte-d-escrever-programas",
+    "href": "listas/u1l2.html#parte-d-escrever-programas",
+    "title": "Lista 2 da Unidade 1 — Valores, tipos e variáveis",
+    "section": "Parte D — Escrever programas",
+    "text": "Parte D — Escrever programas\nNestes exercícios os dados estão fixos no programa. No próximo encontro veremos como pedi-los ao usuário.\n\n7. De horas, minutos e segundos para segundos Escrever\nDada uma duração em horas, minutos e segundos (por exemplo, 2 h 3 min 5 s), calcule o total em segundos.\nhoras = 2\nminutos = 3\nsegundos = 5\n# calcule e mostre o total de segundos (esperado: 7385)\n\n\n8. Anos, semanas e dias Escrever\nConverta um número de dias em anos, semanas e dias, considerando anos de 365 dias.\n\n\n\nTeste\nEsperado\n\n\n\n\n1000 dias\n2 anos, 38 semanas e 4 dias\n\n\n365 dias\n1 ano, 0 semanas e 0 dias\n\n\n6 dias\n0 anos, 0 semanas e 6 dias\n\n\n\ndias = 1000\n# calcule e mostre os anos, as semanas e os dias que sobram\n\n\n9. Notas e moedas Escrever\nUm caixa eletrônico precisa entregar um valor inteiro em reais usando o menor número de cédulas de 100, 50, 20, 10, 5 e 2 e moedas de 1. Para valor = 287, o programa deve mostrar: 2 de 100, 1 de 50, 1 de 20, 1 de 10, 1 de 5, 1 de 2 e 0 de 1.\nvalor = 287\nnotas_100 = valor // 100\nvalor = valor % 100\nprint(\"Notas de 100:\", notas_100)\n# continue para 50, 20, 10, 5, 2 e 1\n\n\n\n\n\n\nDicaDica\n\n\n\n\n\nRepare no padrão: a cada cédula, // diz quantas cabem e % diz quanto sobra para as próximas.\n\n\n\n\n\n10. Médias Escrever\nPara as notas n1 = 7.0, n2 = 8.5, n3 = 6.0 e n4 = 9.0, calcule e mostre:\n\na média aritmética (esperado: 7.625);\na média ponderada com pesos 10%, 20%, 30% e 40%, respectivamente (esperado: 7.8).\n\n\n\n\n\n\n\nNotaObservação\n\n\n\n\n\nPode aparecer algo como 7.800000000000001 em vez de 7.8. Isso não é erro do seu programa: os números reais são guardados de forma aproximada. Veremos isso na aula 4 da Unidade 1.\n\n\n\n\n\n11. Os algarismos de um número Escrever\nDado um número inteiro de três algarismos (por exemplo, 735), mostre a centena, a dezena, a unidade e a soma dos algarismos, usando só // e %.\n\n\n\nTeste\nEsperado\n\n\n\n\n735\ncentena 7, dezena 3, unidade 5, soma 15\n\n\n100\ncentena 1, dezena 0, unidade 0, soma 1\n\n\n999\ncentena 9, dezena 9, unidade 9, soma 27"
+  },
+  {
+    "objectID": "listas/u1l2.html#desafio",
+    "href": "listas/u1l2.html#desafio",
+    "title": "Lista 2 da Unidade 1 — Valores, tipos e variáveis",
+    "section": "Desafio",
+    "text": "Desafio\n\n12. Número ao contrário Desafio\nUsando apenas operadores aritméticos, escreva um programa que inverta um número de três algarismos: 735 vira 537. Teste também com 120 (o que deveria acontecer?) e com 909."
+  },
+  {
+    "objectID": "cronograma.html",
+    "href": "cronograma.html",
+    "title": "Cronograma",
+    "section": "",
+    "text": "TabelaCalendário\n\n\n\n\n\n\n\n\n\n\n\n\n\nEncontro\nUnidade/aula\nData e horário\nTema\nConteúdo\n\n\n\n\n\n\n01/03/2027\nInício do semestre letivo\n\n\n\n1\nU1A1\n02/03/2027, 19h00–20h40\nO que é programar\nAlgoritmo e programa; entrada–processamento–saída; o ambiente Thonny; shell e script; a função print()\n\n\n2\nU1A2\n04/03/2027, 19h00–20h40\nValores, tipos e variáveis\nint, float e str; atribuição; operadores aritméticos e precedência; //, % e **\n\n\n3\nU1A3\n09/03/2027, 19h00–20h40\nEntrada e saída\ninput(); conversão de tipos; f-strings com casas decimais; comentários e nomes de variáveis\n\n\n4\nU1A4\n11/03/2027, 19h00–20h40\nFunções prontas, erros e depuração\nFunções embutidas; módulo math; tipos de erro; depurador do Thonny; limitações do float\n\n\n5\nU2A1\n16/03/2027, 19h00–20h40\nCondições e decisões simples\nbool; operadores relacionais e lógicos; if e if–else; indentação\n\n\n6\nU2A2\n18/03/2027, 19h00–20h40\nDecisões múltiplas\nif–elif–else; condições compostas; aninhamento; comparação de floats com tolerância\n\n\n7\nU2A3\n23/03/2027, 19h00–20h40\nTestar todos os caminhos\nPlanejamento de casos de teste; casos-limite; refatoração de condições\n\n\n8\n—\n25/03/2027, 19h00–20h40\nAula de dúvidas e resolução de problemas 1\nUnidades 1 e 2: erros comuns, dúvidas das listas e orientações para a avaliação\n\n\n9\n—\n30/03/2027, 19h00–20h40\nAvaliação 1\nUnidades 1 e 2 · prova prática individual (30%)\n\n\n10\nU3A1\n06/04/2027, 19h00–20h40\nRepetição com while\nwhile; contador; acumulador; sentinela; laço infinito\n\n\n11\nU3A2\n08/04/2027, 19h00–20h40\nRepetição com for\nfor e range(); início, fim e passo; quando usar for ou while\n\n\n12\nU3A3\n13/04/2027, 19h00–20h40\nPadrões de laços\nMáximo e mínimo; contagem condicional; média; validação de entrada; break e continue\n\n\n13\nU3A4\n15/04/2027, 19h00–20h40\nLaços aninhados\nLaços aninhados; tabelas formatadas\n\n\n14\nU4A1\n20/04/2027, 19h00–20h40\nIntrodução a funções\ndef; parâmetros e argumentos; return; retornar × imprimir\n\n\n15\nU4A2\n27/04/2027, 19h00–20h40\nEscopo e decomposição\nVariáveis locais e globais; valores padrão; múltiplos retornos; decompor um problema em funções\n\n\n16\nU4A3\n29/04/2027, 19h00–20h40\nOrganização e testes\nDocstrings; main(); módulos próprios e import; testes com assert\n\n\n17\n—\n04/05/2027, 19h00–20h40\nAula de dúvidas e resolução de problemas 2\nUnidades 3 e 4: erros comuns, dúvidas das listas e orientações para a avaliação\n\n\n18\n—\n06/05/2027, 19h00–20h40\nAvaliação 2\nUnidades 3 e 4 · prova prática individual (30%)\n\n\n19\nU5A1\n11/05/2027, 19h00–20h40\nStrings\nIndexação; fatiamento; percurso; métodos usuais; imutabilidade\n\n\n20\nU5A2\n13/05/2027, 19h00–20h40\nListas I\nCriação e acesso; len, append, in; percurso; sum, min, max\n\n\n21\nU5A3\n18/05/2027, 19h00–20h40\nListas II\nBusca, filtragem e contagem; sorted; mutabilidade e aliasing; listas em funções\n\n\n22\nU5A4\n20/05/2027, 19h00–20h40\nTabelas e tuplas\nListas de listas; percurso por linha e coluna; tuplas e desempacotamento\n\n\n23\nU6A1\n25/05/2027, 19h00–20h40\nDicionários I\nCriação, consulta e atualização; get e in; percurso com items; contagem de frequências\n\n\n24\nU6A2\n27/05/2027, 19h00–20h40\nDicionários II\nDicionários de listas; listas de dicionários como registros\n\n\n25\nU7A1\n01/06/2027, 19h00–20h40\nArquivos de texto: leitura\nwith open(); modos; UTF-8; leitura completa e linha a linha; strip e split; conversão de campos\n\n\n26\nU7A2\n03/06/2027, 19h00–20h40\nArquivos de texto: gravação e erros\nModos de escrita e acréscimo; relatórios com f-strings; try–except para FileNotFoundError, ValueError e linhas malformadas\n\n\n27\nU7A3\n08/06/2027, 19h00–20h40\nArquivos CSV: leitura\nO formato CSV; cabeçalho; separador ponto e vírgula e vírgula decimal; csv.reader e csv.DictReader; delimiter\n\n\n28\nU7A4\n10/06/2027, 19h00–20h40\nArquivos CSV: gravação e ciclo completo\ncsv.writer e csv.DictWriter; ler, validar, processar e gravar um novo CSV\n\n\n29\n—\n15/06/2027, 19h00–20h40\nAula de dúvidas e resolução de problemas 3\nUnidades 5 a 7: erros comuns, dúvidas das listas e orientações para a avaliação\n\n\n30\n—\n17/06/2027, 19h00–20h40\nAvaliação 3\nUnidades 5 a 7 · prova prática individual, com arquivos fornecidos (40%)\n\n\n\n\n09/07/2027\nFim do semestre letivo\n\n\n\n\n\n16/07/2027, 19h00–20h40\nExame\nData agendada posteriormente"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Algoritmos Computacionais",
+    "section": "",
+    "text": "Bem-vindo(a)! Aqui estão as apresentações das aulas, as listas de exercícios semanais e o guia de referência com todos os comandos usados na disciplina. Os blocos de código com o botão ▶ Executar rodam Python no próprio navegador — experimente:\nnome = input(\"Qual é o seu nome? \")\nprint(f\"Olá, {nome}! Bem-vindo(a) a Algoritmos Computacionais.\")\nPara os programas da disciplina e para as avaliações, use o Thonny (thonny.org)."
+  },
+  {
+    "objectID": "index.html#como-são-as-aulas",
+    "href": "index.html#como-são-as-aulas",
+    "title": "Algoritmos Computacionais",
+    "section": "Como são as aulas",
+    "text": "Como são as aulas\nCada aula de conteúdo (1h40) tem quatro momentos, identificados pelas mesmas cores nas apresentações:\n\n\n\n\n\n\n\n\nMomento\nDuração\nO que acontece\n\n\n\n\nAbertura\n10 min\num problema motivador que pede o conceito novo\n\n\nProgramação demonstrativa\n25 min\no professor programa, erra e corrige em voz alta\n\n\nPrática em duplas\n50 min\nexercícios em dificuldade crescente, alternando quem digita e quem revisa\n\n\nFechamento\n15 min\ndiscussão de soluções e indicação da lista de exercícios"
+  },
+  {
+    "objectID": "index.html#bloco-1-fundamentos-e-decisões",
+    "href": "index.html#bloco-1-fundamentos-e-decisões",
+    "title": "Algoritmos Computacionais",
+    "section": "Bloco 1 — Fundamentos e decisões",
+    "text": "Bloco 1 — Fundamentos e decisões\n\nUnidade 1 — Fundamentos: algoritmos, dados e expressões\n\n\n\nAula\nTema\nApresentação\nLista\n\n\n\n\n1\nO que é programar\nslides\nLista 1\n\n\n2\nValores, tipos e variáveis\nslides\nLista 2\n\n\n3\nEntrada e saída\nslides\nLista 3\n\n\n4\nFunções prontas, erros e depuração\nslides\nLista 4\n\n\n\n\n\nUnidade 2 — Estruturas de decisão\n\n\n\nAula\nTema\nApresentação\nLista\n\n\n\n\n1\nCondições e decisões simples\nslides\nLista 1\n\n\n2\nDecisões múltiplas\nslides\nLista 2\n\n\n3\nTestar todos os caminhos\nslides\nLista 3\n\n\n\n\n\n\n\n\n\nFim do bloco 1: aula de dúvidas e resolução de problemas 1 · Avaliação 1 (Unidades 1 e 2 · 30%)."
+  },
+  {
+    "objectID": "index.html#bloco-2-repetições-e-funções",
+    "href": "index.html#bloco-2-repetições-e-funções",
+    "title": "Algoritmos Computacionais",
+    "section": "Bloco 2 — Repetições e funções",
+    "text": "Bloco 2 — Repetições e funções\n\nUnidade 3 — Estruturas de repetição\n\n\n\nAula\nTema\nApresentação\nLista\n\n\n\n\n1\nRepetição com while\nslides\nLista 1\n\n\n2\nRepetição com for\nslides\nLista 2\n\n\n3\nPadrões de laços\nslides\nLista 3\n\n\n4\nLaços aninhados\nslides\nLista 4\n\n\n\n\n\nUnidade 4 — Funções e modularização\n\n\n\nAula\nTema\nApresentação\nLista\n\n\n\n\n1\nIntrodução a funções\nslides\nLista 1\n\n\n2\nEscopo e decomposição\nslides\nLista 2\n\n\n3\nOrganização e testes\nslides\nLista 3\n\n\n\n\n\n\n\n\n\nFim do bloco 2: aula de dúvidas e resolução de problemas 2 · Avaliação 2 (Unidades 3 e 4 · 30%)."
+  },
+  {
+    "objectID": "index.html#bloco-3-dados-estruturados-e-arquivos",
+    "href": "index.html#bloco-3-dados-estruturados-e-arquivos",
+    "title": "Algoritmos Computacionais",
+    "section": "Bloco 3 — Dados estruturados e arquivos",
+    "text": "Bloco 3 — Dados estruturados e arquivos\n\nUnidade 5 — Strings, listas e tuplas\n\n\n\nAula\nTema\nApresentação\nLista\n\n\n\n\n1\nStrings\nslides\nLista 1\n\n\n2\nListas I\nslides\nLista 2\n\n\n3\nListas II\nslides\nLista 3\n\n\n4\nTabelas e tuplas\nslides\nLista 4\n\n\n\n\n\nUnidade 6 — Dicionários\n\n\n\nAula\nTema\nApresentação\nLista\n\n\n\n\n1\nDicionários I\nslides\nLista 1\n\n\n2\nDicionários II\nslides\nLista 2\n\n\n\n\n\nUnidade 7 — Arquivos de texto e CSV\n\n\n\nAula\nTema\nApresentação\nLista\n\n\n\n\n1\nArquivos de texto: leitura\nslides\nLista 1\n\n\n2\nArquivos de texto: gravação e erros\nslides\nLista 2\n\n\n3\nArquivos CSV: leitura\nslides\nLista 3\n\n\n4\nArquivos CSV: gravação e ciclo completo\nslides\nLista 4\n\n\n\n\n\n\n\n\n\nFim do bloco 3: aula de dúvidas e resolução de problemas 3 · Avaliação 3 (Unidades 5 a 7 · 40%)."
+  },
+  {
+    "objectID": "index.html#nas-apresentações",
+    "href": "index.html#nas-apresentações",
+    "title": "Algoritmos Computacionais",
+    "section": "Nas apresentações",
+    "text": "Nas apresentações\n\nSetas ou espaço avançam; Esc mostra a visão geral; F entra em tela cheia; S abre as notas do professor.\nDentro de um editor de código, as teclas servem para editar; Esc sai do editor e devolve o controle à apresentação.\nCtrl+Enter executa o código do editor. Em input(), uma caixa de diálogo pede o valor.\nNos blocos Shell do Python, cada Enter digita e executa o próximo comando da lista, como no shell do Thonny; também é possível digitar outros comandos.\nProgramas que demoram mais de 5 segundos são interrompidos (provável laço infinito)."
+  },
+  {
+    "objectID": "referencia.html",
+    "href": "referencia.html",
+    "title": "Guia de referência de Python",
+    "section": "",
+    "text": "Como usar. Os itens estão agrupados por categoria. Clique em um item para ver uma breve descrição e exemplos — que podem ser editados e executados aqui mesmo. Use a busca para encontrar um item pelo nome ou pelo assunto. Cada item indica a unidade e a aula em que ele é apresentado na disciplina.\n\n\n\nMostra valores na tela. Vários itens separados por vírgula aparecem separados por um espaço; ao final, pula de linha.\nprint(\"Olá, turma!\")\nprint(\"2 + 3 =\", 2 + 3)\n\n\nTudo o que vem depois de # na linha é ignorado pelo Python. Serve para explicar o código a quem o lê.\n# Calcula a área de um retângulo\nlargura = 4   # em metros\nprint(largura * 3)\n\n\nsep troca o separador entre os itens (padrão: espaço); end troca o que é escrito no fim (padrão: quebra de linha).\nprint(1, 2, 3, sep=\"-\")\nprint(\"A\", end=\"\")\nprint(\"B\")\n\n\nUma string com f antes das aspas: o que está entre { } é calculado e inserido no texto.\nnome = \"Ana\"\nidade = 19\nprint(f\"{nome} tem {idade} anos e fará {idade + 1}.\")\n\n\nFormata um número real com uma quantidade fixa de casas decimais (o valor guardado não muda).\npreco = 7.5\nprint(f\"R$ {preco:.2f}\")\nprint(f\"{2 / 3:.3f}\")\n\n\nLargura mínima e alinhamento: útil para tabelas. d para inteiros, f para reais; &lt; alinha à esquerda, &gt; à direita (padrão para números). + mostra o sinal; 02d completa com zeros.\nfor nome, nota in [(\"Ana\", 9.5), (\"Bruno\", 7.25)]:\n    print(f\"{nome:&lt;8}{nota:6.2f}\")\nprint(f\"{7:02d}:{5:02d}\", f\"{-0.5:+.1f}\")\n\n\n\n\nNúmeros inteiros: 25, -3, 0.\ntype(25)\n7 // 2\n\n\nNúmeros reais, escritos com ponto: 3.14. São guardados de forma aproximada.\ntype(3.14)\n0.1 + 0.2\n\n\nTextos, entre aspas simples ou duplas. + junta textos; * repete.\n\"ab\" + \"cd\"\n\"-\" * 10\n\n\nValores lógicos: True ou False, resultado das comparações.\n7 &gt; 5\ntype(7 &gt; 5)\n\n\nMostra o tipo de um valor.\ntype(\"25\")\ntype(25)\ntype(25.0)\n\n\nConvertem valores de um tipo para outro. Muito usadas com input(), que sempre devolve texto.\nint(\"42\") + 1\nfloat(\"3.5\") * 2\nstr(42) + \"!\"\nint(7.9)\n\n\nValor que representa “nada”. É o que uma função sem return devolve. Teste com is None / is not None.\ndef f():\n    pass\n\nx = f()\nprint(x, x is None)\n\n\n\n\nCalcula o valor da direita e o associa ao nome da esquerda. Uma variável não muda “sozinha” quando outra muda.\na = 5\nb = a * 2\na = 100\nprint(a, b)\n\n\nSoma, subtração, multiplicação e divisão real (o resultado de / é sempre float).\n7 + 2\n7 - 2\n7 * 2\n7 / 2\n\n\nDivisão inteira (quociente) e resto da divisão inteira.\n17 // 5\n17 % 5\n7385 // 3600\n\n\nPotência. x ** 0.5 é a raiz quadrada.\n2 ** 10\n9 ** 0.5\n\n\nOrdem: ( ) → ** → * / // % → + -. Mesma prioridade: da esquerda para a direita.\n2 + 3 * 4\n(2 + 3) * 4\n2 * 3 ** 2\n\n\nAtalhos: x += 1 é o mesmo que x = x + 1.\ntotal = 0\nfor i in range(5):\n    total += i\nprint(total)\n\n\nAtribuição múltipla e desempacotamento: o lado direito é calculado antes. Permite trocar valores sem variável auxiliar.\na, b = 1, 2\na, b = b, a\nprint(a, b)\nq, r = 17 // 5, 17 % 5\nprint(q, r)\n\n\n\n\nMostra uma mensagem, espera o usuário digitar e devolve o texto digitado (sempre str). Converta para fazer contas.\nnome = input(\"Nome: \")\nidade = int(input(\"Idade: \"))\nprint(f\"{nome}, daqui a 10 anos você terá {idade + 10}.\")\n\n\n\n\nValor absoluto (distância até o zero).\nabs(-7.5)\nabs(3 - 10)\n\n\nArredonda; o segundo argumento é o número de casas. Casos “no meio” vão para o par mais próximo.\nround(3.14159, 2)\nround(2.5)\nround(3.5)\n\n\nMenor e maior de vários valores ou de uma lista.\nmin(4, -2, 9)\nmax([3, 8, 1])\n\n\nTamanho de uma string, lista, tupla ou dicionário.\nlen(\"Python\")\nlen([1, 2, 3])\n\n\nSoma dos elementos de uma lista (ou tupla).\nsum([7.5, 8.0, 9.5])\nsum([7.5, 8.0, 9.5]) / 3\n\n\nRetorna uma nova lista ordenada; reverse=True ordena do maior para o menor. Não altera a original.\nv = [3, 1, 2]\nprint(sorted(v), sorted(v, reverse=True), v)\nprint(sorted(\"banana\"))\n\n\nGera inteiros: range(fim), range(início, fim), range(início, fim, passo). O fim não é incluído.\nlist(range(5))\nlist(range(2, 11, 2))\nlist(range(5, 0, -1))\n\n\nCria uma lista a partir de outra sequência.\nlist(\"abc\")\nlist(range(3))\n\n\nMostra a documentação (docstring) de uma função ou módulo.\nhelp(round)\n\n\n\n\nTraz as funções matemáticas. Use com o prefixo math..\nimport math\nprint(math.pi, math.e)\n\n\nRaiz quadrada.\nimport math\nprint(math.sqrt(16), math.sqrt(2))\n\n\nFunções trigonométricas; o ângulo deve estar em radianos.\nimport math\nangulo = math.radians(30)\nprint(round(math.sin(angulo), 4))\n\n\nArco tangente (em radianos) e conversões entre graus e radianos.\nimport math\nprint(math.degrees(math.atan(1)))\nprint(math.radians(180))\n\n\nLogaritmo natural e exponencial (\\(e^x\\)).\nimport math\nprint(math.log(math.e), math.exp(2))\n\n\nArredonda para cima até o inteiro mais próximo (math.floor: para baixo).\nimport math\nprint(math.ceil(2.1), math.floor(2.9))\n\n\n\n\nComparações; o resultado é True ou False. Use == (e não =) para comparar.\n5 == 5.0\n\"a\" &lt; \"b\"\n3 != 3\n\n\nand: as duas verdadeiras; or: pelo menos uma; not: inverte. Faixas: 0 &lt;= x &lt;= 10.\nnota = 7\nnota &gt;= 0 and nota &lt;= 10\n0 &lt;= nota &lt;= 10\nnot nota &gt; 5\n\n\nExecuta o bloco recuado só se a condição for verdadeira; o else cobre o caso contrário.\nmedia = 6.5\nif media &gt;= 6:\n    print(\"Aprovado\")\nelse:\n    print(\"Reprovado\")\n\n\n“Senão, se”: várias alternativas; executa só a primeira condição verdadeira.\nnota = 8\nif nota &gt;= 9:\n    print(\"A\")\nelif nota &gt;= 7.5:\n    print(\"B\")\nelse:\n    print(\"C ou D\")\n\n\nComparação de floats com tolerância, em vez de ==.\nprint(0.1 + 0.2 == 0.3)\nprint(abs((0.1 + 0.2) - 0.3) &lt; 1e-9)\n\n\nExpressão condicional: um if–else que produz um valor, em uma linha.\nn = 7\nprint(\"par\" if n % 2 == 0 else \"ímpar\")\n\n\n\n\nRepete o bloco enquanto a condição for verdadeira. Precisa de inicialização, condição e atualização.\nn = 1\nwhile n &lt;= 3:\n    print(n)\n    n += 1\n\n\nPercorre os elementos de uma sequência: range, string, lista, tupla, dicionário, arquivo.\nfor i in range(3):\n    print(\"volta\", i)\nfor letra in \"oi\":\n    print(letra)\n\n\nSai do laço imediatamente.\nfor n in [4, 7, -1, 8]:\n    if n &lt; 0:\n        print(\"negativo encontrado\")\n        break\n    print(n)\n\n\nPula o restante da volta atual e vai para a próxima.\nfor n in range(1, 6):\n    if n % 2 == 0:\n        continue\n    print(n)\n\n\nLaço que só termina com break; útil para validação.\ntentativas = [\"12\", \"-3\", \"7\"]\nfor t in tentativas:\n    n = int(t)\n    if n &gt;= 0 and n &lt;= 10:\n        break\n    print(n, \"inválido\")\nprint(\"aceito:\", n)\n\n\nUm laço dentro de outro: o interno executa por completo a cada volta do externo.\nfor i in range(1, 4):\n    for j in range(1, 4):\n        print(f\"{i * j:3d}\", end=\"\")\n    print()\n\n\nComando que não faz nada; marca um bloco ainda vazio.\ndef a_fazer():\n    pass\n\nprint(a_fazer())\n\n\n\n\nDefine uma função; return devolve o resultado a quem chamou (e encerra a função).\ndef area(base, altura):\n    return base * altura\n\nprint(area(3, 4))\n\n\nParâmetros que podem ser omitidos na chamada; argumentos nomeados permitem escolher qual passar.\ndef saudacao(nome, cumprimento=\"Olá\"):\n    return f\"{cumprimento}, {nome}!\"\n\nprint(saudacao(\"Ana\"))\nprint(saudacao(\"Ana\", cumprimento=\"Bom dia\"))\n\n\nRetorna vários valores (como uma tupla), que podem ser desempacotados.\ndef extremos(v):\n    return min(v), max(v)\n\nmenor, maior = extremos([4, 9, 1])\nprint(menor, maior)\n\n\nVariáveis criadas dentro de uma função só existem durante a execução dela.\ndef f():\n    x = 10\n    return x\n\nx = 1\nf()\nprint(x)\n\n\nTexto entre aspas triplas na primeira linha da função: documenta o que ela faz. Aparece no help().\ndef dobro(x):\n    \"\"\"Retorna o dobro de x.\"\"\"\n    return 2 * x\n\nhelp(dobro)\n\n\nTeste automático: se a condição for falsa, o programa para com AssertionError.\ndef dobro(x):\n    return 2 * x\n\nassert dobro(3) == 6\nassert dobro(0) == 0\nprint(\"testes ok\")\n\n\nFunção com o programa principal, chamada no fim do arquivo.\ndef main():\n    print(\"Início do programa\")\n\nmain()\n\n\nUm arquivo .py com funções pode ser importado por outro programa da mesma pasta: import conversoes ou from conversoes import km_para_milhas.\n# no arquivo conversoes.py:\n#     def km_para_milhas(km):\n#         return km / 1.609344\n# no programa:\n#     from conversoes import km_para_milhas\n#     print(km_para_milhas(42.195))\nprint(\"veja o Encontro 16\")\n\n\n\n\nÍndices (a partir de 0; negativos contam do fim) e fatias (o fim não é incluído; s[::-1] inverte).\ns = \"Python\"\ns[0]\ns[-1]\ns[1:4]\ns[::-1]\n\n\nTesta se um texto está contido em outro.\n\"th\" in \"Python\"\n\"x\" in \"Python\"\n\n\nPercorre os caracteres um a um.\nvogais = 0\nfor c in \"programação\":\n    if c in \"aeiouáãç\":\n        vogais += 1\nprint(vogais)\n\n\nRetornam o texto em maiúsculas / minúsculas.\n\"Rio Grande\".upper()\n\"Rio Grande\".lower()\n\n\nRemove espaços e quebras de linha das pontas.\n\"  dado\\n\".strip()\n\n\nTroca todas as ocorrências de um trecho por outro.\n\"12,5\".replace(\",\", \".\")\n\"a-b-c\".replace(\"-\", \"\")\n\n\nfind: posição da primeira ocorrência (ou -1). count: quantas vezes aparece.\n\"banana\".find(\"n\")\n\"banana\".count(\"a\")\n\n\nSepara o texto em uma lista de partes. Sem argumento, separa nos espaços.\n\"2026-03-15\".split(\"-\")\n\"um  dois tres\".split()\n\n\nO contrário do split: junta uma lista de strings usando o separador.\n\", \".join([\"a\", \"b\", \"c\"])\n\"\".join([\"P\", \"y\"])\n\n\nTestam se todos os caracteres são dígitos / letras (isupper, islower: maiúsculas / minúsculas).\n\"2026\".isdigit()\n\"ALG\".isalpha()\n\"ALG\".isupper()\n\n\nStrings não podem ser alteradas: os métodos devolvem strings novas.\ns = \"gato\"\ns = \"p\" + s[1:]\nprint(s)\n\n\n\n\nColeção ordenada e mutável. Índices e fatias como nas strings.\nnotas = [7.5, 8.0, 6.5]\nnotas[0] = 9.0\nprint(notas, notas[-1], len(notas))\n\n\nAcrescenta um elemento no fim. Padrão: começar com [] e acrescentar no laço.\nquadrados = []\nfor i in range(1, 5):\n    quadrados.append(i ** 2)\nprint(quadrados)\n\n\ninsert(pos, x) insere; remove(x) remove o primeiro igual a x; pop() remove e devolve o último (ou o da posição dada).\nv = [10, 20, 30]\nv.insert(0, 5)\nv.remove(20)\nultimo = v.pop()\nprint(v, ultimo)\n\n\nOrdena a própria lista e retorna None (compare com sorted).\nv = [3, 1, 2]\nv.sort()\nprint(v)\n\n\nv.count(x): quantas vezes x aparece; x in v: se aparece.\nv = [1, 3, 1, 2]\nv.count(1)\n3 in v\n\n\nb = a não copia: os dois nomes apontam para a mesma lista (aliasing). a[:] cria uma cópia.\na = [1, 2]\nb = a\nc = a[:]\nb.append(3)\nprint(a, c)\n\n\nTabelas: m[i][j] é a linha i, coluna j.\nm = [[1, 2, 3], [4, 5, 6]]\nprint(m[1][2])\nfor linha in m:\n    print(sum(linha))\n\n\n\n\nComo listas, mas imutáveis. Boas para registros fixos.\np = (3, 4)\nprint(p[0], len(p))\n\n\nSepara os elementos de uma tupla (ou lista) em variáveis, também no for.\nturma = [(\"Ana\", 8.5), (\"Bruno\", 6.0)]\nfor nome, nota in turma:\n    print(nome, nota)\n\n\n\n\nPares chave → valor; acesso pela chave. Chave inexistente: KeyError.\nprecos = {\"pastel\": 8.5, \"suco\": 7.0}\nprint(precos[\"suco\"])\nprecos[\"café\"] = 4.0\nprint(precos)\n\n\nchave in d testa se a chave existe; d.get(chave, padrão) evita o KeyError.\nd = {\"a\": 1}\n\"a\" in d\nd.get(\"z\", 0)\n\n\nRemovem uma entrada (pop também devolve o valor).\nd = {\"a\": 1, \"b\": 2}\ndel d[\"a\"]\nprint(d, d.pop(\"b\"), d)\n\n\nPercorrem as chaves, os valores ou os pares.\nd = {\"Ana\": 8.5, \"Bruno\": 6.0}\nfor nome, nota in d.items():\n    print(nome, nota)\nprint(sum(d.values()))\n\n\nPadrão: cont[x] = cont.get(x, 0) + 1.\ncont = {}\nfor letra in \"banana\":\n    cont[letra] = cont.get(letra, 0) + 1\nprint(cont)\n\n\nLista de dicionários (um cadastro) e dicionário de listas (grupos).\ncadastro = [{\"nome\": \"lápis\", \"cat\": \"escrita\"}, {\"nome\": \"cola\", \"cat\": \"adesivo\"},\n            {\"nome\": \"caneta\", \"cat\": \"escrita\"}]\ngrupos = {}\nfor p in cadastro:\n    if p[\"cat\"] not in grupos:\n        grupos[p[\"cat\"]] = []\n    grupos[p[\"cat\"]].append(p[\"nome\"])\nprint(grupos)\n\n\n\n\nAbre um arquivo e o fecha ao fim do bloco. Modos: \"r\" (ler, padrão), \"w\" (gravar, apaga o anterior), \"a\" (acrescentar). Use encoding=\"utf-8\".\nwith open(\"exemplo.txt\", \"w\", encoding=\"utf-8\") as arq:\n    arq.write(\"primeira linha\\n\")\nwith open(\"exemplo.txt\", encoding=\"utf-8\") as arq:\n    print(arq.read())\n\n\nLê o arquivo linha a linha; cada linha é uma string terminada em \\n — use strip().\nwith open(\"dados.txt\", \"w\", encoding=\"utf-8\") as arq:\n    arq.write(\"10\\n20\\n30\\n\")\nsoma = 0\nwith open(\"dados.txt\", encoding=\"utf-8\") as arq:\n    for linha in arq:\n        soma += int(linha.strip())\nprint(soma)\n\n\nread(): o arquivo inteiro em uma string; readlines(): lista de linhas.\nwith open(\"d.txt\", \"w\", encoding=\"utf-8\") as a:\n    a.write(\"x\\ny\\n\")\nwith open(\"d.txt\", encoding=\"utf-8\") as a:\n    print(a.readlines())\n\n\nGrava texto; não acrescenta a quebra de linha (print(..., file=arq) acrescenta).\nwith open(\"saida.txt\", \"w\", encoding=\"utf-8\") as arq:\n    arq.write(\"sem quebra \")\n    arq.write(\"de linha\\n\")\n    print(\"com print\", file=arq)\n\n\nTrata um erro esperado e permite que o programa continue.\nfor texto in [\"7\", \"sete\", \"3,5\"]:\n    try:\n        print(int(texto) * 2)\n    except ValueError:\n        print(f\"{texto}: não é inteiro\")\n\n\n\n\nLê um CSV entregando cada linha como lista de strings; next() pula o cabeçalho. Abra com newline=\"\".\nimport csv\nwith open(\"t.csv\", \"w\", encoding=\"utf-8\") as a:\n    a.write(\"nome;nota\\nAna;8,5\\nBruno;7,0\\n\")\nwith open(\"t.csv\", newline=\"\", encoding=\"utf-8\") as arq:\n    leitor = csv.reader(arq, delimiter=\";\")\n    cabecalho = next(leitor)\n    for linha in leitor:\n        print(linha)\n\n\nCada linha vira um dicionário, com as chaves do cabeçalho.\nimport csv\nwith open(\"t.csv\", \"w\", encoding=\"utf-8\") as a:\n    a.write(\"nome;nota\\nAna;8,5\\n\")\nwith open(\"t.csv\", newline=\"\", encoding=\"utf-8\") as arq:\n    for reg in csv.DictReader(arq, delimiter=\";\"):\n        print(reg[\"nome\"], float(reg[\"nota\"].replace(\",\", \".\")))\n\n\nGrava listas como linhas do CSV (writerow, writerows). Para planilhas em português: delimiter=\";\" e encoding=\"utf-8-sig\".\nimport csv\nwith open(\"r.csv\", \"w\", newline=\"\", encoding=\"utf-8-sig\") as arq:\n    w = csv.writer(arq, delimiter=\";\")\n    w.writerow([\"produto\", \"total\"])\n    w.writerows([[\"caneta\", \"48,00\"], [\"lápis\", \"54,00\"]])\n\n\nGrava dicionários; fieldnames define as colunas e writeheader() grava o cabeçalho.\nimport csv\ndados = [{\"nome\": \"Ana\", \"media\": \"7,75\"}]\nwith open(\"m.csv\", \"w\", newline=\"\", encoding=\"utf-8-sig\") as arq:\n    w = csv.DictWriter(arq, fieldnames=[\"nome\", \"media\"], delimiter=\";\")\n    w.writeheader()\n    w.writerows(dados)\n\n\n\n\nO código está mal escrito (aspas, parênteses, dois-pontos). O programa nem começa a executar.\nprint(\"Olá)\n\n\nO recuo não corresponde à estrutura (bloco sem recuo, recuo inesperado).\nif 3 &gt; 2:\nprint(\"sim\")\n\n\nUm nome não definido: erro de digitação ou uso antes da atribuição.\nprnt(\"oi\")\n\n\nOperação com tipos incompatíveis, ou função chamada com argumentos errados.\nprint(\"10\" + 5)\n\n\nO tipo está certo, mas o valor não serve — como float(\"1,5\").\nprint(int(\"sete\"))\n\n\nDivisão por zero.\nprint(10 / 0)\n\n\nÍndice fora dos limites da string ou lista.\nv = [1, 2, 3]\nprint(v[3])\n\n\nChave inexistente em um dicionário.\nd = {\"a\": 1}\nprint(d[\"b\"])\n\n\nO valor não tem o método pedido.\nn = 5\nn.append(3)\n\n\nArquivo não encontrado: confira o nome e a pasta.\nopen(\"nao_existe.txt\")\n\n\nUm assert falhou: o resultado não é o esperado.\nassert 2 + 2 == 5, \"a conta está errada\""
+  },
+  {
+    "objectID": "listas/u1l1.html",
+    "href": "listas/u1l1.html",
+    "title": "Lista 1 da Unidade 1 — O que é programar",
+    "section": "",
+    "text": "Como usar esta lista. Os exercícios estão em ordem crescente de dificuldade e marcados pelo tipo: Prever a saída Corrigir Escrever Desafio. Os blocos com o botão ▶ Executar rodam Python no próprio navegador: edite o código e execute quantas vezes quiser (suas alterações ficam salvas neste navegador; o botão ↺ restaura o original). Faça também os exercícios no Thonny, que é o ambiente usado nas avaliações.\nElementos de Python desta lista: o shell como calculadora (+, -, * e parênteses), print() com textos, números e vários itens, e comentários com #."
+  },
+  {
+    "objectID": "listas/u1l1.html#parte-a-algoritmos-em-português",
+    "href": "listas/u1l1.html#parte-a-algoritmos-em-português",
+    "title": "Lista 1 da Unidade 1 — O que é programar",
+    "section": "Parte A — Algoritmos em português",
+    "text": "Parte A — Algoritmos em português\n\n1. Multiplicação “armando a conta” Escrever\nEscreva, em português e passo a passo, o algoritmo para multiplicar um número inteiro positivo de vários algarismos por um número de um algarismo, “armando a conta”. Suponha que a pessoa que vai executá-lo sabe a tabuada (por exemplo, 7 × 8 = 56), mas não sabe multiplicar números maiores.\nDepois, execute o seu algoritmo ao pé da letra com os casos de teste abaixo e anote onde ele falhou ou ficou ambíguo:\n\n\n\nCaso\nPor que este caso?\n\n\n\n\n23 × 3\nnenhuma coluna “passa de 9”\n\n\n47 × 6\n“vai” um número maior que 1\n\n\n999 × 9\no “vai” cria um algarismo novo à esquerda\n\n\n5 × 7\no primeiro número tem um só algarismo\n\n\n\n\n\n\n\n\n\nDicaDica\n\n\n\n\n\nLembre-se de dizer por onde começar (qual algarismo), o que fazer com o “vai” de cada coluna e quando parar — inclusive o que fazer com o “vai” da última coluna.\n\n\n\n\n\n2. O maior de três cartões Escrever\nTrês cartões virados para baixo têm um número cada. Escreva um algoritmo que descubra qual é o maior número, sabendo que quem executa só consegue comparar dois números de cada vez e só pode ter dois cartões desvirados ao mesmo tempo.\nTeste com: (4, 9, 2), (9, 4, 2), (2, 4, 9) e (5, 5, 1). O que seu algoritmo faz quando há números iguais?\n\n\n3. Procurando uma palavra no dicionário Escrever\nDescreva o algoritmo que você usa para encontrar uma palavra em um dicionário de papel. Ele precisa funcionar também quando a palavra não está no dicionário — nesse caso, o algoritmo deve terminar dizendo “não encontrei”."
+  },
+  {
+    "objectID": "listas/u1l1.html#parte-b-ler-antes-de-escrever",
+    "href": "listas/u1l1.html#parte-b-ler-antes-de-escrever",
+    "title": "Lista 1 da Unidade 1 — O que é programar",
+    "section": "Parte B — Ler antes de escrever",
+    "text": "Parte B — Ler antes de escrever\n\n4. Texto ou expressão? Prever a saída\nSem executar, escreva o que cada linha mostra na tela. Depois confira executando o bloco.\nprint(\"5 * 2\")\nprint(5 * 2)\nprint(\"5 * 2 =\", 5 * 2)\nprint(\"5\", \"*\", \"2\")\nprint(10 - 2 - 3)\nprint(\"Fim\")\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n5 * 2\n10\n5 * 2 = 10\n5 * 2\n5\nFim\nEntre aspas, o Python mostra o texto como foi escrito; sem aspas, calcula a expressão. Com vírgulas, os itens são separados por um espaço.\n\n\n\n\n\n5. Ordem das operações Prever a saída\nCalcule à mão o valor de cada expressão. Depois confira no shell (o bloco abaixo funciona como o shell do Thonny: mostra o valor de cada linha).\n2 + 3 * 4 - 1\n(2 + 3) * (4 - 1)\n10 - 4 - 3\n10 - (4 - 3)\n2 * 3 * 4 + 1\n2 * (3 * 4 + 1)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n13, 15, 3, 9, 25 e 26. A multiplicação é feita antes da soma e da subtração; operações de mesma prioridade são feitas da esquerda para a direita; os parênteses mudam a ordem.\n\n\n\n\n\n6. Comentários Prever a saída\nQuantas linhas este programa mostra na tela? Quais?\n# Programa de boas-vindas\nprint(\"Bem-vindo\")   # saudação\n# print(\"Esta linha não aparece\")\nprint(\"Total:\", 3 + 4)  # 3 + 4 = 8 ???\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nDuas linhas: Bem-vindo e Total: 7. Tudo o que vem depois de # é ignorado pelo Python — inclusive o comentário errado da última linha, que não muda o resultado."
+  },
+  {
+    "objectID": "listas/u1l1.html#parte-c-erros-como-conteúdo",
+    "href": "listas/u1l1.html#parte-c-erros-como-conteúdo",
+    "title": "Lista 1 da Unidade 1 — O que é programar",
+    "section": "Parte C — Erros como conteúdo",
+    "text": "Parte C — Erros como conteúdo\n\n7. Caça aos erros Corrigir\nCada programa abaixo tem um erro. Para cada um: (1) execute e leia a mensagem; (2) anote o tipo do erro (SyntaxError ou NameError) e a linha; (3) explique a causa; (4) corrija.\nprint(\"Bom dia)\nPrint(\"Boa tarde\")\nprint(\"Total:\" 10 + 5)\nprint(\"Olá\")\nprint(Olá)\nprint(\"Resultado:\", (2 + 3) * 4\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nSyntaxError — aspas sem fechar.\nNameError — o Python diferencia maiúsculas de minúsculas: o certo é print.\nSyntaxError — falta a vírgula entre \"Total:\" e 10 + 5.\nNameError na linha 2 — sem aspas, Olá é tratado como um nome, que não existe.\nSyntaxError — falta fechar o parêntese do print."
+  },
+  {
+    "objectID": "listas/u1l1.html#parte-d-escrever-programas",
+    "href": "listas/u1l1.html#parte-d-escrever-programas",
+    "title": "Lista 1 da Unidade 1 — O que é programar",
+    "section": "Parte D — Escrever programas",
+    "text": "Parte D — Escrever programas\n\n8. Cartão de apresentação Escrever\nEscreva um programa que mostre na tela, em linhas separadas, o seu nome, o seu curso e a sua cidade, com uma linha de enfeite antes e depois. Comece o programa com um comentário dizendo o que ele faz.\n# Cartão de apresentação\nprint(\"==============================\")\n# complete aqui\n\n\n9. Conferindo a tabuada Escrever\nEscreva um programa que mostre a tabuada do 7 de 1 a 5, no formato 7 x 1 = 7, usando o Python para fazer as contas (não escreva os resultados à mão!).\nprint(\"7 x 1 =\", 7 * 1)\n\n\n\n\n\n\nNotaPara pensar\n\n\n\n\n\nE se fosse a tabuada de 1 a 100? Escrever 100 linhas parecidas não parece uma boa ideia. Na Unidade 3, veremos como mandar o computador repetir um comando.\n\n\n\n\n\n10. Desenho com texto Escrever\nUsando apenas print, desenhe na tela a figura abaixo (ou invente a sua).\n    *\n   ***\n  *****\n *******\n    |\nprint(\"    *\")\n\n\n11. Terreno retangular Escrever\nUm terreno retangular mede 12 m de frente por 30 m de fundo. Escreva um programa que mostre a área (m²) e o perímetro (m) do terreno, com textos explicativos. Faça o Python calcular.\n\n\n\n\n\n\nDicaSaída esperada\n\n\n\n\n\nÁrea: 360 m²\nPerímetro: 84 m"
+  },
+  {
+    "objectID": "listas/u1l1.html#desafio",
+    "href": "listas/u1l1.html#desafio",
+    "title": "Lista 1 da Unidade 1 — O que é programar",
+    "section": "Desafio",
+    "text": "Desafio\n\n12. Conferindo a subtração Desafio\nEscreva o programa testes_subtracao.py que confere todos os casos de teste do algoritmo da subtração feito em aula (85 − 32, 503 − 278, 1000 − 1), no formato 503 - 278 = 225. Acrescente mais dois casos-limite que você considere difíceis para quem faz a conta à mão e explique, em um comentário, por que os escolheu."
+  },
+  {
+    "objectID": "listas/u1l3.html",
+    "href": "listas/u1l3.html",
+    "title": "Lista 3 da Unidade 1 — Entrada e saída",
+    "section": "",
+    "text": "Como usar esta lista. Nos blocos com input(), o navegador abre uma caixa de diálogo para você digitar. Em alguns exercícios de leitura, as entradas já estão definidas e são usadas automaticamente. Antes de executar qualquer programa, calcule à mão o resultado esperado de pelo menos um caso de teste.\nElementos de Python desta lista: tudo das listas 1 e 2 da Unidade 1, mais input(), int(), float(), str() e f-strings com casas decimais ({x:.2f})."
+  },
+  {
+    "objectID": "listas/u1l3.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u1l3.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 3 da Unidade 1 — Entrada e saída",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Texto ou número? Prever a saída\nO usuário digita 3 e depois 4. O que o programa mostra? (Ao executar, essas entradas são usadas automaticamente.)\nx = input(\"x: \")\ny = input(\"y: \")\nprint(x + y)\nprint(int(x) + int(y))\nprint(x * int(y))\nprint(float(x) / int(y))\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n34 (textos juntados), 7, 3333 (texto repetido 4 vezes) e 0.75.\n\n\n\n\n\n2. Formatação Prever a saída\nvalor = 3.14159\nnome = \"Bia\"\nprint(f\"{valor:.2f}\")\nprint(f\"{valor:.0f}\")\nprint(f\"{valor * 2:.3f}\")\nprint(f\"{nome}, você tem {2 + 3} mensagens\")\nprint(\"{nome}\")\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n3.14, 3, 6.283, Bia, você tem 5 mensagens e {nome} — sem o f antes das aspas, as chaves são texto comum.\n\n\n\n\n\n3. Rastreio com entrada Rastrear\nO usuário digita 10 e 4. Preencha a tabela de valores e diga a saída.\na = int(input())\nb = int(input())\na = a + b\nb = a - b\na = a - b\nprint(a, b)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nSaída 4 10: o programa troca os valores de a e b sem usar variável auxiliar. Rastreando: a = 14, b = 10, a = 4."
+  },
+  {
+    "objectID": "listas/u1l3.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u1l3.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 3 da Unidade 1 — Entrada e saída",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n4. Caça aos erros Corrigir\nCada programa tem um erro. Execute, leia a mensagem (ou compare com o resultado esperado), explique a causa e corrija.\nidade = input(\"Idade: \")\nprint(\"Daqui a 10 anos você terá\", idade + 10, \"anos\")\npreco = int(input(\"Preço (R$): \"))\nprint(f\"Dois itens custam R$ {preco * 2:.2f}\")\n# Esperado para as notas 6 e 8: média 7.0\nn1 = float(input(\"Nota 1: \"))\nn2 = float(input(\"Nota 2: \"))\nmedia = n1 + n2 / 2\nprint(\"Média:\", media)\ntotal = float(input(\"Total: \"))\nprint(\"Total com desconto: R$ {total * 0.9:.2f}\")\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nTypeError: idade é texto; converta com int(input(...)).\nValueError: \"4.50\" não é inteiro; use float.\nErro de lógica (sem mensagem!): a divisão é feita antes da soma. Use (n1 + n2) / 2.\nFalta o f antes das aspas: aparece {total * 0.9:.2f} na tela."
+  },
+  {
+    "objectID": "listas/u1l3.html#parte-c-escrever-programas",
+    "href": "listas/u1l3.html#parte-c-escrever-programas",
+    "title": "Lista 3 da Unidade 1 — Entrada e saída",
+    "section": "Parte C — Escrever programas",
+    "text": "Parte C — Escrever programas\nPara cada programa: escreva um comentário de cabeçalho, separe entrada, processamento e saída e teste com os casos dados.\n\n5. Hipotenusa Escrever\nLeia os dois catetos de um triângulo retângulo e mostre a hipotenusa com duas casas decimais (use ** 0.5 para a raiz). Testes: 3 e 4 → 5.00; 1 e 1 → 1.41.\n# Hipotenusa de um triângulo retângulo\n\n\n6. Temperatura Escrever\nLeia uma temperatura em °C e mostre o valor em °F e em K, com uma casa decimal. Testes: 100 → 212.0 °F e 373.1 K; −40 → −40.0 °F e 233.1 K.\n\n\n7. Polinômio do 2º grau Escrever\nLeia x e os coeficientes a, b e c e mostre o valor de \\(p(x) = ax^2 + bx + c\\). Teste: x = 2, a = 1, b = -3, c = 2 → 0.\n\n\n8. Duração Escrever\n\nLeia uma duração em horas, minutos e segundos e mostre o total em segundos.\nLeia uma duração em segundos e mostre no formato 2 h 3 min 5 s.\n\n\n\n9. Salário Escrever\nLeia quanto uma pessoa ganha por hora e quantas horas trabalhou no mês. Sabendo que são descontados 11% de Imposto de Renda, 8% de INSS e 5% para o sindicato, mostre, com duas casas decimais: o salário bruto, cada desconto e o salário líquido.\n\n\n\nTeste\nBruto\nIR\nINSS\nSindicato\nLíquido\n\n\n\n\nR$ 25.00 × 160 h\n4000.00\n440.00\n320.00\n200.00\n3040.00\n\n\n\n\n\n10. Soma de frações Escrever\nLeia o numerador e o denominador de duas frações e mostre a soma no formato numerador/denominador, sem simplificar. Teste: 1/2 + 1/3 → 5/6; 1/4 + 1/4 → 8/16.\n\n\n\n\n\n\nDicaDica\n\n\n\n\n\n\\(\\dfrac{a}{b} + \\dfrac{c}{d} = \\dfrac{a \\cdot d + c \\cdot b}{b \\cdot d}\\). Para mostrar, use uma f-string: f\"{num}/{den}\"."
+  },
+  {
+    "objectID": "listas/u1l3.html#desafio",
+    "href": "listas/u1l3.html#desafio",
+    "title": "Lista 3 da Unidade 1 — Entrada e saída",
+    "section": "Desafio",
+    "text": "Desafio\n\n11. Caixa eletrônico interativo Desafio\nReescreva o exercício das cédulas da Lista 2 da Unidade 1 para que o valor seja digitado pelo usuário. Mostre uma linha para cada cédula ou moeda. Por exemplo, se o usuário digitar 287, o programa deve mostrar:\nValor a sacar: R$ 287\nNotas de R$ 100: 2\nNotas de R$ 50: 1\nNotas de R$ 20: 1\nNotas de R$ 10: 1\nNotas de R$ 5: 1\nNotas de R$ 2: 1\nMoedas de R$ 1: 0\nTeste também com 0, 1 e 388 e confira cada caso à mão.\nvalor = int(input(\"Valor a sacar (R$): \"))\n# calcule e mostre a quantidade de cada cédula e moeda"
+  },
+  {
+    "objectID": "listas/u2l1.html",
+    "href": "listas/u2l1.html",
+    "title": "Lista 1 da Unidade 2 — Condições e decisões simples",
+    "section": "",
+    "text": "Como usar esta lista. Para cada programa de decisão, teste pelo menos um caso de cada caminho (o bloco do if e o bloco do else) e o caso-limite (por exemplo, a média exatamente 7,0).\nElementos de Python desta lista: tudo da Unidade 1, mais o tipo bool, os operadores == != &lt; &lt;= &gt; &gt;=, and, or, not, if e if–else."
+  },
+  {
+    "objectID": "listas/u2l1.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u2l1.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 1 da Unidade 2 — Condições e decisões simples",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Expressões booleanas Prever a saída\nCom a = 4, b = 7, c = 4.0 e nome = \"Rio\", diga se cada expressão é True ou False.\na = 4\nb = 7\nc = 4.0\nnome = \"Rio\"\na == c\na &lt; b &lt; c\nnot a &gt; b\na % 2 == 0 and b % 2 == 0\na % 2 == 0 or b % 2 == 0\nnome == \"rio\" or nome == \"Rio\"\n(b - a) * 2 &gt;= b and not (c != a)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nTrue, False, True, False, True, True (a segunda comparação é verdadeira) e False (6 &gt;= 7 é falso).\n\n\n\n\n\n2. Quais caminhos? Prever a saída\nO que cada programa mostra? Responda antes de executar.\n\n\na = 5\nb = 8\nif a % 2 == 0:\n    a = a * 2\nif b % 2 == 0:\n    b = b * 2\nprint(a + b)\n\na = 4\nb = 6\nc = (a - b) ** 2\nif c &lt; a or c &lt; b:\n    c = c + a\nelse:\n    c = c - a\nif a &lt; b:\n    d = a\n    a = b\n    b = d\nprint(a, b, c)\n\n\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nPrimeiro programa: 21 (só o segundo if é verdadeiro: 5 + 16). Segundo: 6 4 8 (c = 4, que é menor que b, logo c = 8; depois a e b são trocados).\n\n\n\n\n\n3. Recuo faz diferença Prever a saída\nPara x = 3, o que cada versão mostra? E para x = 10?\n\n\nx = 3\nif x &gt; 5:\n    print(\"grande\")\n    print(\"fim\")\n\nx = 3\nif x &gt; 5:\n    print(\"grande\")\nprint(\"fim\")\n\n\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nPara x = 3: a primeira versão não mostra nada; a segunda mostra fim. Para x = 10, as duas mostram grande e fim."
+  },
+  {
+    "objectID": "listas/u2l1.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u2l1.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 1 da Unidade 2 — Condições e decisões simples",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n4. Caça aos erros Corrigir\nn = int(input(\"Número: \"))\nif n % 2 = 0:\n    print(\"par\")\nidade = int(input(\"Idade: \"))\nif idade &gt;= 16\n    print(\"Pode votar\")\nnota = float(input(\"Nota: \"))\nif nota &gt;= 7:\nprint(\"Aprovado\")\nelse:\n    print(\"Em exame\")\n# Deveria dizer que 10 está DENTRO da faixa de 0 a 10\nnota = float(input(\"Nota: \"))\nif nota &gt; 0 and nota &lt; 10:\n    print(\"Nota válida\")\nelse:\n    print(\"Nota inválida\")\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nSyntaxError: comparação usa ==.\nSyntaxError: faltam os dois-pontos no if.\nIndentationError: o bloco do if precisa de recuo.\nErro de lógica nos limites: use 0 &lt;= nota &lt;= 10. Os valores 0 e 10 são casos-limite que precisam ser testados."
+  },
+  {
+    "objectID": "listas/u2l1.html#parte-c-escrever-programas",
+    "href": "listas/u2l1.html#parte-c-escrever-programas",
+    "title": "Lista 1 da Unidade 2 — Condições e decisões simples",
+    "section": "Parte C — Escrever programas",
+    "text": "Parte C — Escrever programas\n\n5. Positivo ou negativo Escrever\nLeia um número e diga se ele é positivo ou negativo. O que o seu programa diz para o zero? Ajuste a mensagem para que ela seja correta também nesse caso (por exemplo, “não negativo”).\n\n\n6. O maior de dois Escrever\nLeia dois números e mostre o maior deles sem usar a função max. Teste com (3, 8), (8, 3) e (5, 5).\n\n\n7. Divisível por 3 e por 5 Escrever\nLeia um inteiro e diga se ele é divisível ao mesmo tempo por 3 e por 5. Teste: 15 (sim), 9 (não), 10 (não), 0 (sim).\n\n\n8. Pode pagar? Escrever\nLeia o valor de uma compra e o valor entregue pelo cliente. Se o valor entregue for suficiente, mostre o troco com duas casas; senão, mostre quanto falta.\n\n\n9. Existe o triângulo? Escrever\nTrês segmentos formam um triângulo quando cada lado é menor que a soma dos outros dois. Leia os três lados e diga se formam ou não um triângulo. Teste: (3, 4, 5) sim; (1, 2, 3) não; (10, 2, 3) não.\n\n\n10. Senha numérica Escrever\nUm cadeado aceita a senha 4721. Leia a senha digitada (como texto) e mostre Aberto ou Senha incorreta. Depois modifique: o cadeado só abre se a senha estiver certa e o horário (hora de 0 a 23, digitada pelo usuário) estiver entre 8 e 18 horas."
+  },
+  {
+    "objectID": "listas/u2l1.html#desafio",
+    "href": "listas/u2l1.html#desafio",
+    "title": "Lista 1 da Unidade 2 — Condições e decisões simples",
+    "section": "Desafio",
+    "text": "Desafio\n\n11. Ano bissexto e dias de fevereiro Desafio\nLeia um ano e mostre quantos dias tem fevereiro naquele ano. Use uma única condição com and, or e not para decidir se o ano é bissexto. Monte antes uma tabela de testes com pelo menos quatro anos que exercitem todas as partes da regra (2024, 2023, 1900, 2000)."
+  },
+  {
+    "objectID": "listas/u2l3.html",
+    "href": "listas/u2l3.html",
+    "title": "Lista 3 da Unidade 2 — Testar todos os caminhos",
+    "section": "",
+    "text": "Como usar esta lista. Nesta lista, a tabela de testes vem antes do código. Para cada programa, monte uma tabela com as colunas entrada, saída esperada e motivo, com pelo menos um caso por caminho e um caso em cada limite. Só depois programe e execute a tabela inteira.\nElementos de Python desta lista: tudo das Unidades 1 e 2."
+  },
+  {
+    "objectID": "listas/u2l3.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u2l3.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 3 da Unidade 2 — Testar todos os caminhos",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Que entradas passam por cada caminho? Rastrear\nPara o programa abaixo, encontre uma entrada para cada linha print. Existe alguma linha que nunca é executada?\nx = int(input(\"x: \"))\nif x &gt; 10:\n    if x % 2 == 0:\n        print(\"caminho 1\")\n    else:\n        print(\"caminho 2\")\nelif x &gt; 20:\n    print(\"caminho 3\")\nelif x == 10:\n    print(\"caminho 4\")\nelse:\n    print(\"caminho 5\")\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nCaminho 1: 12 · caminho 2: 11 · caminho 4: 10 · caminho 5: 3. O caminho 3 nunca executa: qualquer x &gt; 20 já é x &gt; 10. Código que nunca executa costuma indicar um erro de lógica.\n\n\n\n\n\n2. Quantos testes são necessários? Prever a saída\nQuantos casos de teste, no mínimo, são necessários para executar todos os caminhos de cada programa?\n\n\nif a &gt; 0:\n    print(\"A\")\nelse:\n    print(\"B\")\nif b &gt; 0:\n    print(\"C\")\nelse:\n    print(\"D\")\n\nif a &gt; 0:\n    print(\"A\")\nelif b &gt; 0:\n    print(\"B\")\nelif c &gt; 0:\n    print(\"C\")\nelse:\n    print(\"D\")\n\n\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nEsquerda: 2 testes bastam para passar por todas as linhas (por exemplo, a = 1, b = 1 e a = -1, b = -1), mas existem 4 combinações de caminhos (AC, AD, BC, BD) — testar todas é mais seguro. Direita: 4 testes, um para cada letra."
+  },
+  {
+    "objectID": "listas/u2l3.html#parte-b-quebre-o-programa",
+    "href": "listas/u2l3.html#parte-b-quebre-o-programa",
+    "title": "Lista 3 da Unidade 2 — Testar todos os caminhos",
+    "section": "Parte B — Quebre o programa",
+    "text": "Parte B — Quebre o programa\n\n3. Encontre a entrada que revela o erro Corrigir\nCada programa passa nos testes “óbvios”, mas tem um erro. Encontre uma entrada que dê resultado errado, explique e corrija.\na) Meia-entrada para menores de 12 anos e para pessoas com 60 anos ou mais (ingresso: R$ 40,00).\nidade = int(input(\"Idade: \"))\nif idade &lt; 12 and idade &gt;= 60:\n    print(\"Pagar R$ 20.00\")\nelse:\n    print(\"Pagar R$ 40.00\")\nb) Velocidade máxima de 60 km/h. Até 10% acima do limite: advertência. Acima disso: multa.\nv = float(input(\"Velocidade (km/h): \"))\nif v &lt; 60:\n    print(\"Dentro do limite\")\nelif v &lt;= 66:\n    print(\"Advertência\")\nelse:\n    print(\"Multa\")\nc) Mostrar o menor de dois números.\na = float(input(\"a: \"))\nb = float(input(\"b: \"))\nif a &lt; b:\n    menor = a\nelif b &lt; a:\n    menor = b\nprint(\"Menor:\", menor)\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nNenhuma idade é ao mesmo tempo &lt; 12 e &gt;= 60: use or. b) Com exatamente 60 km/h, o programa mostra “Advertência”, mas 60 km/h está dentro do limite: use v &lt;= 60. c) Com a == b, nenhum ramo executa e menor não existe: NameError. Troque o elif por else."
+  },
+  {
+    "objectID": "listas/u2l3.html#parte-c-tabela-primeiro-programa-depois",
+    "href": "listas/u2l3.html#parte-c-tabela-primeiro-programa-depois",
+    "title": "Lista 3 da Unidade 2 — Testar todos os caminhos",
+    "section": "Parte C — Tabela primeiro, programa depois",
+    "text": "Parte C — Tabela primeiro, programa depois\n\n4. Estacionamento Escrever\nUm estacionamento cobra R$ 8,00 pela primeira hora e R$ 3,00 por hora adicional, até o máximo de R$ 30,00 por dia. Leia o número de horas (inteiro, de 1 a 24) e mostre o valor a pagar. Valores fora de 1 a 24 devem gerar a mensagem Tempo inválido.\n\n\n\n\n\n\nDicaAlguns limites a considerar\n\n\n\n\n\n1 hora, 2 horas, o número de horas a partir do qual o teto de R$ 30,00 passa a valer (calcule!), 24 horas, 0 e 25 horas.\n\n\n\n\n\n5. Categoria de natação Escrever\nLeia a idade de um nadador e mostre a categoria: infantil A (5 a 7), infantil B (8 a 10), juvenil A (11 a 13), juvenil B (14 a 17), adulto (18 ou mais). Abaixo de 5 anos: Idade insuficiente.\n\n\n6. Validação de data simples Escrever\nLeia um dia e um mês (inteiros) e diga se a data é válida, considerando que fevereiro tem 28 dias; abril, junho, setembro e novembro têm 30; os demais, 31. Sua tabela deve ter pelo menos dez casos (inclua 31/4, 29/2, 0/5, 15/13…)."
+  },
+  {
+    "objectID": "listas/u2l3.html#parte-d-simplificar",
+    "href": "listas/u2l3.html#parte-d-simplificar",
+    "title": "Lista 3 da Unidade 2 — Testar todos os caminhos",
+    "section": "Parte D — Simplificar",
+    "text": "Parte D — Simplificar\n\n7. Mesma lógica, menos código Modificar\nSimplifique cada trecho sem alterar o comportamento. Monte uma tabela de testes que passe por todos os caminhos da versão original e confirme que a versão simplificada dá os mesmos resultados.\nn = int(input(\"n: \"))\nif n &gt;= 0:\n    if n &lt;= 10:\n        print(\"entre 0 e 10\")\n    else:\n        print(\"fora\")\nelse:\n    print(\"fora\")\nnota = float(input(\"Nota: \"))\naprovado = False\nif nota &gt;= 7:\n    aprovado = True\nif aprovado == True:\n    print(\"Aprovado\")\n    print(\"Fim\")\nelse:\n    print(\"Em exame\")\n    print(\"Fim\")\n\n\n\n\n\n\nDicaUma possível resposta\n\n\n\n\n\nn = int(input(\"n: \"))\nif 0 &lt;= n &lt;= 10:\n    print(\"entre 0 e 10\")\nelse:\n    print(\"fora\")\nnota = float(input(\"Nota: \"))\nif nota &gt;= 7:\n    print(\"Aprovado\")\nelse:\n    print(\"Em exame\")\nprint(\"Fim\")"
+  },
+  {
+    "objectID": "listas/u2l3.html#desafio",
+    "href": "listas/u2l3.html#desafio",
+    "title": "Lista 3 da Unidade 2 — Testar todos os caminhos",
+    "section": "Desafio",
+    "text": "Desafio\n\n8. Jogo de pedra, papel e tesoura Desafio\nLeia as jogadas de duas pessoas (pedra, papel ou tesoura) e diga quem venceu ou se houve empate. Jogadas inválidas devem ser recusadas. Quantos casos de teste são necessários para cobrir todas as combinações válidas? Escreva a tabela completa e use-a para testar o programa."
+  },
+  {
+    "objectID": "listas/u3l2.html",
+    "href": "listas/u3l2.html",
+    "title": "Lista 2 da Unidade 3 — Repetição com for",
+    "section": "",
+    "text": "Como usar esta lista. Antes de cada programa, decida: o número de repetições é conhecido antes de o laço começar (for) ou depende de uma condição (while)? Confira com atenção o primeiro e o último valor de cada range — eles são os casos-limite dos laços.\nElementos de Python desta lista: tudo das listas anteriores, mais for, range() e f-strings com largura ({x:8.2f}, {n:3d}, {s:&lt;10})."
+  },
+  {
+    "objectID": "listas/u3l2.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u3l2.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 2 da Unidade 3 — Repetição com for",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Valores do range Prever a saída\nEscreva os valores gerados por cada range. Confira executando.\nlist(range(6))\nlist(range(3, 9))\nlist(range(0, 20, 5))\nlist(range(20, 0, -5))\nlist(range(1, 2))\nlist(range(-3, 3, 2))\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n[0, 1, 2, 3, 4, 5] · [3, 4, 5, 6, 7, 8] · [0, 5, 10, 15] · [20, 15, 10, 5] · [1] · [-3, -1, 1].\n\n\n\n\n\n2. Rastreio Rastrear\n\n\ntotal = 0\nfor i in range(1, 11):\n    if i % 2 == 0:\n        total += i\n    else:\n        total -= 1\nprint(total)\n\nx = 1\nfor k in range(4):\n    x = x * 2 + k\nprint(x)\n\n\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n25 (a soma dos pares 2 + 4 + 6 + 8 + 10 = 30, menos 1 para cada um dos 5 ímpares) · 27 (x passa por 2, 5, 12 e 27)."
+  },
+  {
+    "objectID": "listas/u3l2.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u3l2.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 2 da Unidade 3 — Repetição com for",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n3. Um a mais, um a menos Corrigir\nOs três programas têm erros nos limites do range. Corrija cada um.\n# Mostrar os números de 1 a 10\nfor i in range(10):\n    print(i)\n# Contagem regressiva de 10 até 1, depois \"Fogo!\"\nfor i in range(10, 1, -1):\n    print(i)\nprint(\"Fogo!\")\n# Tabuada do número lido, de 1 a 10\nn = int(input(\"Número: \"))\nfor i in range(1, 10):\n    print(f\"{n} x {i} = {n * i}\")"
+  },
+  {
+    "objectID": "listas/u3l2.html#parte-c-escrever-programas",
+    "href": "listas/u3l2.html#parte-c-escrever-programas",
+    "title": "Lista 2 da Unidade 3 — Repetição com for",
+    "section": "Parte C — Escrever programas",
+    "text": "Parte C — Escrever programas\n\n4. Pares do intervalo Escrever\nLeia dois inteiros a e b (com a &lt;= b) e mostre todos os números pares entre eles (inclusive). Faça duas versões: uma com if dentro do laço e outra usando só o passo do range.\n\n\n5. De x a y, com passo h Escrever\nLeia três números reais x, y e h e mostre os valores de x a y com espaçamento h. Por exemplo, para 4, 5 e 0.2: 4.0, 4.2, 4.4, 4.6, 4.8, 5.0.\n\n\n\n\n\n\nDicaDica\n\n\n\n\n\nO range só aceita inteiros. Calcule quantos valores serão mostrados com n = round((y - x) / h) e use for i in range(n + 1), mostrando x + i * h. Por que não é uma boa ideia somar h repetidamente a x? (Lembre-se de 0.1 + 0.2.)\n\n\n\n\n\n6. Idades da turma Escrever\nLeia o número N de alunos de uma turma e, em seguida, a idade de cada um. Mostre a média e classifique a turma como jovem (média até 25), adulta (acima de 25 e até 60) ou idosa (acima de 60).\n\n\n7. Divisores Escrever\nLeia um inteiro positivo N e mostre todos os seus divisores e quantos são. Teste: 12 → 1 2 3 4 6 12 (6 divisores); 7 → 1 7 (2 divisores).\n\n\n8. Soma de uma série Escrever\nLeia um inteiro positivo \\(n\\) e mostre a soma dos \\(n\\) primeiros termos de \\[S = \\frac{1}{1} + \\frac{2}{3} + \\frac{3}{5} + \\frac{4}{7} + \\dots\\] Teste: \\(n = 1\\) → 1.0000; \\(n = 3\\) → 2.2667.\n\n\n9. Tabela de juros compostos Escrever\nLeia um valor inicial, uma taxa mensal (%) e um número de meses. Mostre uma tabela alinhada com o mês, o rendimento do mês e o saldo.\n Mês   Rendimento        Saldo\n   1        10.00      1010.00\n   2        10.10      1020.10\n\n\n10. Fibonacci com for Escrever\nLeia N e mostre o N-ésimo termo da sequência de Fibonacci (0, 1, 1, 2, 3, 5, …), considerando que o 1º termo é 0. Teste: N = 1 → 0; N = 2 → 1; N = 10 → 34."
+  },
+  {
+    "objectID": "listas/u3l2.html#desafio",
+    "href": "listas/u3l2.html#desafio",
+    "title": "Lista 2 da Unidade 3 — Repetição com for",
+    "section": "Desafio",
+    "text": "Desafio\n\n11. Aumentos dobrados Desafio\nUm funcionário foi contratado em 2015 com salário de R$ 2.000,00. Em 2016 recebeu aumento de 1,5%; a partir de 2017, o percentual de aumento de cada ano é o dobro do percentual do ano anterior. Mostre uma tabela com o ano, o percentual e o salário, até um ano informado pelo usuário. A partir de que ano o salário passa de R$ 1.000.000,00? Essa situação é realista? O que isso mostra sobre o crescimento de uma sequência que dobra?"
+  },
+  {
+    "objectID": "listas/u3l4.html",
+    "href": "listas/u3l4.html",
+    "title": "Lista 4 da Unidade 3 — Laços aninhados",
+    "section": "",
+    "text": "Como usar esta lista. Esta lista fecha a Unidade 3. Nos exercícios de figuras, descubra primeiro quantos caracteres de cada tipo aparecem na linha i — essa fórmula é o coração do laço interno.\nElementos de Python desta lista: tudo das listas anteriores, mais laços aninhados e print(..., end=\"\") / print(..., sep=\"\")."
+  },
+  {
+    "objectID": "listas/u3l4.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u3l4.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 4 da Unidade 3 — Laços aninhados",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Laços dentro de laços Rastrear\nO que cada programa mostra?\n\n\na = 0\nc = 0\nwhile a &lt; 5:\n    a = a + 1\n    b = 0\n    while b &lt; 4:\n        b = b + 1\n        c = c + 1\nprint(a, b, c)\n\ncont1 = 0\ncont2 = 0\ncont3 = 0\nfor a in range(5):\n    cont1 += 1\n    for b in range(5):\n        cont2 += 1\n        for c in range(5):\n            cont3 += 1\nprint(cont1, cont2, cont3)\n\n\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n5 4 20 e 5 25 125.\n\n\n\n\n\n2. Que figura? Prever a saída\nDesenhe no papel a saída para n = 4.\nn = 4\nfor i in range(1, n + 1):\n    for j in range(1, n + 1):\n        if j &lt;= i:\n            print(j, end=\"\")\n        else:\n            print(\".\", end=\"\")\n    print()\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n1...\n12..\n123.\n1234"
+  },
+  {
+    "objectID": "listas/u3l4.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u3l4.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 4 da Unidade 3 — Laços aninhados",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n3. A grade que não sai Corrigir\nO programa deveria desenhar um retângulo de 3 linhas por 5 colunas de #. Execute, explique o que acontece e corrija.\nfor i in range(3):\n    for j in range(5):\n        print(\"#\", end=\"\")\n        print()\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nO print() que termina a linha está dentro do laço interno: cada # fica sozinho em uma linha. Ele deve ficar no nível do laço externo (um recuo a menos)."
+  },
+  {
+    "objectID": "listas/u3l4.html#parte-c-escrever-programas",
+    "href": "listas/u3l4.html#parte-c-escrever-programas",
+    "title": "Lista 4 da Unidade 3 — Laços aninhados",
+    "section": "Parte C — Escrever programas",
+    "text": "Parte C — Escrever programas\n\n4. Padrões numéricos Escrever\nEscreva programas que gerem os padrões abaixo (para 5 linhas, ou para n lido do usuário):\n\n\n(a)\n54321\n5432\n543\n54\n5\n\n(b)\n1\n12\n123\n1234\n12345\n1234\n123\n12\n1\n\n(c)\n    1\n   121\n  12321\n 1234321\n123454321\n\n\n\n\n(d)\n1 0 0 0 0\n0 1 0 0 0\n0 0 1 0 0\n0 0 0 1 0\n0 0 0 0 1\n\n(e)\n- + - + -\n+ - + - +\n- + - + -\n+ - + - +\n- + - + -\n\n\n\n\n\n\n\n\nDicaDica para (d) e (e)\n\n\n\n\n\nEm (d), o 1 aparece quando a linha e a coluna são iguais. Em (e), observe a paridade de i + j.\n\n\n\n\n\n5. Tabela de áreas Escrever\nMostre uma tabela com a área de retângulos de largura 1 a 8 (linhas) e altura 1 a 8 (colunas), com cabeçalho e colunas alinhadas.\n\n\n6. Soma dos primos Escrever\nLeia 10 números inteiros positivos e mostre a soma dos que são primos. (O laço interno verifica se cada número é primo.)\n\n\n7. Hipotenusas inteiras Escrever\nLeia um inteiro positivo \\(n\\) e mostre todos os inteiros entre 1 e \\(n\\) que são o comprimento da hipotenusa de um triângulo retângulo com catetos inteiros. Teste: \\(n = 30\\) → 5, 10, 13, 15, 17, 20, 25, 26, 29.\n\n\n8. Números perfeitos Escrever\nUm número é perfeito quando é igual à soma dos seus divisores próprios (todos os divisores, exceto ele mesmo): 6 = 1 + 2 + 3. Mostre todos os números perfeitos entre 1 e 10 000.\n\n\n9. Máximo de uma expressão Escrever\nLeia dois naturais \\(m\\) e \\(n\\) e determine, entre todos os pares \\((x, y)\\) com \\(0 \\le x &lt; m\\) e \\(0 \\le y &lt; n\\), um par para o qual \\(xy - x^2 + y\\) é máximo, e o valor desse máximo."
+  },
+  {
+    "objectID": "listas/u3l4.html#desafio",
+    "href": "listas/u3l4.html#desafio",
+    "title": "Lista 4 da Unidade 3 — Laços aninhados",
+    "section": "Desafio",
+    "text": "Desafio\n\n10. Quadrado de lado n, com bordas Desafio\nLeia n e desenhe um quadrado oco de lado n, com uma diagonal. Exemplo para n = 5:\n#####\n##..#\n#.#.#\n#..##\n#####\nEscreva uma tabela de testes com n = 1, 2, 3 e 5 (desenhe à mão a saída esperada de cada um) antes de programar."
+  },
+  {
+    "objectID": "listas/u4l2.html",
+    "href": "listas/u4l2.html",
+    "title": "Lista 2 da Unidade 4 — Escopo e decomposição",
+    "section": "",
+    "text": "Como usar esta lista. Nos problemas maiores (Parte D), faça primeiro a tabela de decomposição — nome de cada função, parâmetros e o que ela retorna — e só depois programe, testando cada função separadamente antes de juntá-las.\nElementos de Python desta lista: tudo das listas anteriores, mais variáveis locais, parâmetros com valor padrão, argumentos nomeados, return a, b, desempacotamento (x, y = ...) e math.ceil."
+  },
+  {
+    "objectID": "listas/u4l2.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u4l2.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 2 da Unidade 4 — Escopo e decomposição",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Locais e globais Prever a saída\n\n\ndef dobra(n):\n    n = n * 2\n    print(\"dentro:\", n)\n\nn = 7\ndobra(n)\nprint(\"fora:\", n)\n\ntotal = 0\n\ndef soma(a, b):\n    total = a + b\n    return total\n\nr = soma(3, 4)\nprint(r, total)\n\n\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\ndentro: 14 e fora: 7 — o n da função é outra variável, local. À direita: 7 0 — o total de dentro da função é local e não altera o total global.\n\n\n\n\n\n2. Valores padrão e nomes Prever a saída\ndef saudacao(nome, saudacao=\"Olá\", pontuacao=\"!\"):\n    return f\"{saudacao}, {nome}{pontuacao}\"\n\nprint(saudacao(\"Ana\"))\nprint(saudacao(\"Ana\", \"Bom dia\"))\nprint(saudacao(\"Ana\", pontuacao=\".\"))\nprint(saudacao(pontuacao=\"?\", nome=\"Rui\"))\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nOlá, Ana! · Bom dia, Ana! · Olá, Ana. · Olá, Rui?\n\n\n\n\n\n3. Desempacotamento Prever a saída\ndef divide(a, b):\n    return a // b, a % b\n\nq, r = divide(17, 5)\nprint(q, r)\na, b = 1, 2\na, b = b, a + b\na, b = b, a + b\nprint(a, b)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n3 2 e 3 5. Na atribuição múltipla, todo o lado direito é calculado antes de qualquer variável mudar: (1, 2) → (2, 3) → (3, 5). São termos de Fibonacci!"
+  },
+  {
+    "objectID": "listas/u4l2.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u4l2.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 2 da Unidade 4 — Escopo e decomposição",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n4. Corrija Corrigir\ndef area_retangulo(base, altura):\n    area = base * altura\n    return area\n\narea_retangulo(3, 4)\nprint(\"Área:\", area)\ndef juros(capital, taxa=1, meses):\n    return capital * (1 + taxa / 100) ** meses\n\nprint(juros(1000, meses=12))\ndef extremos(a, b, c):\n    return min(a, b, c), max(a, b, c)\n\nmenor = extremos(4, 1, 8)\nprint(\"Menor:\", menor)\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nNameError: area é local. Guarde o retorno: area = area_retangulo(3, 4).\nSyntaxError: parâmetros com valor padrão devem vir depois dos sem padrão — def juros(capital, meses, taxa=1).\nMostra Menor: (1, 8): os dois valores vieram juntos. Desempacote: menor, maior = extremos(4, 1, 8)."
+  },
+  {
+    "objectID": "listas/u4l2.html#parte-c-escrever-funções",
+    "href": "listas/u4l2.html#parte-c-escrever-funções",
+    "title": "Lista 2 da Unidade 4 — Escopo e decomposição",
+    "section": "Parte C — Escrever funções",
+    "text": "Parte C — Escrever funções\n\n5. Segundos em horas, minutos e segundos Escrever\nEscreva converte_tempo(segundos), que retorna horas, minutos e segundos. Teste com h, m, s = converte_tempo(7385) → 2, 3, 5.\n\n\n6. Raízes Escrever\nEscreva raizes(a, b, c), que retorna as duas raízes reais de \\(ax^2 + bx + c = 0\\) (iguais, quando Δ = 0). Se não houver raízes reais, retorne None, None. No programa principal, trate os três casos.\n\n\n7. Média com pesos padrão Escrever\nEscreva media(n1, n2, n3, p1=1, p2=1, p3=1), que retorna a média ponderada. Teste com media(6, 7, 8) → 7.0 e media(6, 7, 8, p3=2) → 7.25.\n\n\n8. Arredondamento de preço Escrever\nEscreva arredonda_preco(valor, passo=0.05), que arredonda um preço para cima até o próximo múltiplo de passo (use math.ceil). Teste: arredonda_preco(3.42) → 3.45; arredonda_preco(3.42, 0.5) → 3.5; arredonda_preco(3.45) → 3.45.\n\n\n\n\n\n\nNotaAtenção aos floats\n\n\n\n\n\nDivisões como 0.35 / 0.05 podem dar 6.999999999999999 ou 7.000000000000001 em vez de 7, e o ceil pode subir um passo a mais! Uma saída é arredondar antes: math.ceil(round(valor / passo, 6))."
+  },
+  {
+    "objectID": "listas/u4l2.html#parte-d-decompor-e-implementar",
+    "href": "listas/u4l2.html#parte-d-decompor-e-implementar",
+    "title": "Lista 2 da Unidade 4 — Escopo e decomposição",
+    "section": "Parte D — Decompor e implementar",
+    "text": "Parte D — Decompor e implementar\n\n9. Piso novo Escrever\nUm cômodo retangular vai receber piso. O piso é vendido em caixas que cobrem 2,5 m² cada, e é preciso comprar 10% a mais por causa dos cortes. Leia a largura e o comprimento do cômodo e o preço da caixa; mostre a área, o número de caixas e o custo. Decomponha em pelo menos três funções.\nTeste: 3,0 m × 4,2 m e R$ 89,90 por caixa → 12.60 m², 6 caixas, R$ 539.40.\n\n\n10. Conta de luz Escrever\nA conta de energia é calculada assim: R$ 0,80 por kWh consumido; bandeira verde (sem acréscimo), amarela (+ R$ 0,02 por kWh) ou vermelha (+ R$ 0,06 por kWh); e uma taxa fixa de iluminação pública de R$ 15,00. Leia as leituras do medidor no mês anterior e no atual e a cor da bandeira. Decomponha (por exemplo: consumo, acrescimo_bandeira, valor_conta) e mostre o consumo e o valor da conta."
+  },
+  {
+    "objectID": "listas/u4l2.html#desafio",
+    "href": "listas/u4l2.html#desafio",
+    "title": "Lista 2 da Unidade 4 — Escopo e decomposição",
+    "section": "Desafio",
+    "text": "Desafio\n\n11. Calendário Desafio\nEscreva eh_bissexto(ano), dias_no_mes(mes, ano) e dia_do_ano(dia, mes, ano), que retorna o número do dia no ano (1 a 366). Por exemplo, dia_do_ano(1, 3, 2024) → 61. A terceira função deve usar a segunda, que usa a primeira. Teste cada uma separadamente antes de usar as três juntas."
+  },
+  {
+    "objectID": "listas/u5l1.html",
+    "href": "listas/u5l1.html",
+    "title": "Lista 1 da Unidade 5 — Strings",
+    "section": "",
+    "text": "Como usar esta lista. Sempre que possível, escreva a solução como uma função que recebe a string e retorna o resultado, com asserts — como fizemos na Unidade 4. Lembre que strings são imutáveis: para “modificar” um texto, construa um novo texto (por exemplo, começando com novo = \"\" e acrescentando caracteres com +=).\nElementos de Python desta lista: tudo das listas anteriores, mais índices, len, fatias, for sobre strings, in, e os métodos upper, lower, strip, replace, find, count, split, isdigit, isalpha, isupper, islower."
+  },
+  {
+    "objectID": "listas/u5l1.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u5l1.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 1 da Unidade 5 — Strings",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Índices e fatias Prever a saída\ns = \"Rio Grande\"\ns[4]\ns[-6:]\ns[:3].upper()\ns[1:8:2]\ns.find(\"G\")\ns.count(\"r\") + s.count(\"R\")\ns.lower().replace(\"r\", \"l\")\nlen(s.split())\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n'G' · 'Grande' · 'RIO' · 'i rn' · 4 · 2 · 'lio glande' · 2\n\n\n\n\n\n2. Percurso Rastrear\nO que este programa mostra para a entrada banana? Faça a tabela de rastreio (uma linha por volta, com c e novo).\npalavra = input(\"Palavra: \")\nnovo = \"\"\nfor c in palavra:\n    if c == \"a\":\n        novo = novo + \"*\"\n    else:\n        novo = c + novo\nprint(novo)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\nnnb***. As letras que não são a são colocadas no início de novo (invertendo a ordem); os * vão para o fim."
+  },
+  {
+    "objectID": "listas/u5l1.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u5l1.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 1 da Unidade 5 — Strings",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n3. Corrija Corrigir\nCada programa abaixo deveria fazer o que diz o comentário da primeira linha, mas não faz. Execute-o, explique o que está errado e corrija.\n# Trocar a primeira letra por maiúscula\npalavra = input(\"Palavra: \")\npalavra[0] = palavra[0].upper()\nprint(palavra)\n# Mostrar a última letra\npalavra = input(\"Palavra: \")\nprint(palavra[len(palavra)])\n# Remover os espaços das pontas\nnome = \"  Maria  \"\nnome.strip()\nprint(f\"[{nome}]\")\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nTypeError: strings são imutáveis. Use palavra = palavra[0].upper() + palavra[1:].\nIndexError: o último índice é len(palavra) - 1 (ou -1).\nstrip devolve uma nova string, que foi descartada. Use nome = nome.strip()."
+  },
+  {
+    "objectID": "listas/u5l1.html#parte-c-escrever-funções",
+    "href": "listas/u5l1.html#parte-c-escrever-funções",
+    "title": "Lista 1 da Unidade 5 — Strings",
+    "section": "Parte C — Escrever funções",
+    "text": "Parte C — Escrever funções\n\n4. Consoantes Escrever\nEscreva consoantes(texto), que retorna quantas consoantes o texto tem (letras que não são vogais; ignore acentos, espaços e dígitos). Teste: consoantes(\"Python 3\") → 5.\n\n\n5. Par reverso e palíndromo Escrever\n\npar_reverso(p1, p2): True se uma palavra é a outra de trás para a frente (\"roma\" e \"amor\").\neh_palindromo(frase): True se a frase, ignorando espaços e maiúsculas, é igual de trás para a frente (\"Ame a ema\", \"A sacada da casa\").\n\n\n\n6. Censura Escrever\nEscreva censura(frase, letra), que troca todas as ocorrências da letra (maiúscula ou minúscula) por *. Faça duas versões: uma com replace e outra percorrendo a frase com for.\n\n\n7. Letras alternadas Escrever\nEscreva alterna(palavra), que retorna a palavra com minúsculas e maiúsculas alternadas, começando por minúscula: \"Algoritmos\" → \"aLgOrItMoS\".\n\n\n\n\n\n\nDicaDica\n\n\n\n\n\nPercorra os índices com for i in range(len(palavra)) e use i % 2.\n\n\n\n\n\n8. Abreviação Escrever\nEscreva abrevia(frase), que corta as palavras com mais de 5 letras, deixando só as 5 primeiras: \"Universidade Federal do Rio Grande\" → \"Unive Feder do Rio Grand\".\n\n\n9. Sigla Escrever\nEscreva sigla(nome), que retorna as iniciais em maiúsculas, ignorando de, da, do, das e dos: \"Universidade Federal do Rio Grande\" → \"UFRG\".\n\n\n10. Senha forte Escrever\nEscreva senha_forte(senha), que retorna True se a senha tem pelo menos 8 caracteres, pelo menos uma letra minúscula, uma maiúscula e um dígito. Escreva pelo menos seis asserts, um para cada motivo de recusa.\n\n\n11. A palavra mais longa Escrever\nEscreva mais_longa(frase), que retorna a palavra mais longa da frase (em caso de empate, a primeira)."
+  },
+  {
+    "objectID": "listas/u5l1.html#desafio",
+    "href": "listas/u5l1.html#desafio",
+    "title": "Lista 1 da Unidade 5 — Strings",
+    "section": "Desafio",
+    "text": "Desafio\n\n12. Data por extenso a partir de texto Desafio\nEscreva data_extenso(data), que recebe uma data no formato \"dd/mm/aaaa\" e retorna, por exemplo, \"15 de março de 2026\". Se o texto não estiver no formato certo (tamanho, barras nas posições 2 e 5, só dígitos no resto, mês de 1 a 12), retorne \"data inválida\". Reaproveite a função nome_do_mes da Lista 1 da Unidade 4."
+  },
+  {
+    "objectID": "listas/u5l3.html",
+    "href": "listas/u5l3.html",
+    "title": "Lista 3 da Unidade 5 — Listas II",
+    "section": "",
+    "text": "Como usar esta lista. Escreva cada solução como uma função com docstring e asserts. Na docstring, deixe claro se a função altera a lista recebida ou retorna uma nova — e teste isso também (como no exemplo da mediana, em aula).\nElementos de Python desta lista: tudo das listas anteriores, mais range(len(v)), sorted, sort, reverse=True, insert, remove, pop, count, cópia com [:] e aliasing."
+  },
+  {
+    "objectID": "listas/u5l3.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u5l3.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 3 da Unidade 5 — Listas II",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. sorted, sort e métodos Prever a saída\nv = [5, 3, 8, 3]\nw = sorted(v)\nprint(v, w)\nv.sort(reverse=True)\nprint(v)\nv.remove(3)\nprint(v, v.count(3))\nx = v.pop(0)\nv.insert(1, x)\nprint(x, v)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n[5, 3, 8, 3] [3, 3, 5, 8]\n[8, 5, 3, 3]\n[8, 5, 3] 1\n8 [5, 8, 3]\n\n\n\n\n\n2. Aliasing Prever a saída\na = [1, 2, 3]\nb = a\nc = a[:]\na.append(4)\nb[0] = 0\nc[1] = 9\nprint(a)\nprint(b)\nprint(c)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\na e b são a mesma lista: [0, 2, 3, 4] nas duas. c é uma cópia feita antes do append: [1, 9, 3]."
+  },
+  {
+    "objectID": "listas/u5l3.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u5l3.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 3 da Unidade 5 — Listas II",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n3. Corrija Corrigir\n# As três maiores notas\nnotas = [6.5, 9.0, 7.5, 10.0, 5.0]\nordenadas = notas.sort(reverse=True)\nprint(ordenadas[:3])\n# Remover todas as notas zero\nnotas = [0, 7, 0, 0, 8]\nfor nota in notas:\n    if nota == 0:\n        notas.remove(nota)\nprint(notas)        # esperado: [7, 8]\n# Normalizar sem alterar a lista original\ndef normaliza(v):\n    \"\"\"Retorna v dividido pelo maior valor (não altera v).\"\"\"\n    maior = max(v)\n    for i in range(len(v)):\n        v[i] = v[i] / maior\n    return v\n\ndados = [2, 4, 8]\nprint(normaliza(dados), dados)   # esperado: [0.25, 0.5, 1.0] [2, 4, 8]\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nsort retorna None (TypeError ao fatiar). Use sorted(notas, reverse=True)[:3].\nRemover elementos enquanto se percorre a mesma lista faz o for pular posições — sobra um zero. Monte uma lista nova com os diferentes de zero (filtragem).\nA função altera a lista recebida (aliasing). Crie uma lista nova com append."
+  },
+  {
+    "objectID": "listas/u5l3.html#parte-c-escrever-funções",
+    "href": "listas/u5l3.html#parte-c-escrever-funções",
+    "title": "Lista 3 da Unidade 5 — Listas II",
+    "section": "Parte C — Escrever funções",
+    "text": "Parte C — Escrever funções\n\n4. As três maiores e a média Escrever\nEscreva tres_maiores(notas) (retorna uma nova lista com as três maiores, da maior para a menor) e use-a em um programa que lê 10 notas e mostra as três maiores e a média.\n\n\n5. Segundo maior Escrever\nEscreva segundo_maior(v), que retorna o segundo maior valor distinto da lista, sem ordenar. Teste: [4, 9, 7, 9] → 7.\n\n\n6. Posições Escrever\nEscreva posicoes(v, x), que retorna a lista de todos os índices em que x aparece em v. Teste: posicoes([3, 1, 3, 2, 3], 3) → [0, 2, 4]; posicoes([1, 2], 5) → [].\n\n\n7. Sem repetidos Escrever\nEscreva sem_repetidos(v), que retorna uma nova lista com os elementos de v na ordem da primeira ocorrência, sem repetições: [3, 1, 3, 2, 1] → [3, 1, 2].\n\n\n8. Inserir em ordem Escrever\nEscreva insere_ordenado(v, x), que altera a lista v (já em ordem crescente) inserindo x na posição correta, sem usar sort. Teste: v = [1, 4, 9], insere_ordenado(v, 5) → v fica [1, 4, 5, 9]. Não esqueça os casos-limite: inserir no início, no fim e em lista vazia.\n\n\n9. Média da vizinhança Escrever\nEscreva suaviza(v), que retorna uma nova lista em que cada elemento é substituído pela média dele com seus vizinhos (o primeiro e o último têm só um vizinho). Teste: [3, 6, 9, 6] → [4.5, 6.0, 7.0, 7.5]."
+  },
+  {
+    "objectID": "listas/u5l3.html#desafio",
+    "href": "listas/u5l3.html#desafio",
+    "title": "Lista 3 da Unidade 5 — Listas II",
+    "section": "Desafio",
+    "text": "Desafio\n\n10. Voltar e avançar Desafio\nSimule os botões voltar e avançar de um navegador com duas listas usadas como pilhas (append e pop no fim). O menu tem: (a) digitar endereço — vai para a nova página e apaga a pilha de avançar; (b) voltar; (c) avançar; (s) sair. A cada passo, mostre a página atual. O que deve acontecer ao tentar voltar quando não há páginas anteriores?"
+  },
+  {
+    "objectID": "listas/u6l1.html",
+    "href": "listas/u6l1.html",
+    "title": "Lista 1 da Unidade 6 — Dicionários I",
+    "section": "",
+    "text": "Como usar esta lista. Antes de cada exercício, pergunte: qual é a chave e qual é o valor? Essa escolha define o dicionário. Use in ou get sempre que a chave puder não existir.\nElementos de Python desta lista: tudo das listas anteriores, mais dicionários ({}), d[chave], in, get, del, pop, keys, values, items e contagem de frequências."
+  },
+  {
+    "objectID": "listas/u6l1.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u6l1.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 1 da Unidade 6 — Dicionários I",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. Operações Prever a saída\nestoque = {\"lápis\": 30, \"caneta\": 12, \"borracha\": 5}\nestoque[\"caneta\"] -= 2\nestoque[\"régua\"] = 7\nprint(estoque[\"caneta\"], len(estoque))\nprint(estoque.get(\"cola\", 0), \"lápis\" in estoque, 30 in estoque)\ndel estoque[\"borracha\"]\nfor item, qtd in estoque.items():\n    if qtd &lt; 20:\n        print(item, end=\" \")\nprint()\nprint(sorted(estoque.keys()))\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n10 4\n0 True False\ncaneta régua\n['caneta', 'lápis', 'régua']\n30 in estoque é False: o in procura entre as chaves, não entre os valores.\n\n\n\n\n\n2. Contagem Rastrear\nQual o dicionário ao final? Rastreie volta a volta.\npalavras = \"o rato roeu a roupa do rei de roma\".split()\ncont = {}\nfor p in palavras:\n    inicial = p[0]\n    cont[inicial] = cont.get(inicial, 0) + 1\nprint(cont)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n{'o': 1, 'r': 5, 'a': 1, 'd': 2} — conta as palavras por letra inicial."
+  },
+  {
+    "objectID": "listas/u6l1.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u6l1.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 1 da Unidade 6 — Dicionários I",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n3. Corrija Corrigir\n# Contar quantas vezes cada número aparece\nnumeros = [3, 1, 3, 3, 2]\ncont = {}\nfor n in numeros:\n    cont[n] += 1\nprint(cont)\n# Mostrar o preço de um item informado\nprecos = {\"pastel\": 8.5, \"suco\": 7.0}\nitem = \"Suco\"\nprint(precos[item])\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nKeyError na primeira vez que cada número aparece: use cont[n] = cont.get(n, 0) + 1.\nKeyError: \"Suco\" e \"suco\" são chaves diferentes. Padronize com item.lower() e trate itens inexistentes com in ou get."
+  },
+  {
+    "objectID": "listas/u6l1.html#parte-c-escrever-programas",
+    "href": "listas/u6l1.html#parte-c-escrever-programas",
+    "title": "Lista 1 da Unidade 6 — Dicionários I",
+    "section": "Parte C — Escrever programas",
+    "text": "Parte C — Escrever programas\n\n4. Cadastro de matrículas Escrever\nLeia matrículas (números) e nomes de alunos até ser digitada a matrícula 0, guardando-os em um dicionário (matrícula → nome). Depois, permita consultar matrículas repetidamente, mostrando o nome ou não encontrada, até ser digitado 0.\n\n\n5. Caixa da fruteira Escrever\nCrie um dicionário com os preços de algumas frutas (por kg). Leia repetidamente o nome de uma fruta e a quantidade (kg), até ser digitado fim. A cada item, mostre o subtotal; no final, mostre o total. Frutas desconhecidas devem gerar uma mensagem.\n\n\n6. Algarismos por extenso Escrever\nEscreva por_extenso(numero), que recebe um número como texto e retorna os algarismos por extenso, usando um dicionário: \"2571\" → \"dois cinco sete um\".\n\n\n7. Tradutor de numerais Escrever\nCrie um dicionário português → inglês para os numerais de um a dez. Leia uma palavra e mostre a tradução, identificando automaticamente se ela está em português ou em inglês. (Dica: para traduzir do inglês, percorra items() procurando o valor.)\n\n\n8. Temperaturas do ano Escrever\nLeia a temperatura média de cada mês e guarde-as em um dicionário (nome do mês → temperatura). Mostre a média anual e os meses com temperatura acima da média, por extenso.\n\n\n9. Palavras mais frequentes Escrever\nEscreva mais_frequente(texto), que retorna a palavra mais frequente de um texto (ignorando maiúsculas e as pontuações ., ,, ! e ?) e quantas vezes ela aparece. Teste com um parágrafo à sua escolha."
+  },
+  {
+    "objectID": "listas/u6l1.html#desafio",
+    "href": "listas/u6l1.html#desafio",
+    "title": "Lista 1 da Unidade 6 — Dicionários I",
+    "section": "Desafio",
+    "text": "Desafio\n\n10. Números por extenso de 0 a 99 Desafio\nEscreva extenso(n), que retorna o número de 0 a 99 por extenso: 32 → \"trinta e dois\", 15 → \"quinze\", 70 → \"setenta\". Use dois ou três dicionários (unidades, de 10 a 19, dezenas) em vez de dezenas de if. Depois use-o em horario_extenso(\"13:45\") → \"treze horas e quarenta e cinco minutos\"."
+  },
+  {
+    "objectID": "listas/u7l1.html",
+    "href": "listas/u7l1.html",
+    "title": "Lista 1 da Unidade 7 — Arquivos de texto: leitura",
+    "section": "",
+    "text": "Como usar esta lista. Os blocos com o nome de um arquivo (como numeros.txt) são arquivos na mesma pasta dos programas desta página: podem ser lidos pelos seus programas e editados à vontade (o botão ↺ restaura o original). No Thonny, crie esses arquivos com o mesmo conteúdo, na pasta onde salvar os programas.\nElementos de Python desta lista: tudo das listas anteriores, mais with open(..., encoding=\"utf-8\"), for linha in arq, read, readlines, strip, split e conversão de campos."
+  },
+  {
+    "objectID": "listas/u7l1.html#arquivos-desta-lista",
+    "href": "listas/u7l1.html#arquivos-desta-lista",
+    "title": "Lista 1 da Unidade 7 — Arquivos de texto: leitura",
+    "section": "Arquivos desta lista",
+    "text": "Arquivos desta lista\n\n\n\n12\n7\n30\n15\n8\n21\n4\n\n\n\njaneiro;112,4\nfevereiro;98,0\nmarço;105,7\nabril;87,2\nmaio;94,6\njunho;130,1\n\n\n\n1 0 4 -3\n2 5 -2 1\n0 3 1 6\n2 -2 0 1\n\n\n\n\nalgoritmo\nprograma\nvariável\nfunção\nlaço\nlista\ndicionário\narquivo"
+  },
+  {
+    "objectID": "listas/u7l1.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u7l1.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 1 da Unidade 7 — Arquivos de texto: leitura",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. O que tem em cada linha? Prever a saída\nwith open(\"numeros.txt\", encoding=\"utf-8\") as arq:\n    linhas = arq.readlines()\nprint(len(linhas))\nprint(repr(linhas[0]))\nprint(linhas[0] + linhas[1])\nprint(int(linhas[0]) + int(linhas[1]))\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n7 · '12\\n' · 12 e 7 em linhas separadas (as strings, com seus \\n, foram juntadas) · 19.\n\n\n\n\n\n2. Rastreio com arquivo Rastrear\nmaior = None\nwith open(\"chuvas.txt\", encoding=\"utf-8\") as arq:\n    for linha in arq:\n        mes, mm = linha.strip().split(\";\")\n        mm = float(mm.replace(\",\", \".\"))\n        if maior is None or mm &gt; maior[1]:\n            maior = (mes, mm)\nprint(maior)\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\n('junho', 130.1). Começar com None é outra forma de inicializar o máximo “com a primeira leitura”."
+  },
+  {
+    "objectID": "listas/u7l1.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u7l1.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 1 da Unidade 7 — Arquivos de texto: leitura",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n3. Corrija Corrigir\n# Soma dos números de numeros.txt (esperado: 97)\nsoma = 0\nwith open(\"numero.txt\", encoding=\"utf-8\") as arq:\n    for linha in arq:\n        soma += int(linha)\nprint(soma)\n# Mostrar as palavras com mais de 6 letras\nwith open(\"palavras.txt\", encoding=\"utf-8\") as arq:\n    for linha in arq:\n        if len(linha) &gt; 6:\n            print(linha)\n# Total de chuva\ntotal = 0\nwith open(\"chuvas.txt\", encoding=\"utf-8\") as arq:\n    for linha in arq:\n        mes, mm = linha.split(\";\")\n        total += float(mm)\nprint(total)\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nFileNotFoundError: o nome do arquivo está errado.\nlen(linha) conta o \\n: palavras de 6 letras entram por engano (e o print mostra linhas em branco a mais). Use linha.strip().\nValueError: vírgula decimal. Use float(mm.strip().replace(\",\", \".\"))."
+  },
+  {
+    "objectID": "listas/u7l1.html#parte-c-escrever-programas",
+    "href": "listas/u7l1.html#parte-c-escrever-programas",
+    "title": "Lista 1 da Unidade 7 — Arquivos de texto: leitura",
+    "section": "Parte C — Escrever programas",
+    "text": "Parte C — Escrever programas\n\n4. Estatísticas Escrever\nLeia numeros.txt e mostre a quantidade de números, a soma, a média, o maior, o menor e quantos são pares.\n\n\n5. Palavras com uma letra Escrever\nLeia uma letra do usuário e mostre todas as palavras de palavras.txt que contêm essa letra, e quantas são.\n\n\n6. Somas de linhas e colunas Escrever\nLeia matriz.txt (números separados por espaços), guarde-o como lista de listas de inteiros e mostre:\nSomas das linhas: 2, 6, 10, 1\nSomas das colunas: 5, 6, 3, 5\n(Reaproveite as funções da Lista 4 da Unidade 5.)\n\n\n7. Relatório de chuvas Escrever\nA partir de chuvas.txt, mostre uma tabela alinhada com cada mês e a chuva (com vírgula decimal), o total do semestre, a média mensal e os meses acima da média.\n\n\n8. Função de leitura Escrever\nEscreva ler_valores(nome_arquivo), que retorna a lista de números (float) de um arquivo com um número por linha, ignorando linhas vazias e aceitando vírgula decimal. Teste: sum(ler_valores(\"numeros.txt\")) == 97."
+  },
+  {
+    "objectID": "listas/u7l1.html#desafio",
+    "href": "listas/u7l1.html#desafio",
+    "title": "Lista 1 da Unidade 7 — Arquivos de texto: leitura",
+    "section": "Desafio",
+    "text": "Desafio\n\n9. Quebra de linhas Desafio\nEscreva um programa que leia um arquivo de texto (crie um com um parágrafo qualquer) e o mostre na tela com, no máximo, 30 caracteres por linha, sem cortar nenhuma palavra ao meio. (No próximo encontro, você poderá gravar o resultado em outro arquivo.)\n\nUm algoritmo é uma sequência finita de passos precisos que resolve um problema. Um programa é um algoritmo escrito em uma linguagem que o computador consegue executar."
+  },
+  {
+    "objectID": "listas/u7l3.html",
+    "href": "listas/u7l3.html",
+    "title": "Lista 3 da Unidade 7 — Arquivos CSV: leitura",
+    "section": "",
+    "text": "Como usar esta lista. Os arquivos CSV abaixo seguem o padrão das planilhas em português: ponto e vírgula como delimitador e vírgula decimal. Escreva uma função para_float(texto) e reaproveite-a em todos os exercícios. Organize cada programa em funções (por exemplo, ler_registros, funções de cálculo e main).\nElementos de Python desta lista: tudo das listas anteriores, mais import csv, open(..., newline=\"\", encoding=\"utf-8\"), csv.reader, csv.DictReader, delimiter e next."
+  },
+  {
+    "objectID": "listas/u7l3.html#arquivos-desta-lista",
+    "href": "listas/u7l3.html#arquivos-desta-lista",
+    "title": "Lista 3 da Unidade 7 — Arquivos CSV: leitura",
+    "section": "Arquivos desta lista",
+    "text": "Arquivos desta lista\n\ncidade;data;temp_min;temp_max;chuva_mm\nRio Grande;01/06/2026;8,4;15,2;0,0\nRio Grande;02/06/2026;9,1;16,8;12,4\nRio Grande;03/06/2026;6,7;13,9;3,1\nPelotas;01/06/2026;7,9;16,0;0,0\nPelotas;02/06/2026;8,8;17,4;10,2\nPelotas;03/06/2026;5,9;14,1;0,0\nPorto Alegre;01/06/2026;9,5;18,3;0,0\nPorto Alegre;02/06/2026;10,2;19,6;22,8\nPorto Alegre;03/06/2026;8,1;17,0;5,5\n\n\ningrediente;quantidade_g;proteina_100g;gordura_100g;carboidrato_100g\nfarinha de trigo;500;9,8;1,4;75,1\novo;150;13,0;8,9;1,6\nleite;240;3,2;3,3;4,8\naçúcar;200;0,0;0,0;99,5\nmanteiga;100;0,4;82,4;0,1"
+  },
+  {
+    "objectID": "listas/u7l3.html#parte-a-ler-antes-de-escrever",
+    "href": "listas/u7l3.html#parte-a-ler-antes-de-escrever",
+    "title": "Lista 3 da Unidade 7 — Arquivos CSV: leitura",
+    "section": "Parte A — Ler antes de escrever",
+    "text": "Parte A — Ler antes de escrever\n\n1. reader e DictReader Prever a saída\nimport csv\nwith open(\"clima.csv\", newline=\"\", encoding=\"utf-8\") as arq:\n    leitor = csv.reader(arq, delimiter=\";\")\n    cab = next(leitor)\n    primeira = next(leitor)\nprint(cab[2], primeira[0], primeira[2])\nprint(type(primeira[2]))\n\nwith open(\"clima.csv\", newline=\"\", encoding=\"utf-8\") as arq:\n    linhas = list(csv.DictReader(arq, delimiter=\";\"))\nprint(len(linhas), linhas[-1][\"cidade\"], linhas[-1][\"chuva_mm\"])\n\n\n\n\n\n\nDicaResposta\n\n\n\n\n\ntemp_min Rio Grande 8,4 · &lt;class 'str'&gt; · 9 Porto Alegre 5,5. Note que o DictReader não conta o cabeçalho entre os registros."
+  },
+  {
+    "objectID": "listas/u7l3.html#parte-b-erros-como-conteúdo",
+    "href": "listas/u7l3.html#parte-b-erros-como-conteúdo",
+    "title": "Lista 3 da Unidade 7 — Arquivos CSV: leitura",
+    "section": "Parte B — Erros como conteúdo",
+    "text": "Parte B — Erros como conteúdo\n\n2. Corrija Corrigir\nimport csv\n# Total de chuva (esperado: 54.0)\ntotal = 0\nwith open(\"clima.csv\", newline=\"\", encoding=\"utf-8\") as arq:\n    for reg in csv.DictReader(arq):\n        total += float(reg[\"chuva_mm\"])\nprint(total)\nimport csv\n# Maior temperatura máxima\nmaior = 0\nwith open(\"clima.csv\", newline=\"\", encoding=\"utf-8\") as arq:\n    leitor = csv.reader(arq, delimiter=\";\")\n    for campos in leitor:\n        t = float(campos[3].replace(\",\", \".\"))\n        if t &gt; maior:\n            maior = t\nprint(maior)\n\n\n\n\n\n\nDicaRespostas\n\n\n\n\n\n\nFalta delimiter=\";\" (o padrão é a vírgula, e a linha inteira vira um único campo — KeyError) e falta tratar a vírgula decimal.\nO cabeçalho não foi pulado: float(\"temp_max\") → ValueError. Use next(leitor) antes do laço."
+  },
+  {
+    "objectID": "listas/u7l3.html#parte-c-escrever-programas",
+    "href": "listas/u7l3.html#parte-c-escrever-programas",
+    "title": "Lista 3 da Unidade 7 — Arquivos CSV: leitura",
+    "section": "Parte C — Escrever programas",
+    "text": "Parte C — Escrever programas\n\n3. Clima por cidade Escrever\nA partir de clima.csv, mostre para cada cidade: a menor mínima, a maior máxima, a média das máximas e o total de chuva. Use um dicionário cidade → lista de registros (aula 2 da Unidade 6).\n\n\n4. Dias de chuva Escrever\nMostre as datas e cidades em que choveu mais de 5 mm, em ordem decrescente de chuva.\n\n\n5. Amplitude térmica Escrever\nPara cada linha de clima.csv, calcule a amplitude (máxima − mínima). Mostre o dia e a cidade de maior amplitude.\n\n\n6. Composição de uma receita Escrever\nA partir de receita.csv, calcule o total de proteína, gordura e carboidrato da receita (lembre: os valores estão por 100 g de ingrediente) e mostre uma tabela com a contribuição de cada ingrediente e os totais.\n\n\n\n\n\n\nDicaConferência\n\n\n\n\n\nFarinha: 500 g × 9,8 g/100 g = 49,0 g de proteína. Total de proteína da receita ≈ 76,6 g.\n\n\n\n\n\n7. Linhas defeituosas Escrever\nEdite o bloco de clima.csv acima e “estrague” duas linhas (um campo numérico com texto e uma linha com campos faltando). Modifique o programa do exercício 3 para ignorar as linhas inválidas com try–except, informando o número de cada linha descartada. Depois, use o botão ↺ para restaurar o arquivo."
+  },
+  {
+    "objectID": "listas/u7l3.html#desafio",
+    "href": "listas/u7l3.html#desafio",
+    "title": "Lista 3 da Unidade 7 — Arquivos CSV: leitura",
+    "section": "Desafio",
+    "text": "Desafio\n\n8. Uma função genérica Desafio\nEscreva ler_csv(nome, numericos), que lê um CSV no padrão brasileiro e retorna uma lista de dicionários em que os campos listados em numericos já foram convertidos para float. Por exemplo, ler_csv(\"receita.csv\", [\"quantidade_g\", \"proteina_100g\"]). Use-a para refazer os exercícios 3 e 6 com menos código."
+  }
+]

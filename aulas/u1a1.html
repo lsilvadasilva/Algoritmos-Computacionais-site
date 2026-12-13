@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <title>Algoritmos Computacionais – O que é programar</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #24292e;  }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #24292e; } /* Normal */
+    code span.al { color: #ff5555; font-weight: bold; } /* Alert */
+    code span.an { color: #6a737d; } /* Annotation */
+    code span.at { color: #d73a49; } /* Attribute */
+    code span.bn { color: #005cc5; } /* BaseN */
+    code span.bu { color: #d73a49; } /* BuiltIn */
+    code span.cf { color: #d73a49; } /* ControlFlow */
+    code span.ch { color: #032f62; } /* Char */
+    code span.cn { color: #005cc5; } /* Constant */
+    code span.co { color: #6a737d; } /* Comment */
+    code span.cv { color: #6a737d; } /* CommentVar */
+    code span.do { color: #6a737d; } /* Documentation */
+    code span.dt { color: #d73a49; } /* DataType */
+    code span.dv { color: #005cc5; } /* DecVal */
+    code span.er { color: #ff5555; text-decoration: underline; } /* Error */
+    code span.ex { color: #d73a49; font-weight: bold; } /* Extension */
+    code span.fl { color: #005cc5; } /* Float */
+    code span.fu { color: #6f42c1; } /* Function */
+    code span.im { color: #032f62; } /* Import */
+    code span.in { color: #6a737d; } /* Information */
+    code span.kw { color: #d73a49; } /* Keyword */
+    code span.op { color: #24292e; } /* Operator */
+    code span.ot { color: #6f42c1; } /* Other */
+    code span.pp { color: #d73a49; } /* Preprocessor */
+    code span.re { color: #6a737d; } /* RegionMarker */
+    code span.sc { color: #005cc5; } /* SpecialChar */
+    code span.ss { color: #032f62; } /* SpecialString */
+    code span.st { color: #032f62; } /* String */
+    code span.va { color: #e36209; } /* Variable */
+    code span.vs { color: #032f62; } /* VerbatimString */
+    code span.wa { color: #ff5555; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-4f8167bd8edd63864e285cadb133e994.css">
+  <link rel="stylesheet" href="../recursos/pyrunner.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section class="capa quarto-title-block center" data-background-color="#ffffff">
+  <div class="capa-grade">
+    <div class="capa-esq">
+      <div class="marca-furg">
+        <img src="../recursos/furg-simbolo.svg" alt="Símbolo da FURG">
+        <div class="marca-furg-texto"><b>FURG</b><span>UNIVERSIDADE FEDERAL<br>DO RIO GRANDE</span></div>
+      </div>
+      <div class="capa-disciplina">Algoritmos Computacionais</div>
+      <div class="capa-selos">
+        <span class="selo selo-unidade">Unidade 1 — Fundamentos</span>
+        <span class="selo selo-encontro">Aula 1</span>
+      </div>
+      <h1 class="title">O que é programar</h1>
+      <p class="subtitle">Algoritmos, programas e os primeiros comandos em Python</p>
+      <div class="capa-prof">Prof. Luciano Silva</div>
+    </div>
+    <div class="capa-dir">
+      <h2>Objetivos</h2>
+      <ul>
+        <li>distinguir <strong>algoritmo</strong> de <strong>programa</strong>;</li>
+        <li>perceber que um algoritmo precisa ser compreendido, sem ambiguidade, por <strong>quem o executa</strong>;</li>
+        <li>usar o <strong>shell</strong> do Thonny como calculadora;</li>
+        <li>compreender o que é uma <strong>função</strong> e usar a função <code>print()</code>;</li>
+        <li>escrever, salvar e executar um primeiro <strong>programa</strong>.</li>
+        
+      </ul>
+      <img class="capa-marca-dagua" src="../recursos/furg-simbolo.svg" alt="">
+    </div>
+  </div>
+</section>
+<section>
+<section class="title-slide slide level1 momento m-abertura center">
+<h1>Abertura</h1>
+<p>Apresentação da disciplina e dois desafios</p>
+<p><span class="momento-tempo">10 min</span></p>
+</section>
+<section class="slide level2">
+<h2>Objetivos da disciplina</h2>
+<div class="destaque pequeno">
+<p><strong>Objetivo geral:</strong> desenvolver a capacidade de analisar um problema, propor uma solução algorítmica e implementá-la de forma correta, legível e testada.</p>
+</div>
+<p>Ao final da disciplina, você deverá ser capaz de:</p>
+<div class="pequeno objetivos-disciplina">
+<ol type="1">
+<li>Descrever um problema em termos de entradas, processamento e saídas, e expressar sua solução como algoritmo.</li>
+<li>Usar variáveis, tipos básicos e expressões para modelar grandezas e cálculos.</li>
+<li>Escolher e combinar estruturas de decisão e repetição adequadas a cada problema.</li>
+<li>Decompor um programa em funções com responsabilidades claras, parâmetros e valores de retorno.</li>
+<li>Representar as informações relevantes de um problema utilizando estruturas de dados adequadas.</li>
+<li>Ler, processar e gravar dados de/em arquivos.</li>
+<li>Interpretar mensagens de erro e depurar código.</li>
+<li>Ler e explicar código escrito por outra pessoa, e escrever código que outra pessoa consiga ler.</li>
+</ol>
+</div>
+</section>
+<section class="slide level2">
+<h2>As unidades da disciplina</h2>
+<div class="unidades-lista">
+<p><span class="un un-b1"><strong>Unidade 1</strong> Fundamentos: algoritmos, dados e expressões</span> <span class="un un-b1"><strong>Unidade 2</strong> Estruturas de decisão</span> <span class="un un-b2"><strong>Unidade 3</strong> Estruturas de repetição</span> <span class="un un-b2"><strong>Unidade 4</strong> Funções e modularização</span> <span class="un un-b3"><strong>Unidade 5</strong> Strings, listas e tuplas</span> <span class="un un-b3"><strong>Unidade 6</strong> Dicionários</span> <span class="un un-b3"><strong>Unidade 7</strong> Arquivos de texto e CSV</span></p>
+</div>
+</section>
+<section class="slide level2">
+<h2>A disciplina em números</h2>
+<div class="cartoes">
+<div class="cartao destaque-amarelo">
+<p><span class="numero-grande">30</span> encontros de 1h40</p>
+</div>
+<div class="cartao destaque-laranja">
+<p><span class="numero-grande">24</span> aulas de conteúdo, em 7 unidades</p>
+</div>
+<div class="cartao destaque-azul">
+<p><span class="numero-grande">3</span> aulas de dúvidas e resolução de problemas</p>
+</div>
+<div class="cartao destaque-vermelho">
+<p><span class="numero-grande">3</span> avaliações práticas (30% · 30% · 40%)</p>
+</div>
+</div>
+<div class="fragment">
+<div class="info-vertical">
+<div class="info-linha">
+<p><span class="info-rotulo">Linguagem</span> <span class="info-valor">Python 3</span></p>
+</div>
+<div class="info-linha">
+<p><span class="info-rotulo">Ambiente</span> <span class="info-valor">Thonny (<a href="https://thonny.org">thonny.org</a>)</span></p>
+</div>
+<div class="info-linha">
+<p><span class="info-rotulo">Listas de exercícios</span> <span class="info-valor">uma por aula, para praticar (sem nota), com blocos de código que rodam no navegador</span></p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+<h2>Como serão as nossas aulas</h2>
+<p>Toda aula de conteúdo tem <strong>quatro momentos</strong>, sempre com as mesmas cores:</p>
+<div class="legenda-momentos">
+<p><span class="lm lm-abertura"><strong>Abertura</strong> 10 min · um problema que pede o conceito novo</span> <span class="lm lm-demonstrativa"><strong>Programação demonstrativa</strong> 25 min · o professor programa, erra e corrige em voz alta</span> <span class="lm lm-pratica"><strong>Prática em duplas</strong> 50 min · exercícios em dificuldade crescente</span> <span class="lm lm-fechamento"><strong>Fechamento</strong> 15 min · discussão de soluções e lista de exercícios</span></p>
+</div>
+<div class="fragment">
+<div class="pequeno">
+<p>Na prática em duplas, <strong>uma pessoa digita e a outra revisa</strong> — e os papéis se alternam.</p>
+</div>
+</div>
+</section>
+<section class="slide level2">
+<h2>Três blocos, três avaliações</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Bloco</th>
+<th style="text-align: left;">Conteúdo</th>
+<th style="text-align: left;">Avaliação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Fundamentos (U1) e estruturas de decisão (U2)</td>
+<td style="text-align: left;">Avaliação 1 · 30%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Estruturas de repetição (U3) e funções (U4)</td>
+<td style="text-align: left;">Avaliação 2 · 30%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Strings, listas, tuplas (U5), dicionários (U6), arquivos (U7)</td>
+<td style="text-align: left;">Avaliação 3 · 40%</td>
+</tr>
+</tbody>
+</table>
+<p>As provas são <strong>práticas e individuais</strong>, feitas no Thonny, com três tipos de questão:</p>
+<div class="cartoes">
+<div class="cartao destaque-amarelo">
+<p><strong>Completar</strong> um programa incompleto</p>
+</div>
+<div class="cartao destaque-vermelho">
+<p><strong>Corrigir</strong> um programa com erros</p>
+</div>
+<div class="cartao destaque-azul">
+<p><strong>Escrever</strong> um programa a partir de um enunciado</p>
+</div>
+</div>
+</section>
+<section class="slide level2">
+<h2>Desafio 1: desenhe o que eu não vejo</h2>
+<div class="problema">
+<p>Pensem em uma <strong>figura geométrica</strong> (ou em uma composição de figuras simples). <strong>Sem dizer qual é a figura</strong>, deem ao professor as instruções para desenhá-la no quadro. O professor vai executar <strong>exatamente</strong> o que for dito — nem mais, nem menos.</p>
+</div>
+<aside class="notes">
+<p>Escolha um estudante para pensar na figura (ou mostre a figura só para uma parte da turma). Execute as instruções ao pé da letra: “faça um quadrado” não vale (nomeia a figura); “trace uma linha” sem dizer o tamanho ou a direção gera um traço qualquer. No fim, compare o desenho com a figura pensada.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Desafio 1: o desenho</h2>
+<div class="quadro-desenho" data-altura="520">
+
+</div>
+</section>
+<section class="slide level2">
+<h2>Desafio 2: saindo do labirinto</h2>
+<div class="problema">
+<p>Escrevam instruções para levar alguém da <strong>entrada</strong> até a <strong>saída</strong> de um labirinto. O professor vai traçar o caminho seguindo <strong>apenas</strong> as instruções da turma.</p>
+</div>
+<div class="destaque">
+<p><strong>Atenção:</strong> as instruções devem servir para <strong>qualquer</strong> labirinto, e não apenas para um labirinto específico.</p>
+</div>
+</section>
+<section class="slide level2">
+<h2>Desafio 2: labirinto 1</h2>
+<div class="quadro-desenho" data-fundo="../recursos/labirinto-1.svg" data-altura="540">
+
+</div>
+<aside class="notes">
+<p>Use a caneta para traçar o caminho executando as instruções literalmente. Instruções como “vá em frente até a parede” ou “vire à direita” precisam de um referencial: direita de quem? Até qual parede?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Desafio 2: labirinto 2</h2>
+<div class="quadro-desenho" data-fundo="../recursos/labirinto-2.svg" data-altura="540">
+
+</div>
+<aside class="notes">
+<p>Deixe a turma chegar a uma regra geral, por exemplo “mantenha a mão direita sempre encostada na parede”. Isso antecipa a ideia de um algoritmo que resolve uma classe de problemas, e não um caso particular.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>O que os desafios mostram</h2>
+<ul>
+<li class="fragment">As instruções que parecem <strong>claras para quem as escreve</strong> nem sempre são suficientes para <strong>quem as executa</strong>.</li>
+<li class="fragment">Um <strong>algoritmo</strong> precisa ser compreendido, sem ambiguidade, por <strong>quem vai executá-lo</strong> — e não apenas por quem o escreve.</li>
+<li class="fragment">Para descrever uma solução com precisão, o programador precisa ter <strong>muita clareza</strong> de como o problema é resolvido.</li>
+</ul>
+<div class="fragment">
+<div class="destaque">
+<p><strong>Programar</strong> é <strong>ensinar</strong> alguém — no nosso caso, um computador, que executa tudo ao pé da letra — a resolver um problema, de forma <strong>muito precisa</strong>.</p>
+</div>
+</div>
+</section></section>
+<section>
+<section class="title-slide slide level1 momento m-demonstrativa center">
+<h1>Programação demonstrativa</h1>
+<p>Algoritmos, o Thonny e o primeiro programa</p>
+<p><span class="momento-tempo">25 min</span></p>
+</section>
+<section class="slide level2">
+<h2>Algoritmo × programa</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3>Algoritmo</h3>
+<p>Sequência <strong>finita</strong> e <strong>precisa</strong> de passos que resolve um problema.</p>
+<div class="pequeno">
+<p>Pode ser escrito em português, em um desenho, em uma receita…</p>
+</div>
+</div><div class="column" style="width:50%;">
+<h3>Programa</h3>
+<p>Um algoritmo escrito em uma <strong>linguagem de programação</strong>, que o computador consegue executar.</p>
+<div class="pequeno">
+<p>Nesta disciplina: <strong>Python 3</strong>.</p>
+</div>
+</div></div>
+<div class="fragment">
+<div class="eps">
+<div class="eps-caixa">
+<p><strong>Entrada</strong> os dados que o algoritmo recebe</p>
+</div>
+<p><span class="eps-seta">→</span></p>
+<div class="eps-caixa proc">
+<p><strong>Processamento</strong> os passos que transformam os dados</p>
+</div>
+<p><span class="eps-seta">→</span></p>
+<div class="eps-caixa said">
+<p><strong>Saída</strong> o resultado mostrado ou guardado</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+<h2>O ambiente Thonny</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li><strong>Editor</strong> (parte de cima): onde escrevemos o programa e salvamos em um arquivo <code>.py</code>.</li>
+<li><strong>Shell</strong> (parte de baixo): executa um comando por vez e mostra o resultado na hora. O sinal <code>&gt;&gt;&gt;</code> indica que ele espera um comando.</li>
+<li><strong>F5</strong> executa o programa do editor.</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div class="destaque pequeno">
+<p><strong>Instalação em casa:</strong> <a href="https://thonny.org">thonny.org</a> — o instalador já traz o Python.</p>
+<p>Nestes slides e nas listas, os blocos com o botão <strong>▶ Executar</strong> rodam Python no próprio navegador.</p>
+</div>
+</div></div>
+</section>
+<section class="slide level2 scrollable">
+<h2>O shell como calculadora</h2>
+<p>No <strong>shell</strong>, o Python avalia cada expressão assim que teclamos <strong>Enter</strong> e mostra o resultado. Tecle <strong>Enter</strong> para executar cada comando:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python shell number-lines"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="dv">478</span> <span class="op">+</span> <span class="dv">356</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="dv">1000</span> <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb1-4"><a aria-label="4"></a><span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> <span class="dv">4</span></span>
+<span id="cb1-5"><a aria-label="5"></a>(<span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span>) <span class="op">*</span> <span class="dv">4</span></span></code></pre></div>
+<div class="fragment">
+<div class="pergunta">
+<p>Por que <code>2 + 3 * 4</code> e <code>(2 + 3) * 4</code> dão resultados diferentes?</p>
+</div>
+<aside class="notes">
+<p>Tecle Enter (com o slide em foco) para o shell “digitar” e executar cada comando. Também é possível clicar no shell e digitar outras expressões. Deixe a turma responder à pergunta: a multiplicação é feita antes da soma, como na matemática; os parênteses mudam a ordem. A precedência completa será vista na aula 2 da Unidade 1.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+</section>
+<section class="slide level2">
+<h2><code>print()</code> é uma função</h2>
+<p>Uma <strong>função</strong> é um comando pronto, com um <strong>nome</strong>, que realiza uma tarefa. Para usá-la, escrevemos o nome seguido de <strong>parênteses</strong> com os valores de que ela precisa — os <strong>argumentos</strong>.</p>
+<div class="sintaxe">
+<p><span class="sx-nome"><strong>print</strong><small>nome da<br>função</small></span> <span class="sx-par"><strong>(</strong><small>abre</small></span> <span class="sx-arg"><strong>"2 + 3 ="</strong><small>1º<br>argumento</small></span> <span class="sx-sep"><strong>,</strong><small>separador</small></span> <span class="sx-arg"><strong>2 + 3</strong><small>2º<br>argumento</small></span> <span class="sx-par"><strong>)</strong><small>fecha</small></span></p>
+</div>
+<div class="pequeno">
+<ul>
+<li class="fragment">A função <code>print</code> <strong>mostra na tela</strong> os valores dos seus argumentos.</li>
+<li class="fragment">O nome deve ser escrito <strong>exatamente</strong> assim: <code>print</code>, em minúsculas.</li>
+<li class="fragment">Os <strong>parênteses</strong> são obrigatórios — mesmo quando não há argumentos: <code>print()</code>.</li>
+<li class="fragment">Vários argumentos são separados por <strong>vírgulas</strong>; textos ficam entre <strong>aspas</strong>.</li>
+</ul>
+</div>
+</section>
+<section class="slide level2 scrollable">
+<h2><code>print()</code> com um argumento</h2>
+<div class="enquete">
+<p>O que aparece na tela com <code>print("2 + 3")</code>?</p>
+<ul>
+<li><span class="correta"><code>2 + 3</code></span></li>
+<li><code>5</code></li>
+<li>uma mensagem de erro</li>
+</ul>
+</div>
+<div class="fragment">
+<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python shell number-lines"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="bu">print</span>(<span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a><span class="bu">print</span>(<span class="st">"Olá, turma!"</span>)</span>
+<span id="cb2-3"><a aria-label="3"></a><span class="bu">print</span>(<span class="st">"2 + 3"</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a><span class="co">"Olá, turma!"</span></span></code></pre></div>
+<div class="pequeno">
+<p>Sem aspas, <code>2 + 3</code> é uma <strong>expressão</strong>: o Python calcula o valor e o <code>print</code> mostra o resultado. Entre aspas, é um <strong>texto</strong> (<em>string</em>) e aparece exatamente como foi escrito. No shell, um texto digitado sozinho aparece <strong>com aspas</strong> (é o valor); o <code>print</code> mostra só o conteúdo.</p>
+</div>
+</div>
+</section>
+<section class="slide level2 scrollable">
+<h2><code>print()</code> com dois argumentos</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python shell number-lines"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="bu">print</span>(<span class="dv">10</span>, <span class="dv">20</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a><span class="bu">print</span>(<span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span>, <span class="dv">4</span> <span class="op">*</span> <span class="dv">5</span>)</span>
+<span id="cb3-3"><a aria-label="3"></a><span class="bu">print</span>(<span class="st">"2 + 3 ="</span>, <span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span>)</span></code></pre></div>
+<div class="fragment">
+<div class="pequeno">
+<ul>
+<li class="fragment">Dois <strong>números</strong>: o <code>print</code> mostra os dois, separados por <strong>um espaço</strong>.</li>
+<li class="fragment">Duas <strong>expressões</strong>: cada uma é calculada <strong>antes</strong> de ser mostrada.</li>
+<li class="fragment">Um <strong>texto</strong> e uma <strong>expressão</strong>: o jeito mais comum de mostrar um resultado com uma explicação.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="slide level2 scrollable">
+<h2><code>print()</code> em um programa</h2>
+<p>No <strong>editor</strong> do Thonny, escrevemos vários comandos, salvamos em um arquivo <code>.py</code> e executamos todos de uma vez (<strong>F5</strong>):</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="co"># Meu primeiro programa em Python</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="co"># Tudo o que vem depois de # é um comentário: o Python ignora.</span></span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a><span class="bu">print</span>(<span class="st">"Contas do dia"</span>)</span>
+<span id="cb4-5"><a aria-label="5"></a><span class="bu">print</span>()                          <span class="co"># sem argumentos: linha em branco</span></span>
+<span id="cb4-6"><a aria-label="6"></a><span class="bu">print</span>(<span class="st">"478 + 356 ="</span>, <span class="dv">478</span> <span class="op">+</span> <span class="dv">356</span>)</span>
+<span id="cb4-7"><a aria-label="7"></a><span class="bu">print</span>(<span class="st">"1000 - 1 ="</span>, <span class="dv">1000</span> <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb4-8"><a aria-label="8"></a><span class="bu">print</span>()</span>
+<span id="cb4-9"><a aria-label="9"></a><span class="bu">print</span>(<span class="st">"Fim"</span>)</span></code></pre></div>
+<div class="pequeno">
+<ul>
+<li class="fragment">No Thonny: escreva no <strong>editor</strong>, salve como <code>primeiro_programa.py</code> (<strong>Ctrl+S</strong>) e execute (<strong>F5</strong>).</li>
+<li class="fragment">Os comandos são executados <strong>em sequência</strong>, de cima para baixo.</li>
+<li class="fragment">No programa, <strong>só aparece o que for mostrado com <code>print</code></strong> — diferente do shell, que mostra o valor de cada expressão.</li>
+<li class="fragment"><strong>Comentários</strong> explicam o código para quem lê — inclusive você, daqui a um mês.</li>
+</ul>
+</div>
+</section>
+<section class="slide level2 scrollable">
+<h2>Errando de propósito (1): <code>NameError</code></h2>
+<div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a>prnt(<span class="st">"Olá, turma!"</span>)</span></code></pre></div>
+<div class="fragment">
+<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource erro-msg number-lines"><code class="sourceCode"><span id="cb6-1"><a aria-label="1"></a>Traceback (most recent call last):</span>
+<span id="cb6-2"><a aria-label="2"></a>  File "primeiro_programa.py", line 1, in &lt;module&gt;</span>
+<span id="cb6-3"><a aria-label="3"></a>    prnt("Olá, turma!")</span>
+<span id="cb6-4"><a aria-label="4"></a>NameError: name 'prnt' is not defined</span></code></pre></div>
+<div class="pequeno">
+<ul>
+<li class="fragment"><strong>Onde?</strong> arquivo e <strong>linha 1</strong>.</li>
+<li class="fragment"><strong>Que tipo de erro?</strong> <code>NameError</code>: um nome que o Python <strong>não conhece</strong>.</li>
+<li class="fragment"><strong>Qual nome?</strong> <code>prnt</code> — faltou o <strong>i</strong> de <code>print</code>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="slide level2 scrollable">
+<h2>Errando de propósito (2): <code>SyntaxError</code></h2>
+<p>Tente executar cada trecho e leia a mensagem antes de corrigir:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="bu">print</span>(<span class="st">"Olá, turma!)</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="bu">print</span>(<span class="st">"Olá, turma!"</span></span></code></pre></div>
+<div class="fragment">
+<div class="destaque pequeno">
+<p><strong><code>SyntaxError</code></strong> = o Python nem começou a executar: a escrita está <strong>errada</strong> (aspas ou parênteses sem fechar). A mensagem aponta a linha onde ele <strong>percebeu</strong> o problema.</p>
+</div>
+<aside class="notes">
+<p>Leitura em voz alta da mensagem, sempre na mesma ordem: onde (arquivo e linha), que tipo de erro, qual o detalhe. Este roteiro será usado durante todo o semestre (“erros como conteúdo”).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+</section></section>
+<section>
+<section class="title-slide slide level1 momento m-pratica center">
+<h1>Prática em duplas</h1>
+<p>Escrever, executar e testar algoritmos</p>
+<p><span class="momento-tempo">50 min</span></p>
+</section>
+<section class="slide level2">
+<h2>Roteiro da prática</h2>
+<div class="cronometro" data-minutos="50" data-troca="15">
+<p>Troca de papéis a cada 15 min</p>
+</div>
+<div class="exercicios">
+<ol type="1">
+<li><strong>Algoritmo da soma</strong> (20 min): em português, passo a passo, como somar dois inteiros positivos “armando a conta”.</li>
+<li><strong>Execução por outra dupla</strong> (15 min): trocar os algoritmos e executá-los <strong>ao pé da letra</strong> com os casos de teste.</li>
+<li><strong>Algoritmo da subtração</strong> (15 min): adaptar o algoritmo, incluindo o “empréstimo”.</li>
+</ol>
+</div>
+</section>
+<section class="slide level2">
+<h2>(a) O algoritmo da soma</h2>
+<div class="problema">
+<p>Escrevam o algoritmo que usamos para somar dois números inteiros positivos <strong>armando a conta</strong>, de modo que alguém que <strong>não sabe somar</strong> consiga segui-lo.</p>
+</div>
+<div class="pequeno cinza">
+<p>Suponha que a pessoa sabe somar dois números de <strong>um algarismo</strong> cada (como 7 + 8 = 15), mas não números maiores.</p>
+</div>
+</section>
+<section class="slide level2">
+<h2>(b) Execução por outra dupla</h2>
+<p>Troquem os algoritmos. Executem o algoritmo <strong>recebido</strong> literalmente — sem completar o que falta:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Caso de teste</th>
+<th style="text-align: left;">Por que este caso?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">23 + 45</td>
+<td style="text-align: left;">sem “vai um”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">478 + 356</td>
+<td style="text-align: left;">“vai um” em várias colunas</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">999 + 1</td>
+<td style="text-align: left;">o “vai um” cria um algarismo novo</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5 + 1234</td>
+<td style="text-align: left;">números com quantidades diferentes de algarismos</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<div class="destaque pequeno">
+<p>Anotem <strong>onde o algoritmo falhou</strong> ou ficou <strong>ambíguo</strong> e devolvam para a dupla autora corrigir. Casos como 999 + 1 são <strong>casos-limite</strong>: os que mais revelam erros.</p>
+</div>
+</div>
+</section>
+<section class="slide level2">
+<h2>(c) O algoritmo da subtração</h2>
+<p>Adaptem o algoritmo para a <strong>subtração</strong> de inteiros positivos, com o primeiro número maior que o segundo, incluindo o <strong>“empréstimo”</strong>.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Caso de teste</th>
+<th style="text-align: left;">Por que este caso?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">85 − 32</td>
+<td style="text-align: left;">sem empréstimo</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">503 − 278</td>
+<td style="text-align: left;">empréstimo <strong>passando por um zero</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1000 − 1</td>
+<td style="text-align: left;">empréstimo em cadeia</td>
+</tr>
+</tbody>
+</table>
+<div class="pequeno cinza">
+<p><strong>Extensão:</strong> o que muda se o segundo número for maior que o primeiro?</p>
+</div>
+</section></section>
+<section>
+<section class="title-slide slide level1 momento m-fechamento center">
+<h1>Fechamento</h1>
+<p>O que aprendemos hoje</p>
+<p><span class="momento-tempo">15 min</span></p>
+</section>
+<section class="slide level2">
+<h2>Discussão: dois algoritmos da turma</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cartao destaque-azul">
+<p><strong>Um que funcionou em todos os testes</strong></p>
+<p>O que o torna preciso? Como ele trata o “vai um” e o fim da conta?</p>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="cartao destaque-vermelho">
+<p><strong>Um que falhou em um caso-limite</strong></p>
+<p>Em qual caso? (999 + 1? 503 − 278?) Que passo faltou?</p>
+</div>
+</div></div>
+<div class="fragment">
+<div class="destaque">
+<p>O Python <strong>já sabe</strong> somar. Mas tudo o que ele ainda não sabe fazer precisa ser descrito com <strong>essa</strong> precisão — e isso é programar.</p>
+</div>
+</div>
+<div class="fragment">
+<div class="destaque">
+<p>E essa descrição precisa ser feita <strong>na linguagem que o computador entende</strong>, seguindo suas <strong>regras sintáticas</strong>.</p>
+</div>
+</div>
+</section>
+<section class="slide level2">
+<h2>Resumo da aula</h2>
+<ul>
+<li class="fragment"><strong>Algoritmo</strong>: passos finitos e precisos; <strong>programa</strong>: algoritmo em uma linguagem que o computador executa.</li>
+<li class="fragment"><strong>Shell</strong> (<code>&gt;&gt;&gt;</code>): um comando por vez · <strong>Editor</strong>: programa salvo em <code>.py</code>, executado com <strong>F5</strong>.</li>
+<li class="fragment"><code>print()</code> é uma <strong>função</strong>: nome + parênteses com <strong>argumentos</strong> separados por vírgulas.</li>
+<li class="fragment"><code>print("texto")</code> mostra o texto; <code>print(2 + 3)</code> mostra o <strong>resultado</strong>; <code>print()</code> deixa uma linha em branco.</li>
+<li class="fragment"><code>#</code> inicia um <strong>comentário</strong>.</li>
+<li class="fragment"><strong>Erros</strong>: <code>NameError</code> (nome desconhecido) e <code>SyntaxError</code> (escrita errada). Leia: <strong>onde</strong>, <strong>tipo</strong>, <strong>detalhe</strong>.</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>Para a próxima aula</h2>
+<div class="para-casa">
+<ul>
+<li>Resolver a <strong><a href="../listas/u1l1.html">Lista 1 da Unidade 1</a></strong> — algoritmos em português, prever saídas e primeiros programas com <code>print</code>.</li>
+<li><strong>OPCIONAL:</strong> instalar o <strong>Thonny</strong> em casa (<a href="https://thonny.org">thonny.org</a>) e executar o programa <code>primeiro_programa.py</code>.</li>
+</ul>
+</div>
+<div class="fragment">
+<div class="pequeno cinza">
+<p>Na próxima aula: <strong>valores, tipos e variáveis</strong>.</p>
+</div>
+
+
+</div>
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>FURG · Algoritmos Computacionais · Prof.&nbsp;Luciano Silva</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":false,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'fast',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1200,
+
+        height: 760,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 7.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <script src="../recursos/pyrunner.js"></script>
+    <script src="../recursos/aula.js"></script>
+    
+
+</body></html>

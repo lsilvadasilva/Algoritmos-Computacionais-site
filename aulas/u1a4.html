@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <title>Algoritmos Computacionais – Funções prontas, erros e depuração</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #24292e;  }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #24292e; } /* Normal */
+    code span.al { color: #ff5555; font-weight: bold; } /* Alert */
+    code span.an { color: #6a737d; } /* Annotation */
+    code span.at { color: #d73a49; } /* Attribute */
+    code span.bn { color: #005cc5; } /* BaseN */
+    code span.bu { color: #d73a49; } /* BuiltIn */
+    code span.cf { color: #d73a49; } /* ControlFlow */
+    code span.ch { color: #032f62; } /* Char */
+    code span.cn { color: #005cc5; } /* Constant */
+    code span.co { color: #6a737d; } /* Comment */
+    code span.cv { color: #6a737d; } /* CommentVar */
+    code span.do { color: #6a737d; } /* Documentation */
+    code span.dt { color: #d73a49; } /* DataType */
+    code span.dv { color: #005cc5; } /* DecVal */
+    code span.er { color: #ff5555; text-decoration: underline; } /* Error */
+    code span.ex { color: #d73a49; font-weight: bold; } /* Extension */
+    code span.fl { color: #005cc5; } /* Float */
+    code span.fu { color: #6f42c1; } /* Function */
+    code span.im { color: #032f62; } /* Import */
+    code span.in { color: #6a737d; } /* Information */
+    code span.kw { color: #d73a49; } /* Keyword */
+    code span.op { color: #24292e; } /* Operator */
+    code span.ot { color: #6f42c1; } /* Other */
+    code span.pp { color: #d73a49; } /* Preprocessor */
+    code span.re { color: #6a737d; } /* RegionMarker */
+    code span.sc { color: #005cc5; } /* SpecialChar */
+    code span.ss { color: #032f62; } /* SpecialString */
+    code span.st { color: #032f62; } /* String */
+    code span.va { color: #e36209; } /* Variable */
+    code span.vs { color: #032f62; } /* VerbatimString */
+    code span.wa { color: #ff5555; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-4f8167bd8edd63864e285cadb133e994.css">
+  <link rel="stylesheet" href="../recursos/pyrunner.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section class="capa quarto-title-block center" data-background-color="#ffffff">
+  <div class="capa-grade">
+    <div class="capa-esq">
+      <div class="marca-furg">
+        <img src="../recursos/furg-simbolo.svg" alt="Símbolo da FURG">
+        <div class="marca-furg-texto"><b>FURG</b><span>UNIVERSIDADE FEDERAL<br>DO RIO GRANDE</span></div>
+      </div>
+      <div class="capa-disciplina">Algoritmos Computacionais</div>
+      <div class="capa-selos">
+        <span class="selo selo-unidade">Unidade 1 — Fundamentos</span>
+        <span class="selo selo-encontro">Aula 4</span>
+      </div>
+      <h1 class="title">Funções prontas, erros e depuração</h1>
+      <p class="subtitle">Funções embutidas, o módulo math e como encontrar erros</p>
+      <div class="capa-prof">Prof. Luciano Silva</div>
+    </div>
+    <div class="capa-dir">
+      <h2>Objetivos</h2>
+      <ul>
+        <li>usar funções embutidas (<code>abs</code>, <code>round</code>, <code>min</code>, <code>max</code>) e o módulo <strong>math</strong>;</li>
+        <li>distinguir erros de <strong>sintaxe</strong>, de <strong>execução</strong> e de <strong>lógica</strong>;</li>
+        <li>ler uma mensagem de erro (<em>traceback</em>);</li>
+        <li>executar um programa passo a passo no <strong>depurador</strong> do Thonny.</li>
+        
+      </ul>
+      <img class="capa-marca-dagua" src="../recursos/furg-simbolo.svg" alt="">
+    </div>
+  </div>
+</section>
+<section>
+<section class="title-slide slide level1 momento m-abertura center">
+<h1>Abertura</h1>
+<p>Uma conta que o computador “erra”</p>
+<p><span class="momento-tempo">10 min</span></p>
+</section>
+<section class="slide level2 scrollable">
+<h2>Quanto vale <code>0.1 + 0.2</code>?</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python shell number-lines"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">==</span> <span class="fl">0.3</span></span></code></pre></div>
+<div class="fragment">
+<ul>
+<li class="fragment">O computador guarda números reais em <strong>binário</strong>, com um número <strong>limitado</strong> de dígitos.</li>
+<li class="fragment"><code>0.1</code> não tem representação exata em binário (como 1/3 = 0,333… em decimal).</li>
+<li class="fragment">Os resultados com <code>float</code> são <strong>aproximados</strong> — quase sempre suficientes, mas…</li>
+</ul>
+</div>
+<div class="fragment">
+<div class="alerta">
+<p><strong>Cuidado ao comparar floats com igualdade.</strong> Na aula 2 da Unidade 2 veremos como comparar com <strong>tolerância</strong>. Para mostrar, use f-strings: <code>f"{0.1 + 0.2:.2f}"</code>.</p>
+</div>
+</div>
+</section></section>
+<section>
+<section class="title-slide slide level1 momento m-demonstrativa center">
+<h1>Programação demonstrativa</h1>
+<p>Funções prontas, math e depuração</p>
+<p><span class="momento-tempo">25 min</span></p>
+</section>
+<section class="slide level2 scrollable">
+<h2>Funções embutidas</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python shell number-lines"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="bu">abs</span>(<span class="op">-</span><span class="fl">7.5</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a><span class="bu">round</span>(<span class="fl">3.14159</span>, <span class="dv">2</span>)</span>
+<span id="cb2-3"><a aria-label="3"></a><span class="bu">round</span>(<span class="fl">2.71828</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a><span class="bu">min</span>(<span class="dv">8</span>, <span class="dv">3</span>, <span class="dv">5</span>)</span>
+<span id="cb2-5"><a aria-label="5"></a><span class="bu">max</span>(<span class="dv">8</span>, <span class="dv">3</span>, <span class="dv">5</span>)</span></code></pre></div>
+<div class="pequeno">
+<p>Uma <strong>função</strong> recebe valores entre parênteses (os <strong>argumentos</strong>) e devolve um resultado. Você já conhece algumas: <code>print</code>, <code>input</code>, <code>int</code>, <code>float</code>, <code>type</code>.</p>
+</div>
+<div class="destaque pequeno">
+<p><code>round</code> <strong>muda o valor</strong>; <code>:.2f</code> na f-string só muda <strong>como ele aparece</strong>.</p>
+</div>
+</section>
+<section class="slide level2 scrollable">
+<h2>O módulo <code>math</code></h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> math        <span class="co"># traz as funções matemáticas para o programa</span></span>
+<span id="cb3-2"><a aria-label="2"></a></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="bu">print</span>(math.pi)</span>
+<span id="cb3-4"><a aria-label="4"></a><span class="bu">print</span>(math.sqrt(<span class="dv">16</span>))</span>
+<span id="cb3-5"><a aria-label="5"></a><span class="bu">print</span>(math.sin(math.pi <span class="op">/</span> <span class="dv">2</span>))</span>
+<span id="cb3-6"><a aria-label="6"></a><span class="bu">print</span>(math.degrees(math.pi))</span>
+<span id="cb3-7"><a aria-label="7"></a><span class="bu">print</span>(math.log(math.e), math.exp(<span class="dv">1</span>))</span></code></pre></div>
+<div class="tabela-compacta">
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Função</th>
+<th style="text-align: left;">Significado</th>
+<th style="text-align: left;">Função</th>
+<th style="text-align: left;">Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>math.sqrt(x)</code></td>
+<td style="text-align: left;"><span class="math inline">\(\sqrt{x}\)</span></td>
+<td style="text-align: left;"><code>math.pi</code></td>
+<td style="text-align: left;"><span class="math inline">\(\pi\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>math.sin(x)</code>, <code>math.cos(x)</code>, <code>math.tan(x)</code></td>
+<td style="text-align: left;">seno, cosseno e tangente (radianos)</td>
+<td style="text-align: left;"><code>math.e</code></td>
+<td style="text-align: left;"><span class="math inline">\(e\)</span> (número de Euler)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>math.asin(x)</code>, <code>math.acos(x)</code>, <code>math.atan(x)</code></td>
+<td style="text-align: left;">arco seno, arco cosseno e arco tangente (radianos)</td>
+<td style="text-align: left;"><code>math.radians(g)</code></td>
+<td style="text-align: left;">graus → radianos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>math.log(x)</code>, <code>math.log10(x)</code>, <code>math.log2(x)</code></td>
+<td style="text-align: left;">logaritmo natural, na base 10 e na base 2</td>
+<td style="text-align: left;"><code>math.degrees(r)</code></td>
+<td style="text-align: left;">radianos → graus</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>math.exp(x)</code></td>
+<td style="text-align: left;"><span class="math inline">\(e^x\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="slide level2 scrollable">
+<h2>Programa: área e perímetro a partir do diâmetro</h2>
+<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="co"># Área e perímetro de um círculo a partir do diâmetro</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="im">import</span> math</span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a>diametro <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Diâmetro (cm): "</span>))</span>
+<span id="cb4-5"><a aria-label="5"></a></span>
+<span id="cb4-6"><a aria-label="6"></a>raio <span class="op">=</span> diametro <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb4-7"><a aria-label="7"></a>area <span class="op">=</span> math.pi <span class="op">*</span> raio <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb4-8"><a aria-label="8"></a>perimetro <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> math.pi <span class="op">*</span> raio</span>
+<span id="cb4-9"><a aria-label="9"></a></span>
+<span id="cb4-10"><a aria-label="10"></a><span class="bu">print</span>(<span class="ss">f"Área: </span><span class="sc">{</span>area<span class="sc">:.2f}</span><span class="ss"> cm²"</span>)</span>
+<span id="cb4-11"><a aria-label="11"></a><span class="bu">print</span>(<span class="ss">f"Perímetro: </span><span class="sc">{</span>perimetro<span class="sc">:.2f}</span><span class="ss"> cm"</span>)</span></code></pre></div>
+<div class="pequeno cinza">
+<p>Teste: diâmetro 10 cm → área 78.54 cm² e perímetro 31.42 cm.</p>
+</div>
+</section>
+<section class="slide level2">
+<h2>Três tipos de erro</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Quando aparece</th>
+<th style="text-align: left;">Exemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>De sintaxe</strong></td>
+<td style="text-align: left;">antes de executar: o código está mal escrito</td>
+<td style="text-align: left;"><code>SyntaxError</code>, <code>IndentationError</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>De execução</strong></td>
+<td style="text-align: left;">durante a execução: uma operação impossível</td>
+<td style="text-align: left;"><code>NameError</code>, <code>TypeError</code>, <code>ValueError</code>, <code>ZeroDivisionError</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>De lógica</strong></td>
+<td style="text-align: left;">o programa roda, mas o <strong>resultado está errado</strong></td>
+<td style="text-align: left;">fórmula errada, parênteses no lugar errado</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<div class="destaque pequeno">
+<p>O erro de lógica é o mais traiçoeiro: <strong>não há mensagem</strong>. Só os <strong>casos de teste</strong> com resultado esperado o revelam.</p>
+</div>
+</div>
+</section>
+<section class="slide level2">
+<h2>Lendo um <em>traceback</em></h2>
+<div class="sourceCode" id="cb5"><pre class="sourceCode numberSource erro-msg number-lines"><code class="sourceCode"><span id="cb5-1"><a aria-label="1"></a>Traceback (most recent call last):</span>
+<span id="cb5-2"><a aria-label="2"></a>  File "circulo.py", line 6, in &lt;module&gt;</span>
+<span id="cb5-3"><a aria-label="3"></a>    area = math.pi * raio ** 2 / zero</span>
+<span id="cb5-4"><a aria-label="4"></a>ZeroDivisionError: float division by zero</span></code></pre></div>
+<div class="pequeno">
+<ol type="1">
+<li class="fragment"><strong>Onde?</strong> <code>circulo.py</code>, <strong>linha 6</strong> — a linha está reproduzida logo abaixo.</li>
+<li class="fragment"><strong>Que tipo?</strong> <code>ZeroDivisionError</code> — a última linha diz o <strong>tipo</strong> do erro…</li>
+<li class="fragment"><strong>Qual detalhe?</strong> …e, depois dos dois-pontos, a <strong>explicação</strong>: divisão por zero.</li>
+</ol>
+</div>
+<div class="fragment">
+<div class="pequeno">
+<p>Ler <strong>de baixo para cima</strong>: a última linha diz <em>o que</em> aconteceu; as de cima dizem <em>onde</em>.</p>
+</div>
+</div>
+</section>
+<section class="slide level2 scrollable">
+<h2>O depurador do Thonny</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tecla</th>
+<th style="text-align: left;">Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Ctrl+F5</strong></td>
+<td style="text-align: left;">inicia a depuração</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>F6</strong></td>
+<td style="text-align: left;">executa a linha inteira</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>F7</strong></td>
+<td style="text-align: left;">entra na expressão, passo a passo</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>F8</strong></td>
+<td style="text-align: left;">continua até o fim</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Ctrl+F2</strong></td>
+<td style="text-align: left;">interrompe</td>
+</tr>
+</tbody>
+</table>
+<div class="destaque pequeno">
+<p>Ative <strong>Visualizar → Variáveis</strong> para ver o valor de cada variável a cada passo. Com <strong>F7</strong>, o Thonny mostra a <strong>avaliação da expressão</strong>: <code>math.pi * raio ** 2</code> vira <code>3.14159… * 5.0 ** 2</code>, depois <code>3.14159… * 25.0</code>…</p>
+</div>
+</div><div class="column" style="width:45%;">
+<p>Copie este programa (botão ⧉) para o editor do Thonny e execute-o com <strong>Ctrl+F5</strong>:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">import</span> math</span>
+<span id="cb6-2"><a aria-label="2"></a></span>
+<span id="cb6-3"><a aria-label="3"></a>diametro <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb6-4"><a aria-label="4"></a>raio <span class="op">=</span> diametro <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb6-5"><a aria-label="5"></a>area <span class="op">=</span> math.pi <span class="op">*</span> raio <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb6-6"><a aria-label="6"></a>perimetro <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> math.pi <span class="op">*</span> raio</span>
+<span id="cb6-7"><a aria-label="7"></a><span class="bu">print</span>(<span class="ss">f"Área: </span><span class="sc">{</span>area<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb6-8"><a aria-label="8"></a><span class="bu">print</span>(<span class="ss">f"Perímetro: </span><span class="sc">{</span>perimetro<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div>
+</div></div>
+<aside class="notes">
+<p>Projete o Thonny, cole o programa deste slide e execute-o com Ctrl+F5. Use F7 na linha da área para mostrar a ordem de avaliação: primeiro a potência, depois a multiplicação. Isso reforça a precedência vista na aula 2 da Unidade 1.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section class="title-slide slide level1 momento m-pratica center">
+<h1>Prática em duplas</h1>
+<p>Funções prontas e caça aos erros</p>
+<p><span class="momento-tempo">50 min</span></p>
+</section>
+<section class="slide level2">
+<h2>Roteiro da prática</h2>
+<div class="cronometro" data-minutos="50" data-troca="15">
+<p>Troca de papéis a cada 15 min</p>
+</div>
+<div class="exercicios">
+<ol type="1">
+<li><strong>Distância entre dois pontos</strong> do plano, com <code>math.sqrt</code>.</li>
+<li><strong>Caça aos erros:</strong> cinco programas, cinco tipos de erro.</li>
+<li><strong>Depurador:</strong> rastrear um programa e preencher a tabela de variáveis.</li>
+<li><strong>Rampa:</strong> ângulo de inclinação a partir da altura e do comprimento.</li>
+</ol>
+</div>
+</section>
+<section class="slide level2 scrollable">
+<h2>(a) Distância entre dois pontos</h2>
+<p>Leia as coordenadas de dois pontos <span class="math inline">\((x_1, y_1)\)</span> e <span class="math inline">\((x_2, y_2)\)</span> e mostre a distância entre eles com duas casas:</p>
+<p><span class="math display">\[d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\]</span></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="im">import</span> math</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="co"># leia x1, y1, x2, y2 e calcule a distância</span></span></code></pre></div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Teste</th>
+<th style="text-align: left;">Esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(0, 0) e (3, 4)</td>
+<td style="text-align: left;">5.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(1, 1) e (1, 1)</td>
+<td style="text-align: left;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(−2, 3) e (4, −5)</td>
+<td style="text-align: left;">10.00</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="slide level2 scrollable">
+<h2>(b) Caça aos erros (1/2)</h2>
+<p>Para cada programa: <strong>tipo</strong> de erro, <strong>causa</strong> e <strong>correção</strong>.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="sourceCode" id="cb8"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> math</span>
+<span id="cb8-2"><a aria-label="2"></a>raio <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb8-3"><a aria-label="3"></a>area <span class="op">=</span> math.pi <span class="op">*</span> raio <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb8-4"><a aria-label="4"></a><span class="bu">print</span>(<span class="ss">f"Área: </span><span class="sc">{</span>area<span class="sc">:.2f}</span><span class="ss">"</span></span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a><span class="im">import</span> math</span>
+<span id="cb9-2"><a aria-label="2"></a>lado <span class="op">=</span> <span class="dv">9</span></span>
+<span id="cb9-3"><a aria-label="3"></a><span class="bu">print</span>(<span class="st">"Raiz:"</span>, math.sqroot(lado))</span></code></pre></div>
+</div><div class="column" style="width:50%;">
+<div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a>nota <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Nota: "</span>)</span>
+<span id="cb10-2"><a aria-label="2"></a><span class="bu">print</span>(<span class="st">"Dobro:"</span>, nota <span class="op">*</span> <span class="fl">2.0</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb11-1"><a aria-label="1"></a>x <span class="op">=</span> <span class="bu">float</span>(<span class="st">"7,5"</span>)</span>
+<span id="cb11-2"><a aria-label="2"></a><span class="bu">print</span>(<span class="bu">abs</span>(x))</span></code></pre></div>
+</div></div>
+</section>
+<section class="slide level2 scrollable">
+<h2>(b) Caça aos erros (2/2)</h2>
+<p>Este programa <strong>roda</strong>, mas o resultado está errado. Para catetos 3 e 4, a hipotenusa deveria ser 5.0. Encontre o erro de <strong>lógica</strong>.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="im">import</span> math</span>
+<span id="cb12-2"><a aria-label="2"></a>a <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb12-3"><a aria-label="3"></a>b <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb12-4"><a aria-label="4"></a>hipotenusa <span class="op">=</span> math.sqrt(a <span class="op">**</span> <span class="dv">2</span>) <span class="op">+</span> b <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb12-5"><a aria-label="5"></a><span class="bu">print</span>(<span class="st">"Hipotenusa:"</span>, hipotenusa)</span></code></pre></div>
+<div class="pequeno cinza">
+<p>Usem o depurador (F7) para ver a ordem em que a expressão é calculada.</p>
+</div>
+</section>
+<section class="slide level2 scrollable">
+<h2>(c) Rastrear com o depurador</h2>
+<p>Preencham a tabela no papel e depois confiram no Thonny com <strong>Ctrl+F5</strong> e <strong>F6</strong>:</p>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div class="sourceCode" id="cb13"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb13-1"><a aria-label="1"></a><span class="im">import</span> math</span>
+<span id="cb13-2"><a aria-label="2"></a>a <span class="op">=</span> <span class="fl">2.6</span></span>
+<span id="cb13-3"><a aria-label="3"></a>b <span class="op">=</span> <span class="bu">round</span>(a)</span>
+<span id="cb13-4"><a aria-label="4"></a>c <span class="op">=</span> <span class="bu">abs</span>(b <span class="op">-</span> <span class="dv">7</span>)</span>
+<span id="cb13-5"><a aria-label="5"></a>d <span class="op">=</span> <span class="bu">max</span>(a, b, c) <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb13-6"><a aria-label="6"></a>e <span class="op">=</span> math.sqrt(c <span class="op">*</span> <span class="dv">5</span>) <span class="op">+</span> <span class="bu">min</span>(a, d)</span>
+<span id="cb13-7"><a aria-label="7"></a><span class="bu">print</span>(a, b, c, d, e)</span></code></pre></div>
+</div><div class="column" style="width:55%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Linha</th>
+<th style="text-align: center;">Variável criada</th>
+<th style="text-align: center;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><code>a</code></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><code>b</code></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><code>c</code></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><code>d</code></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;"><code>e</code></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</section>
+<section class="slide level2 scrollable">
+<h2>(d) A inclinação de uma rampa</h2>
+<div class="problema">
+<p>Uma rampa sobe <strong>altura</strong> metros ao longo de um <strong>comprimento horizontal</strong>. Qual é o ângulo de inclinação, em graus? E a inclinação em porcentagem (altura ÷ comprimento × 100)?</p>
+</div>
+<p><span class="math display">\[\theta = \arctan\left(\frac{\text{altura}}{\text{comprimento}}\right)\]</span></p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode numberSource python executar number-lines"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a><span class="im">import</span> math</span>
+<span id="cb14-2"><a aria-label="2"></a><span class="co"># leia altura e comprimento; use math.atan e math.degrees</span></span></code></pre></div>
+<div class="pequeno cinza">
+<p>Teste: altura 0,5 m e comprimento 6 m → 4.76° e 8.33%. Normas de acessibilidade costumam limitar rampas a 8,33%.</p>
+</div>
+</section></section>
+<section>
+<section class="title-slide slide level1 momento m-fechamento center">
+<h1>Fechamento</h1>
+<p>Encerramento da Unidade 1</p>
+<p><span class="momento-tempo">15 min</span></p>
+</section>
+<section class="slide level2">
+<h2>Quadro-resumo dos erros</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Sintaxe</th>
+<th style="text-align: left;">Execução</th>
+<th style="text-align: left;">Lógica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Quando?</strong></td>
+<td style="text-align: left;">antes de rodar</td>
+<td style="text-align: left;">durante a execução</td>
+<td style="text-align: left;">depois: resultado errado</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Mensagem?</strong></td>
+<td style="text-align: left;">sim</td>
+<td style="text-align: left;">sim</td>
+<td style="text-align: left;"><strong>não</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Exemplos</strong></td>
+<td style="text-align: left;">aspas, parênteses, <code>:</code></td>
+<td style="text-align: left;"><code>NameError</code>, <code>TypeError</code>, <code>ValueError</code></td>
+<td style="text-align: left;">fórmula errada</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Como achar?</strong></td>
+<td style="text-align: left;">ler a mensagem</td>
+<td style="text-align: left;">ler o traceback</td>
+<td style="text-align: left;"><strong>casos de teste</strong> e depurador</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="slide level2">
+<h2>Unidade 1 em uma página</h2>
+<div class="pequeno">
+<ul>
+<li class="fragment"><strong>Algoritmo</strong> e <strong>programa</strong>; entrada → processamento → saída.</li>
+<li class="fragment">Tipos <code>int</code>, <code>float</code>, <code>str</code>; variáveis; <code>=</code> é atribuição.</li>
+<li class="fragment">Operadores <code>+ - * / // % **</code> e precedência.</li>
+<li class="fragment"><code>input()</code> devolve texto; converta com <code>int()</code> e <code>float()</code>.</li>
+<li class="fragment">f-strings: <code>f"{valor:.2f}"</code>.</li>
+<li class="fragment">Funções embutidas e <code>import math</code>.</li>
+<li class="fragment">Erros de sintaxe, execução e lógica; depurador do Thonny; floats são aproximados.</li>
+</ul>
+</div>
+</section>
+<section class="slide level2">
+<h2>Para a próxima aula</h2>
+<div class="para-casa">
+<p>Resolver a <strong><a href="../listas/u1l4.html">Lista 4 da Unidade 1</a></strong> — math, funções embutidas e caça aos erros.</p>
+</div>
+<div class="fragment">
+<div class="pequeno cinza">
+<p>Unidade 2: como fazer o programa <strong>tomar decisões</strong>. Por exemplo: a média do aluno é suficiente para aprovação?</p>
+</div>
+
+
+</div>
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>FURG · Algoritmos Computacionais · Prof.&nbsp;Luciano Silva</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":false,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'fast',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1200,
+
+        height: 760,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 7.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <script src="../recursos/pyrunner.js"></script>
+    <script src="../recursos/aula.js"></script>
+    
+
+</body></html>

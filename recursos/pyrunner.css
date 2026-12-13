@@ -1,0 +1,357 @@
+/* Executor de Python no navegador — aparência (cores FURG) */
+.pyr {
+  --pyr-fundo: #fbfaf7;
+  --pyr-borda: #d9d4ca;
+  --pyr-barra: #4f6187;
+  --pyr-texto: #1f2328;
+  --pyr-linhas: #9a948a;
+  --pyr-kw: #bf0a25;
+  --pyr-str: #3a7d1e;
+  --pyr-num: #b35c00;
+  --pyr-com: #8a8478;
+  --pyr-bi: #4f6187;
+  --pyr-fn: #8a4a00;
+  --pyr-op: #5a5a5a;
+  --pyr-fonte: "JetBrains Mono", "Fira Mono", "DejaVu Sans Mono", Consolas, monospace;
+  margin: 0.8em 0;
+  border: 1px solid var(--pyr-borda);
+  border-radius: 8px;
+  background: var(--pyr-fundo);
+  overflow: hidden;
+  text-align: left;
+  font-size: 0.9rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.pyr-barra {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.25em 0.5em;
+  background: var(--pyr-barra);
+  color: #fff;
+  font-family: "Lato", system-ui, sans-serif;
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+.pyr-shell .pyr-barra {
+  background: #2f3a52;
+}
+.pyr-arquivo .pyr-barra {
+  background: #6b6458;
+}
+.pyr-titulo {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.pyr-logo {
+  display: inline-block;
+  background: #f8af00;
+  color: #1f2328;
+  border-radius: 4px;
+  padding: 0 0.35em;
+  font-size: 0.8em;
+  font-weight: 900;
+  margin-right: 0.15em;
+}
+.pyr-logo-arq {
+  background: transparent;
+  padding: 0;
+  font-size: 1em;
+}
+.pyr-espaco {
+  flex: 1;
+}
+.pyr-dica-arq {
+  opacity: 0.8;
+  font-size: 0.85em;
+  font-style: italic;
+}
+.pyr-btn {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 5px;
+  padding: 0.1em 0.65em;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  line-height: 1.5;
+}
+.pyr-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+.pyr-btn.pyr-executar {
+  background: #f8af00;
+  color: #1f2328;
+}
+.pyr-btn.pyr-executar:hover {
+  background: #ffc233;
+}
+.pyr-btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.pyr-btn:focus-visible,
+.pyr-limpar:focus-visible {
+  outline: 2px solid #f8af00;
+  outline-offset: 2px;
+}
+
+/* editor */
+.pyr-editor {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--pyr-fundo);
+}
+.pyr-linhas,
+.pyr-realce,
+.pyr-texto {
+  font-family: var(--pyr-fonte);
+  font-size: 0.85em;
+  line-height: 1.5;
+  tab-size: 4;
+  font-variant-ligatures: none;
+}
+.pyr-linhas {
+  flex: none;
+  white-space: pre;
+  text-align: right;
+  padding: 0.6em 0.6em 0.6em 0.8em;
+  color: var(--pyr-linhas);
+  background: #f2efe8;
+  border-right: 1px solid var(--pyr-borda);
+  user-select: none;
+}
+.pyr-area {
+  position: relative;
+  flex: 1 0 auto;
+  min-width: 0;
+}
+.reveal .pyr-area pre.pyr-realce,
+.pyr-area pre.pyr-realce {
+  margin: 0;
+  padding: 0.6em 0.9em;
+  white-space: pre;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  width: auto;
+  max-height: none;
+  overflow: visible;
+  color: var(--pyr-texto);
+  font-family: var(--pyr-fonte);
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+.reveal .pyr-area pre.pyr-realce code,
+.pyr-area pre.pyr-realce code {
+  font: inherit;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  white-space: pre;
+  max-height: none;
+  overflow: visible;
+  border: 0;
+}
+.pyr-texto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0.6em 0.9em;
+  border: 0;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  white-space: pre;
+  background: transparent;
+  color: transparent;
+  caret-color: #bf0a25;
+  -webkit-text-fill-color: transparent;
+  box-sizing: border-box;
+}
+.pyr-texto::selection {
+  background: rgba(248, 175, 0, 0.35);
+}
+.pyr-editor:focus-within {
+  box-shadow: inset 3px 0 0 #f8af00;
+}
+
+/* realce */
+.pyr .tk-kw { color: var(--pyr-kw); font-weight: 700; }
+.pyr .tk-str { color: var(--pyr-str); }
+.pyr .tk-num { color: var(--pyr-num); }
+.pyr .tk-com { color: var(--pyr-com); font-style: italic; }
+.pyr .tk-bi { color: var(--pyr-bi); font-weight: 700; }
+.pyr .tk-fn { color: var(--pyr-fn); font-weight: 700; }
+.pyr .tk-op { color: var(--pyr-op); }
+
+/* saída */
+.pyr-saida {
+  border-top: 1px dashed var(--pyr-borda);
+  background: #fff;
+}
+.pyr-saida-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Lato", system-ui, sans-serif;
+  font-size: 0.7em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b6458;
+  padding: 0.3em 0.9em 0;
+}
+.pyr-limpar {
+  border: 0;
+  background: transparent;
+  font-size: 1.4em;
+  line-height: 1;
+  color: #6b6458;
+  cursor: pointer;
+}
+.pyr-saida-corpo {
+  max-height: 16em;
+  overflow: auto;
+}
+.reveal .pyr-saida-corpo pre,
+.pyr-saida-corpo pre {
+  margin: 0;
+  padding: 0.4em 0.9em 0.7em;
+  font-family: var(--pyr-fonte);
+  font-size: 0.85em;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  width: auto;
+  color: #1f2328;
+  max-height: none;
+}
+.pyr-in { color: #4f6187; font-weight: 700; }
+.pyr-err { color: #bf0a25; }
+.pyr-aviso { color: #b35c00; font-weight: 700; }
+.pyr-dica {
+  display: block;
+  margin-top: 0.4em;
+  padding: 0.35em 0.6em;
+  border-left: 4px solid #f8af00;
+  background: #fff7e0;
+  color: #4a3b00;
+  font-family: "Lato", system-ui, sans-serif;
+  white-space: normal;
+}
+.pyr-vazio { color: #9a948a; font-style: italic; }
+.pyr-gravado {
+  margin: 0 0.9em 0.7em;
+  border: 1px solid var(--pyr-borda);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.pyr-gravado-nome {
+  background: #f2efe8;
+  font-family: "Lato", system-ui, sans-serif;
+  font-size: 0.75em;
+  font-weight: 700;
+  padding: 0.2em 0.6em;
+  color: #4f6187;
+}
+
+/* ajustes nos slides */
+.reveal .pyr {
+  font-size: 0.62em;
+  margin: 0.4em 0;
+}
+.reveal .pyr-saida-corpo {
+  max-height: 9.5em;
+}
+.reveal .pyr button {
+  font-size: 1em;
+}
+
+@media print {
+  .pyr-btn, .pyr-limpar { display: none; }
+  .pyr-texto { display: none; }
+}
+
+/* caixas estreitas (colunas): esconder o aviso do arquivo */
+.pyr { container-type: inline-size; }
+@container (max-width: 460px) {
+  .pyr-dica-arq { display: none; }
+}
+
+/* ---------- console (shell interativo) ---------- */
+.pyr-console .pyr-barra { background: #2f3a52; }
+.pyr-console-dica {
+  font-size: 0.85em;
+  opacity: 0.85;
+  font-style: italic;
+  margin-right: 0.3em;
+}
+.pyr-console-corpo {
+  background: #1d2433;
+  color: #e9e6df;
+  font-family: var(--pyr-fonte);
+  font-size: 0.85em;
+  line-height: 1.5;
+  padding: 0.55em 0.9em 0.7em;
+  min-height: 4.5em;
+  max-height: 18em;
+  overflow-y: auto;
+  cursor: text;
+}
+.reveal .pyr-console-corpo { max-height: 11.5em; }
+.pyr-console-hist {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.pyr-console-hist .pyr-console-cmd { color: #ffffff; }
+.pyr-console-hist .pyr-out { color: #9fe0a0; }
+.pyr-console-hist .pyr-in { color: #a2d2ea; font-weight: 700; }
+.pyr-console-hist .pyr-err { color: #ff9b9b; }
+.pyr-console-hist .pyr-aviso { color: #f8af00; font-weight: 700; }
+.pyr-console-hist .pyr-dica {
+  background: #2a3346;
+  color: #ffe3a3;
+  border-left-color: #f8af00;
+  margin: 0.2em 0 0.4em;
+  font-size: 0.95em;
+}
+.pyr-console-linha { display: flex; align-items: baseline; }
+.pyr-prompt {
+  color: #f8af00;
+  font-weight: 700;
+  white-space: pre;
+}
+.pyr-console-entrada {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #ffffff;
+  font: inherit;
+  padding: 0;
+  margin: 0;
+  caret-color: #f8af00;
+}
+.pyr-console-corpo:focus-within { box-shadow: inset 3px 0 0 #f8af00; }
+
+/* lista de comandos visível acima do shell (fora dos slides) */
+.pyr-console-roteiro { background: #faf8f3; border-bottom: 1px solid #e4dfd3; padding: 0.45em 0.8em 0.3em; }
+.pyr-console-roteiro-rotulo { font-family: "Lato", sans-serif; font-size: 0.72em; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; color: #6b6458; margin-bottom: 0.2em; }
+.pyr-console-roteiro pre { margin: 0; padding: 0; background: transparent; border: 0; font-size: 0.9em; white-space: pre-wrap; }
+.pyr-console-roteiro pre code { background: transparent; padding: 0; }
+
+/* sem ligaduras: >=, <=, != e == aparecem como dois caracteres, como no teclado e no Thonny */
+code, pre, kbd, samp, textarea, input, .cm-editor, .cm-content, .pyr, .pyr *,
+.reveal code, .reveal pre, .reveal .sintaxe {
+  font-variant-ligatures: none !important;
+  font-feature-settings: "liga" 0, "calt" 0, "clig" 0, "dlig" 0 !important;
+}
