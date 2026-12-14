@@ -205,7 +205,16 @@
   function iniciar() {
     const tabela = document.querySelector("#tabela-cronograma table");
     const alvo = document.getElementById("calendario-cronograma");
-    if (!tabela || !alvo) return;
+    if (!tabela) return;
+    // Cor de fundo das linhas especiais da tabela (ver furg-doc.scss).
+    tabela.querySelectorAll("tbody tr").forEach((tr) => {
+      const c = tr.querySelectorAll("td");
+      if (c.length < 4) return;
+      const tipo = tipoDe(c[3].textContent);
+      if (tipo === "semestre") tr.classList.add("linha-semestre");
+      else if (tipo === "avaliacao" || tipo === "exame") tr.classList.add("linha-avaliacao");
+    });
+    if (!alvo) return;
     montar(alvo, lerEventos(tabela));
   }
 

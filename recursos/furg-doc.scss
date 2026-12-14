@@ -212,7 +212,9 @@ thead th code { background: transparent; color: #fff; }
 /* ---------- cronograma ---------- */
 #tabela-cronograma table { font-size: 0.9rem; }
 #tabela-cronograma td:nth-child(1), #tabela-cronograma td:nth-child(2) { white-space: nowrap; }
-#tabela-cronograma tr:has(strong) td { background: #fff7e3; }
+/* linhas marcadas por cronograma.js: início/fim do semestre e avaliações/exame */
+#tabela-cronograma tr.linha-semestre td { background: #fff3d1; }
+#tabela-cronograma tr.linha-avaliacao td { background: #fbe1e4; }
 .cal-legenda { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0.5rem 0 1rem; font-size: 0.9rem; }
 .cal-legenda i { display: inline-block; width: 1em; height: 1em; border-radius: 4px; margin-right: 0.4em; vertical-align: -0.12em; }
 .cal-vazio { color: #6b6458; font-style: italic; }
